@@ -182,7 +182,8 @@ git push heroku HEAD:main
 heroku open
 ```
 
-Portal URL: `https://venting-admin-portal.herokuapp.com`
+Portal URL: `https://venting-admin-portal-eb68031dc511.herokuapp.com`  
+(also: `https://venting-admin-portal.herokuapp.com` if DNS alias is active)
 
 To point at a different API, change the `BASE_URL` build-arg in [`Dockerfile`](Dockerfile) (default is already the Heroku API) and redeploy. CORS on the API already allows browser origins (`cors_origins=["*"]`).
 
