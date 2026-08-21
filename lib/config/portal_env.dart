@@ -1,0 +1,1 @@
+enum PortalEnv { dev, prod }

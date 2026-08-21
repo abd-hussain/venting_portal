@@ -1,0 +1,13 @@
+{
+  "dart.flutterRunAdditionalArgs": ["-d", "chrome"],
+  "dart.flutterSelectDeviceWhenConnected": false,
+  "dart.flutterHotReloadOnSave": "all",
+  "[dart]": {
+    "editor.formatOnSave": true,
+    "editor.rulers": [80],
+    "editor.selectionHighlight": false,
+    "editor.suggest.snippetsPreventQuickSuggestions": false,
+    "editor.tabCompletion": "only",
+    "editor.wordBasedSuggestions": "off"
+  }
+}

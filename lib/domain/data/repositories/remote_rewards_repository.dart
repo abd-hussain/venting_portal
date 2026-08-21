@@ -1,0 +1,160 @@
+import 'package:dio/dio.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:venting_portal/domain/data/network/admin_api_endpoints.dart';
+import 'package:venting_portal/domain/data/network/api_envelope.dart';
+import 'package:venting_portal/domain/entities/paginated_result.dart';
+import 'package:venting_portal/domain/entities/reward_offer.dart';
+import 'package:venting_portal/domain/entities/reward_trade.dart';
+import 'package:venting_portal/domain/enums/reward_enums.dart';
+import 'package:venting_portal/domain/exceptions/portal_api_exception.dart';
+import 'package:venting_portal/domain/repositories/rewards_repository.dart';
+
+class RemoteRewardsRepository implements RewardsRepository {
+  RemoteRewardsRepository(this._dio);
+
+  final Dio _dio;
+
+  @override
+  TaskEither<PortalApiException, PaginatedResult<RewardOffer>> listOffers({
+    int page = 1,
+    int pageSize = 20,
+  }) {
+    return TaskEither.tryCatch(() async {
+      final response = await _dio.get<dynamic>(
+        AdminApiEndpoints.rewardOffers,
+        queryParameters: {'page': page, 'page_size': pageSize},
+      );
+      return PaginatedResult.fromJson(
+        ApiEnvelope.requireData(response),
+        RewardOffer.fromJson,
+      );
+    }, _mapError);
+  }
+
+  @override
+  TaskEither<PortalApiException, RewardOffer> createOffer({
+    required String code,
+    required RewardOfferKind kind,
+    required int pointsCost,
+    int? percentOff,
+    int? freeMinutes,
+    EarningsTier? minTier,
+    EarningsTier? maxTier,
+    bool isWelcomeGift = false,
+    bool isActive = true,
+  }) {
+    return TaskEither.tryCatch(() async {
+      final response = await _dio.post<dynamic>(
+        AdminApiEndpoints.rewardOffers,
+        data: {
+          'code': code.trim().toLowerCase(),
+          'kind': kind.apiValue,
+          'points_cost': pointsCost,
+          'percent_off': percentOff,
+          'free_minutes': freeMinutes,
+          'min_tier': minTier?.apiValue,
+          'max_tier': maxTier?.apiValue,
+          'is_welcome_gift': isWelcomeGift,
+          'is_active': isActive,
+        },
+      );
+      return RewardOffer.fromJson(ApiEnvelope.requireData(response));
+    }, _mapError);
+  }
+
+  @override
+  TaskEither<PortalApiException, RewardOffer> updateOffer({
+    required String offerId,
+    String? code,
+    RewardOfferKind? kind,
+    int? pointsCost,
+    int? percentOff,
+    bool clearPercentOff = false,
+    int? freeMinutes,
+    bool clearFreeMinutes = false,
+    EarningsTier? minTier,
+    bool clearMinTier = false,
+    EarningsTier? maxTier,
+    bool clearMaxTier = false,
+    bool? isWelcomeGift,
+    bool? isActive,
+  }) {
+    return TaskEither.tryCatch(() async {
+      final body = <String, dynamic>{};
+      if (code != null) {
+        body['code'] = code.trim().toLowerCase();
+      }
+      if (kind != null) {
+        body['kind'] = kind.apiValue;
+      }
+      if (pointsCost != null) {
+        body['points_cost'] = pointsCost;
+      }
+      if (clearPercentOff) {
+        body['percent_off'] = null;
+      } else if (percentOff != null) {
+        body['percent_off'] = percentOff;
+      }
+      if (clearFreeMinutes) {
+        body['free_minutes'] = null;
+      } else if (freeMinutes != null) {
+        body['free_minutes'] = freeMinutes;
+      }
+      if (clearMinTier) {
+        body['min_tier'] = null;
+      } else if (minTier != null) {
+        body['min_tier'] = minTier.apiValue;
+      }
+      if (clearMaxTier) {
+        body['max_tier'] = null;
+      } else if (maxTier != null) {
+        body['max_tier'] = maxTier.apiValue;
+      }
+      if (isWelcomeGift != null) {
+        body['is_welcome_gift'] = isWelcomeGift;
+      }
+      if (isActive != null) {
+        body['is_active'] = isActive;
+      }
+      if (body.isEmpty) {
+        throw const PortalApiException(
+          message: 'At least one field is required.',
+          code: 'validation_error',
+        );
+      }
+
+      final response = await _dio.patch<dynamic>(
+        AdminApiEndpoints.rewardOfferById(offerId),
+        data: body,
+      );
+      return RewardOffer.fromJson(ApiEnvelope.requireData(response));
+    }, _mapError);
+  }
+
+  @override
+  TaskEither<PortalApiException, PaginatedResult<RewardTrade>> listTrades({
+    int page = 1,
+    int pageSize = 20,
+  }) {
+    return TaskEither.tryCatch(() async {
+      final response = await _dio.get<dynamic>(
+        AdminApiEndpoints.rewardTrades,
+        queryParameters: {'page': page, 'page_size': pageSize},
+      );
+      return PaginatedResult.fromJson(
+        ApiEnvelope.requireData(response),
+        RewardTrade.fromJson,
+      );
+    }, _mapError);
+  }
+
+  PortalApiException _mapError(Object error, StackTrace _) {
+    if (error is PortalApiException) {
+      return error;
+    }
+    if (error is DioException) {
+      return ApiEnvelope.fromDio(error);
+    }
+    return PortalApiException(message: error.toString());
+  }
+}
