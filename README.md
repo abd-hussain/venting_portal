@@ -134,7 +134,7 @@ flutter run -d chrome
 **Release build:**
 
 ```bash
-flutter build web --release
+flutter build web --release -t lib/main_prod.dart
 # Output: build/web/
 ```
 
@@ -147,12 +147,44 @@ flutter build web --release
 Live API docs: [Swagger UI](https://venting-3a5ebaed4621.herokuapp.com/docs#/).
 
 ```bash
-# Default — Heroku staging
+# Default — Heroku API
 flutter run -d chrome
 
 # Local backend
 flutter run -d chrome --dart-define=BASE_URL=http://localhost:8000
 ```
+
+### Deploy to Heroku (portal web app)
+
+The portal is a **separate** Heroku app from the API. It serves Flutter web via Docker + nginx and calls `https://venting-3a5ebaed4621.herokuapp.com/v1/admin/*`.
+
+| Piece | Value |
+|-------|--------|
+| Portal app (default) | `venting-admin-portal` |
+| API | `https://venting-3a5ebaed4621.herokuapp.com` |
+| Stack | `container` (`heroku.yml` + `Dockerfile`) |
+
+**One-time / deploy**
+
+```bash
+heroku login
+chmod +x scripts/deploy_heroku.sh
+./scripts/deploy_heroku.sh
+# or: APP_NAME=my-portal ./scripts/deploy_heroku.sh
+```
+
+Manual equivalent:
+
+```bash
+heroku create venting-admin-portal --stack container
+heroku git:remote -a venting-admin-portal
+git push heroku HEAD:main
+heroku open
+```
+
+Portal URL: `https://venting-admin-portal.herokuapp.com`
+
+To point at a different API, change the `BASE_URL` build-arg in [`Dockerfile`](Dockerfile) (default is already the Heroku API) and redeploy. CORS on the API already allows browser origins (`cors_origins=["*"]`).
 
 ### Authentication (live Admin API)
 
@@ -196,7 +228,10 @@ lib/
     auth/login/     # Login screen + bloc (shipped)
     dashboard/      # Post-login placeholder
 docs/               # Specs (CMS, APIs, schema, usage)
-web/                # Flutter web host (GA4 hook later)
+web/                # Flutter web host + favicon
+Dockerfile          # Multi-stage Flutter web → nginx
+heroku.yml          # Heroku container stack
+scripts/deploy_heroku.sh
 ```
 
 Stack mirrors the Zalleon panel patterns: **Bloc**, **GetIt**, **GoRouter**, **fpdart**, **freezed**, **shared_preferences**.

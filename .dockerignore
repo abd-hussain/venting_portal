@@ -1,0 +1,17 @@
+.git
+.dart_tool
+.idea
+.vscode
+.cursor
+build
+coverage
+**/*.iml
+.flutter-plugins-dependencies
+.packages
+.pub-cache
+.pub
+docs
+test
+*.md
+!README.md
+agent-transcripts
