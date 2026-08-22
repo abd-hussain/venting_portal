@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:venting_portal/presentation/widgets/reason_template_chips.dart';
+import 'package:venting_portal/presentation/widgets/reason_templates.dart';
 import 'package:venting_portal/theme/app_colors.dart';
 
 Future<String?> showApprovePayoutDialog({required BuildContext context}) {
@@ -87,23 +89,32 @@ class _RejectPayoutDialogState extends State<_RejectPayoutDialog> {
         width: 420,
         child: Form(
           key: _formKey,
-          child: TextFormField(
-            controller: _reasonController,
-            maxLines: 4,
-            decoration: const InputDecoration(
-              labelText: 'Reason',
-              alignLabelWithHint: true,
-              helperText: 'Balance will be restored to available',
-            ),
-            validator: (value) {
-              if (value == null || value.trim().isEmpty) {
-                return 'Required';
-              }
-              if (value.trim().length > 2000) {
-                return 'Max 2000 characters';
-              }
-              return null;
-            },
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ReasonTemplateChips(
+                templates: ReasonTemplates.rejectPayout,
+                controller: _reasonController,
+              ),
+              TextFormField(
+                controller: _reasonController,
+                maxLines: 4,
+                decoration: const InputDecoration(
+                  labelText: 'Reason',
+                  alignLabelWithHint: true,
+                  helperText: 'Balance will be restored to available',
+                ),
+                validator: (value) {
+                  if (value == null || value.trim().isEmpty) {
+                    return 'Required';
+                  }
+                  if (value.trim().length > 2000) {
+                    return 'Max 2000 characters';
+                  }
+                  return null;
+                },
+              ),
+            ],
           ),
         ),
       ),

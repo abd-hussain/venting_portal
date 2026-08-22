@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:venting_portal/domain/enums/review_enums.dart';
+import 'package:venting_portal/presentation/widgets/reason_template_chips.dart';
+import 'package:venting_portal/presentation/widgets/reason_templates.dart';
 import 'package:venting_portal/theme/app_colors.dart';
 
 Future<({String reason, bool needsMoreInfo})?> showRejectListenerDialog({
@@ -40,6 +42,10 @@ class _RejectListenerDialogState extends State<_RejectListenerDialog> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              ReasonTemplateChips(
+                templates: ReasonTemplates.rejectListener,
+                controller: _reasonController,
+              ),
               TextFormField(
                 controller: _reasonController,
                 maxLines: 4,
@@ -47,6 +53,7 @@ class _RejectListenerDialogState extends State<_RejectListenerDialog> {
                 decoration: const InputDecoration(
                   labelText: 'Reason',
                   alignLabelWithHint: true,
+                  helperText: 'Pick a template, then refine if needed',
                 ),
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {

@@ -553,7 +553,8 @@ as List<FunnelStage>,
 /// @nodoc
 mixin _$GaEmbedConfig {
 
-@JsonKey(name: 'measurement_id') String get measurementId;
+@JsonKey(name: 'measurement_id') String get measurementId;/// Looker Studio / GA dashboard embed URL (optional; also via app config).
+@JsonKey(name: 'looker_studio_url') String get lookerStudioUrl;
 /// Create a copy of GaEmbedConfig
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -566,16 +567,16 @@ $GaEmbedConfigCopyWith<GaEmbedConfig> get copyWith => _$GaEmbedConfigCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GaEmbedConfig&&(identical(other.measurementId, measurementId) || other.measurementId == measurementId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GaEmbedConfig&&(identical(other.measurementId, measurementId) || other.measurementId == measurementId)&&(identical(other.lookerStudioUrl, lookerStudioUrl) || other.lookerStudioUrl == lookerStudioUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,measurementId);
+int get hashCode => Object.hash(runtimeType,measurementId,lookerStudioUrl);
 
 @override
 String toString() {
-  return 'GaEmbedConfig(measurementId: $measurementId)';
+  return 'GaEmbedConfig(measurementId: $measurementId, lookerStudioUrl: $lookerStudioUrl)';
 }
 
 
@@ -586,7 +587,7 @@ abstract mixin class $GaEmbedConfigCopyWith<$Res>  {
   factory $GaEmbedConfigCopyWith(GaEmbedConfig value, $Res Function(GaEmbedConfig) _then) = _$GaEmbedConfigCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'measurement_id') String measurementId
+@JsonKey(name: 'measurement_id') String measurementId,@JsonKey(name: 'looker_studio_url') String lookerStudioUrl
 });
 
 
@@ -603,9 +604,10 @@ class _$GaEmbedConfigCopyWithImpl<$Res>
 
 /// Create a copy of GaEmbedConfig
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? measurementId = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? measurementId = null,Object? lookerStudioUrl = null,}) {
   return _then(_self.copyWith(
 measurementId: null == measurementId ? _self.measurementId : measurementId // ignore: cast_nullable_to_non_nullable
+as String,lookerStudioUrl: null == lookerStudioUrl ? _self.lookerStudioUrl : lookerStudioUrl // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -691,10 +693,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'measurement_id')  String measurementId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'measurement_id')  String measurementId, @JsonKey(name: 'looker_studio_url')  String lookerStudioUrl)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GaEmbedConfig() when $default != null:
-return $default(_that.measurementId);case _:
+return $default(_that.measurementId,_that.lookerStudioUrl);case _:
   return orElse();
 
 }
@@ -712,10 +714,10 @@ return $default(_that.measurementId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'measurement_id')  String measurementId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'measurement_id')  String measurementId, @JsonKey(name: 'looker_studio_url')  String lookerStudioUrl)  $default,) {final _that = this;
 switch (_that) {
 case _GaEmbedConfig():
-return $default(_that.measurementId);case _:
+return $default(_that.measurementId,_that.lookerStudioUrl);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -732,10 +734,10 @@ return $default(_that.measurementId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'measurement_id')  String measurementId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'measurement_id')  String measurementId, @JsonKey(name: 'looker_studio_url')  String lookerStudioUrl)?  $default,) {final _that = this;
 switch (_that) {
 case _GaEmbedConfig() when $default != null:
-return $default(_that.measurementId);case _:
+return $default(_that.measurementId,_that.lookerStudioUrl);case _:
   return null;
 
 }
@@ -747,10 +749,12 @@ return $default(_that.measurementId);case _:
 @JsonSerializable()
 
 class _GaEmbedConfig implements GaEmbedConfig {
-  const _GaEmbedConfig({@JsonKey(name: 'measurement_id') this.measurementId = ''});
+  const _GaEmbedConfig({@JsonKey(name: 'measurement_id') this.measurementId = '', @JsonKey(name: 'looker_studio_url') this.lookerStudioUrl = ''});
   factory _GaEmbedConfig.fromJson(Map<String, dynamic> json) => _$GaEmbedConfigFromJson(json);
 
 @override@JsonKey(name: 'measurement_id') final  String measurementId;
+/// Looker Studio / GA dashboard embed URL (optional; also via app config).
+@override@JsonKey(name: 'looker_studio_url') final  String lookerStudioUrl;
 
 /// Create a copy of GaEmbedConfig
 /// with the given fields replaced by the non-null parameter values.
@@ -765,16 +769,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GaEmbedConfig&&(identical(other.measurementId, measurementId) || other.measurementId == measurementId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GaEmbedConfig&&(identical(other.measurementId, measurementId) || other.measurementId == measurementId)&&(identical(other.lookerStudioUrl, lookerStudioUrl) || other.lookerStudioUrl == lookerStudioUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,measurementId);
+int get hashCode => Object.hash(runtimeType,measurementId,lookerStudioUrl);
 
 @override
 String toString() {
-  return 'GaEmbedConfig(measurementId: $measurementId)';
+  return 'GaEmbedConfig(measurementId: $measurementId, lookerStudioUrl: $lookerStudioUrl)';
 }
 
 
@@ -785,7 +789,7 @@ abstract mixin class _$GaEmbedConfigCopyWith<$Res> implements $GaEmbedConfigCopy
   factory _$GaEmbedConfigCopyWith(_GaEmbedConfig value, $Res Function(_GaEmbedConfig) _then) = __$GaEmbedConfigCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'measurement_id') String measurementId
+@JsonKey(name: 'measurement_id') String measurementId,@JsonKey(name: 'looker_studio_url') String lookerStudioUrl
 });
 
 
@@ -802,9 +806,10 @@ class __$GaEmbedConfigCopyWithImpl<$Res>
 
 /// Create a copy of GaEmbedConfig
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? measurementId = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? measurementId = null,Object? lookerStudioUrl = null,}) {
   return _then(_GaEmbedConfig(
 measurementId: null == measurementId ? _self.measurementId : measurementId // ignore: cast_nullable_to_non_nullable
+as String,lookerStudioUrl: null == lookerStudioUrl ? _self.lookerStudioUrl : lookerStudioUrl // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }

@@ -79,6 +79,11 @@ class RewardsBloc extends Bloc<RewardsEvent, RewardsState> {
         .listOffers(page: state.offersPage, pageSize: state.offersPageSize)
         .run();
 
+    // Soft-load first page of trades for the impact strip (non-blocking on failure).
+    final tradesResult = await _repository
+        .listTrades(page: 1, pageSize: state.tradesPageSize)
+        .run();
+
     result.fold(
       (error) {
         emit(
@@ -96,6 +101,11 @@ class RewardsBloc extends Bloc<RewardsEvent, RewardsState> {
             offersTotal: page.total,
             offersPage: page.page,
             offersPageSize: page.pageSize,
+            trades: tradesResult.fold((_) => state.trades, (t) => t.items),
+            tradesTotal: tradesResult.fold(
+              (_) => state.tradesTotal,
+              (t) => t.total,
+            ),
             errorMessage: null,
           ),
         );

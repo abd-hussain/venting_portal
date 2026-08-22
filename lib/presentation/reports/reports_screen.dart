@@ -14,6 +14,7 @@ import 'package:venting_portal/presentation/reports/bloc/reports_bloc.dart';
 import 'package:venting_portal/presentation/reports/bloc/reports_event.dart';
 import 'package:venting_portal/presentation/reports/bloc/reports_state.dart';
 import 'package:venting_portal/presentation/reports/widgets/report_dialogs.dart';
+import 'package:venting_portal/presentation/widgets/role_empty_state.dart';
 import 'package:venting_portal/theme/app_colors.dart';
 
 String _formatDateTime(DateTime value) {
@@ -372,7 +373,11 @@ class _ReportsList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (reports.isEmpty) {
-      return const Center(child: Text('No reports for this filter.'));
+      return const RoleEmptyState(
+        module: 'reports',
+        message: 'No reports for this filter.',
+        icon: Icons.flag_outlined,
+      );
     }
 
     return DecoratedBox(

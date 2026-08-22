@@ -9,6 +9,7 @@ import 'package:venting_portal/domain/services/session_service.dart';
 import 'package:venting_portal/presentation/users/bloc/users_bloc.dart';
 import 'package:venting_portal/presentation/users/bloc/users_event.dart';
 import 'package:venting_portal/presentation/users/bloc/users_state.dart';
+import 'package:venting_portal/presentation/widgets/role_empty_state.dart';
 import 'package:venting_portal/theme/app_colors.dart';
 import 'package:venting_portal/utils/app_routes.dart';
 
@@ -247,7 +248,11 @@ class _UsersTabState extends State<_UsersTab> {
       );
     }
     if (state.users.isEmpty) {
-      return const Center(child: Text('No users found.'));
+      return const RoleEmptyState(
+        module: 'users',
+        message: 'No users found.',
+        icon: Icons.people_outline,
+      );
     }
 
     return Card(
@@ -401,7 +406,11 @@ class _VentorsTabState extends State<_VentorsTab> {
       );
     }
     if (state.ventors.isEmpty) {
-      return const Center(child: Text('No ventors found.'));
+      return const RoleEmptyState(
+        module: 'users',
+        message: 'No ventors found.',
+        icon: Icons.people_outline,
+      );
     }
 
     return Card(
@@ -521,7 +530,11 @@ class _ListenersTab extends StatelessWidget {
       );
     }
     if (state.listeners.isEmpty) {
-      return const Center(child: Text('No listeners found.'));
+      return const RoleEmptyState(
+        module: 'users',
+        message: 'No listeners found.',
+        icon: Icons.headset_mic_outlined,
+      );
     }
 
     return Card(

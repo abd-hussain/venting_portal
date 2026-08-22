@@ -33,10 +33,16 @@ Map<String, dynamic> _$AnalyticsFunnelsToJson(_AnalyticsFunnels instance) =>
     <String, dynamic>{'stages': instance.stages};
 
 _GaEmbedConfig _$GaEmbedConfigFromJson(Map<String, dynamic> json) =>
-    _GaEmbedConfig(measurementId: json['measurement_id'] as String? ?? '');
+    _GaEmbedConfig(
+      measurementId: json['measurement_id'] as String? ?? '',
+      lookerStudioUrl: json['looker_studio_url'] as String? ?? '',
+    );
 
 Map<String, dynamic> _$GaEmbedConfigToJson(_GaEmbedConfig instance) =>
-    <String, dynamic>{'measurement_id': instance.measurementId};
+    <String, dynamic>{
+      'measurement_id': instance.measurementId,
+      'looker_studio_url': instance.lookerStudioUrl,
+    };
 
 _InviteStats _$InviteStatsFromJson(Map<String, dynamic> json) => _InviteStats(
   inviteCodes: (json['invite_codes'] as num?)?.toInt() ?? 0,

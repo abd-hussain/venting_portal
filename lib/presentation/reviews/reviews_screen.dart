@@ -9,6 +9,8 @@ import 'package:venting_portal/presentation/reviews/bloc/reviews_bloc.dart';
 import 'package:venting_portal/presentation/reviews/bloc/reviews_event.dart';
 import 'package:venting_portal/presentation/reviews/bloc/reviews_state.dart';
 import 'package:venting_portal/presentation/reviews/widgets/review_dialogs.dart';
+import 'package:venting_portal/presentation/widgets/identity_doc_viewer.dart';
+import 'package:venting_portal/presentation/widgets/role_empty_state.dart';
 import 'package:venting_portal/theme/app_colors.dart';
 
 String _formatDateTime(DateTime value) {
@@ -189,13 +191,9 @@ class _ReviewsView extends StatelessWidget {
       );
     }
     if (state.queue.isEmpty) {
-      return Center(
-        child: Text(
-          'Queue is empty.',
-          style: Theme.of(
-            context,
-          ).textTheme.bodyLarge?.copyWith(color: AppColors.textSecondary),
-        ),
+      return const RoleEmptyState(
+        module: 'reviews',
+        icon: Icons.how_to_reg_outlined,
       );
     }
 
@@ -479,6 +477,34 @@ class _ReviewDetailSheet extends StatelessWidget {
                                 url: state.identity!.selfieUrl,
                               ),
                             ],
+                          ),
+                          const SizedBox(height: 12),
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: FilledButton.tonalIcon(
+                              onPressed: isBusy
+                                  ? null
+                                  : () => IdentityDocViewer.show(
+                                      context: context,
+                                      selfieUrl: state.identity!.selfieUrl,
+                                      documentFrontUrl:
+                                          state.identity!.documentFrontUrl,
+                                      documentBackUrl:
+                                          state.identity!.documentBackUrl,
+                                      onApprove: () =>
+                                          context.read<ReviewsBloc>().add(
+                                            ReviewsEvent.approveRequested(
+                                              listener.id,
+                                            ),
+                                          ),
+                                      onReject: () =>
+                                          _reject(context, listener.id),
+                                    ),
+                              icon: const Icon(Icons.compare),
+                              label: const Text(
+                                'Side-by-side review (zoom / shortcuts)',
+                              ),
+                            ),
                           ),
                           const SizedBox(height: 12),
                           Align(

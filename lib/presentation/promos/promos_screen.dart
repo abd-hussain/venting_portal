@@ -9,6 +9,7 @@ import 'package:venting_portal/presentation/promos/bloc/promos_bloc.dart';
 import 'package:venting_portal/presentation/promos/bloc/promos_event.dart';
 import 'package:venting_portal/presentation/promos/bloc/promos_state.dart';
 import 'package:venting_portal/presentation/promos/widgets/promo_code_dialog.dart';
+import 'package:venting_portal/presentation/widgets/promo_impact_panel.dart';
 import 'package:venting_portal/theme/app_colors.dart';
 
 String _formatDateTime(DateTime value) {
@@ -147,6 +148,11 @@ class _PromosView extends StatelessWidget {
                       ),
                     ],
                   ],
+                ),
+                const SizedBox(height: 16),
+                PromoImpactPanel(
+                  codes: state.codes,
+                  redemptions: state.redemptions,
                 ),
                 const SizedBox(height: 16),
                 Expanded(

@@ -10,6 +10,7 @@ import 'package:venting_portal/presentation/users/bloc/user_detail_bloc.dart';
 import 'package:venting_portal/presentation/users/bloc/user_detail_event.dart';
 import 'package:venting_portal/presentation/users/bloc/user_detail_state.dart';
 import 'package:venting_portal/presentation/users/widgets/user_dialogs.dart';
+import 'package:venting_portal/presentation/widgets/risk_signals_strip.dart';
 import 'package:venting_portal/theme/app_colors.dart';
 import 'package:venting_portal/utils/app_routes.dart';
 
@@ -243,6 +244,8 @@ class _OverviewColumn extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        RiskSignalsStrip(signals: buildDossierRiskSignals(dossier)),
+        const SizedBox(height: 12),
         Card(
           margin: EdgeInsets.zero,
           child: Padding(

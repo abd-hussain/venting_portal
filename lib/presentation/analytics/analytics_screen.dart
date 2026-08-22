@@ -11,6 +11,7 @@ import 'package:venting_portal/domain/services/session_service.dart';
 import 'package:venting_portal/presentation/analytics/bloc/analytics_bloc.dart';
 import 'package:venting_portal/presentation/analytics/bloc/analytics_event.dart';
 import 'package:venting_portal/presentation/analytics/bloc/analytics_state.dart';
+import 'package:venting_portal/presentation/widgets/looker_studio_panel.dart';
 import 'package:venting_portal/theme/app_colors.dart';
 import 'package:venting_portal/utils/app_routes.dart';
 
@@ -518,6 +519,8 @@ class _GaPanel extends StatelessWidget {
             ),
           ],
         ),
+        const SizedBox(height: 24),
+        LookerStudioPanel(embedUrl: config.lookerStudioUrl, measurementId: id),
       ],
     );
   }

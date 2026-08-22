@@ -185,6 +185,27 @@ heroku open
 Portal URL: `https://venting-admin-portal-eb68031dc511.herokuapp.com`  
 (also: `https://venting-admin-portal.herokuapp.com` if DNS alias is active)
 
+### Custom domain (`admin.venting.app`)
+
+Point the product domain at the Heroku portal app (HTTPS via Heroku ACM):
+
+```bash
+# Add domain to the portal app
+heroku domains:add admin.venting.app -a venting-admin-portal
+
+# Note the DNS target Heroku prints (e.g. venting-admin-portal-….herokuapp.com
+# or a *.herokudns.com CNAME). Then at your DNS provider:
+#   CNAME  admin  →  <heroku-dns-target>
+# Wait for DNS, then enable HTTPS:
+heroku certs:auto:enable -a venting-admin-portal
+# or rely on Automatic Certificate Management after the domain verifies:
+heroku domains -a venting-admin-portal
+```
+
+Favicon / PWA icons are already in `web/` — once the custom domain resolves, the portal feels productized at `https://admin.venting.app`.
+
+**Looker Studio on `/analytics`:** expose `looker_studio_url` from A97 (alongside `measurement_id`), or leave empty and use the DebugView checklist on that page to verify §9.4 events (`admin_login`, `review_approve` / `review_reject`, `payout_decide`, `user_moderate`, `config_update`, `broadcast_sent`).
+
 To point at a different API, change the `BASE_URL` build-arg in [`Dockerfile`](Dockerfile) (default is already the Heroku API) and redeploy. CORS on the API already allows browser origins (`cors_origins=["*"]`).
 
 ### Authentication (live Admin API)

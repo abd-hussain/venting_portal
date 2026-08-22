@@ -10,6 +10,7 @@ import 'package:venting_portal/presentation/rewards/bloc/rewards_bloc.dart';
 import 'package:venting_portal/presentation/rewards/bloc/rewards_event.dart';
 import 'package:venting_portal/presentation/rewards/bloc/rewards_state.dart';
 import 'package:venting_portal/presentation/rewards/widgets/reward_offer_dialog.dart';
+import 'package:venting_portal/presentation/widgets/reward_impact_panel.dart';
 import 'package:venting_portal/theme/app_colors.dart';
 
 String _formatDateTime(DateTime value) {
@@ -137,6 +138,8 @@ class _RewardsView extends StatelessWidget {
                     ),
                   ),
                 ],
+                const SizedBox(height: 16),
+                RewardImpactPanel(offers: state.offers, trades: state.trades),
                 const SizedBox(height: 16),
                 Expanded(
                   child: tabIndex == 0

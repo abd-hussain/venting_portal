@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:venting_portal/di/di_container.dart';
+import 'package:venting_portal/domain/entities/booking_session.dart';
 import 'package:venting_portal/domain/enums/admin_permissions.dart';
 import 'package:venting_portal/domain/enums/process_status.dart';
 import 'package:venting_portal/domain/enums/session_enums.dart';
@@ -10,6 +11,7 @@ import 'package:venting_portal/presentation/sessions/bloc/sessions_bloc.dart';
 import 'package:venting_portal/presentation/sessions/bloc/sessions_event.dart';
 import 'package:venting_portal/presentation/sessions/bloc/sessions_state.dart';
 import 'package:venting_portal/presentation/sessions/widgets/session_dialogs.dart';
+import 'package:venting_portal/presentation/widgets/role_empty_state.dart';
 import 'package:venting_portal/theme/app_colors.dart';
 
 String _formatDateTime(DateTime value) {
@@ -270,13 +272,10 @@ class _SessionsQueue extends StatelessWidget {
     }
 
     if (state.sessions.isEmpty) {
-      return Center(
-        child: Text(
-          'No sessions found.',
-          style: Theme.of(
-            context,
-          ).textTheme.bodyLarge?.copyWith(color: AppColors.textSecondary),
-        ),
+      return const RoleEmptyState(
+        module: 'sessions',
+        message: 'No sessions found.',
+        icon: Icons.event_busy_outlined,
       );
     }
 
@@ -969,8 +968,9 @@ class _SessionDetailSheet extends StatelessWidget {
                                   ? null
                                   : () => _refund(
                                       context,
-                                      sessionId: session.id,
-                                      maxAmount: paid - refunded,
+                                      session: session,
+                                      paid: paid,
+                                      refunded: refunded,
                                     ),
                               icon: const Icon(Icons.replay),
                               label: const Text('Refund'),
@@ -1003,20 +1003,28 @@ class _SessionDetailSheet extends StatelessWidget {
 
   Future<void> _refund(
     BuildContext context, {
-    required String sessionId,
-    required double maxAmount,
+    required BookingSession session,
+    required double paid,
+    required double refunded,
   }) async {
     final amount = await showRefundSessionDialog(
       context: context,
-      maxAmount: maxAmount,
+      preview: RefundPreview(
+        amountPaid: paid,
+        alreadyRefunded: refunded,
+        refundable: (paid - refunded).clamp(0, paid),
+        currency: session.payment?.currency ?? session.currency ?? 'USD',
+        ventorId: session.ventorId,
+        listenerId: session.listenerId,
+      ),
     );
-    if (amount == null || !context.mounted) {
+    if (amount == null || amount < 0 || !context.mounted) {
       return;
     }
     // Dialog uses 0 as sentinel for full refund (null amount to API).
     context.read<SessionsBloc>().add(
       SessionsEvent.refundRequested(
-        sessionId: sessionId,
+        sessionId: session.id,
         amount: amount == 0 ? null : amount,
       ),
     );

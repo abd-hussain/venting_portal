@@ -9,7 +9,9 @@ import 'package:venting_portal/domain/services/session_service.dart';
 import 'package:venting_portal/presentation/payouts/bloc/payouts_bloc.dart';
 import 'package:venting_portal/presentation/payouts/bloc/payouts_event.dart';
 import 'package:venting_portal/presentation/payouts/bloc/payouts_state.dart';
+import 'package:venting_portal/presentation/payouts/payout_csv.dart';
 import 'package:venting_portal/presentation/payouts/widgets/payout_dialogs.dart';
+import 'package:venting_portal/presentation/widgets/role_empty_state.dart';
 import 'package:venting_portal/theme/app_colors.dart';
 
 String _formatDateTime(DateTime value) {
@@ -99,6 +101,13 @@ class _PayoutsView extends StatelessWidget {
         }
 
         if (state.selectedPayout != null && canApprove) {
+          final payout = state.selectedPayout!;
+          context.read<PayoutsBloc>().add(
+            PayoutsEvent.listenerIdChanged(payout.listenerId),
+          );
+          context.read<PayoutsBloc>().add(
+            const PayoutsEvent.loadWalletRequested(),
+          );
           await showModalBottomSheet<void>(
             context: context,
             isScrollControlled: true,
@@ -138,6 +147,24 @@ class _PayoutsView extends StatelessWidget {
                           color: AppColors.textSecondary,
                         ),
                       ),
+                    ),
+                    IconButton(
+                      tooltip: 'Export CSV',
+                      onPressed: isBusy || state.payouts.isEmpty
+                          ? null
+                          : () async {
+                              await copyPayoutsCsv(state.payouts);
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      'Copied ${state.payouts.length} payouts as CSV',
+                                    ),
+                                  ),
+                                );
+                              }
+                            },
+                      icon: const Icon(Icons.download_outlined),
                     ),
                     IconButton(
                       tooltip: 'Refresh',
@@ -269,13 +296,10 @@ class _PayoutsQueue extends StatelessWidget {
     }
 
     if (state.payouts.isEmpty) {
-      return Center(
-        child: Text(
-          'No ${state.statusFilter.label.toLowerCase()} payouts.',
-          style: Theme.of(
-            context,
-          ).textTheme.bodyLarge?.copyWith(color: AppColors.textSecondary),
-        ),
+      return RoleEmptyState(
+        module: 'payouts',
+        message: 'No ${state.statusFilter.label.toLowerCase()} payouts.',
+        icon: Icons.account_balance_wallet_outlined,
       );
     }
 
@@ -358,7 +382,7 @@ class _PayoutDetailSheet extends StatelessWidget {
 
         return SafeArea(
           child: SizedBox(
-            height: MediaQuery.sizeOf(context).height * 0.75,
+            height: MediaQuery.sizeOf(context).height * 0.88,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
               child: Column(
@@ -368,7 +392,7 @@ class _PayoutDetailSheet extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          'Payout detail',
+                          'Payout workbench',
                           style: Theme.of(context).textTheme.titleLarge,
                         ),
                       ),
@@ -377,6 +401,13 @@ class _PayoutDetailSheet extends StatelessWidget {
                         icon: const Icon(Icons.close),
                       ),
                     ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Wallet ledger · payout detail · approve with reference',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                   const SizedBox(height: 12),
                   if (state.detailStatus == ProcessStatus.loading &&
@@ -396,6 +427,55 @@ class _PayoutDetailSheet extends StatelessWidget {
                     Expanded(
                       child: ListView(
                         children: [
+                          if (state.walletStatus == ProcessStatus.loading &&
+                              state.wallet == null)
+                            const Padding(
+                              padding: EdgeInsets.only(bottom: 16),
+                              child: LinearProgressIndicator(),
+                            )
+                          else if (state.wallet != null) ...[
+                            Text(
+                              'Wallet',
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                            const SizedBox(height: 8),
+                            _DetailRow(
+                              label: 'Available',
+                              value: _money(state.wallet!.availableBalance),
+                            ),
+                            _DetailRow(
+                              label: 'Pending',
+                              value: _money(state.wallet!.pendingBalance),
+                            ),
+                            _DetailRow(
+                              label: 'Lifetime',
+                              value: _money(state.wallet!.lifetimeEarned),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              'Recent ledger',
+                              style: Theme.of(context).textTheme.titleSmall,
+                            ),
+                            const SizedBox(height: 4),
+                            for (final entry in state.wallet!.ledger.items.take(
+                              8,
+                            ))
+                              ListTile(
+                                dense: true,
+                                contentPadding: EdgeInsets.zero,
+                                title: Text(entry.entryType.label),
+                                subtitle: Text(
+                                  _formatDateTime(entry.createdAt),
+                                ),
+                                trailing: Text(_money(entry.amount)),
+                              ),
+                            const Divider(height: 24),
+                          ],
+                          Text(
+                            'Payout',
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 8),
                           _DetailRow(label: 'ID', value: payout.id),
                           _DetailRow(
                             label: 'Listener',
@@ -490,7 +570,7 @@ class _PayoutDetailSheet extends StatelessWidget {
                               onPressed: isBusy
                                   ? null
                                   : () => _approve(context, payout),
-                              child: const Text('Approve'),
+                              child: const Text('Approve with reference'),
                             ),
                           ),
                         ],

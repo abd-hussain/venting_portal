@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:venting_portal/domain/entities/session_report.dart';
 import 'package:venting_portal/domain/enums/report_enums.dart';
+import 'package:venting_portal/presentation/widgets/reason_template_chips.dart';
+import 'package:venting_portal/presentation/widgets/reason_templates.dart';
 import 'package:venting_portal/theme/app_colors.dart';
 
 Future<({ReportStatus status, String? resolutionNote, bool assignToMe})?>
@@ -255,6 +257,10 @@ class _ModerationDialogState extends State<_ModerationDialog> {
                 },
               ),
               const SizedBox(height: 12),
+              ReasonTemplateChips(
+                templates: ReasonTemplates.forModeration(_action),
+                controller: _reasonController,
+              ),
               TextField(
                 controller: _reasonController,
                 maxLines: 3,

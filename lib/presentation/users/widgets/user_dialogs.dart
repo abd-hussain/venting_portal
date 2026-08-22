@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:venting_portal/presentation/widgets/reason_template_chips.dart';
+import 'package:venting_portal/presentation/widgets/reason_templates.dart';
 import 'package:venting_portal/theme/app_colors.dart';
 
 Future<({String reason, DateTime? suspendedUntil})?> showSuspendUserDialog({
@@ -68,6 +70,10 @@ class _SuspendUserDialogState extends State<_SuspendUserDialog> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              ReasonTemplateChips(
+                templates: ReasonTemplates.suspendUser,
+                controller: _reasonController,
+              ),
               TextFormField(
                 controller: _reasonController,
                 maxLines: 3,
@@ -75,6 +81,7 @@ class _SuspendUserDialogState extends State<_SuspendUserDialog> {
                 decoration: const InputDecoration(
                   labelText: 'Reason',
                   alignLabelWithHint: true,
+                  helperText: 'Template + free text required for audit',
                 ),
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
@@ -139,6 +146,7 @@ Future<String?> showReasonDialog({
   required String title,
   required String confirmLabel,
   Color? confirmColor,
+  List<String> templates = const [],
 }) {
   return showDialog<String>(
     context: context,
@@ -146,6 +154,7 @@ Future<String?> showReasonDialog({
       title: title,
       confirmLabel: confirmLabel,
       confirmColor: confirmColor,
+      templates: templates,
     ),
   );
 }
@@ -155,11 +164,13 @@ class _ReasonDialog extends StatefulWidget {
     required this.title,
     required this.confirmLabel,
     this.confirmColor,
+    this.templates = const [],
   });
 
   final String title;
   final String confirmLabel;
   final Color? confirmColor;
+  final List<String> templates;
 
   @override
   State<_ReasonDialog> createState() => _ReasonDialogState();
@@ -183,20 +194,31 @@ class _ReasonDialogState extends State<_ReasonDialog> {
         width: 420,
         child: Form(
           key: _formKey,
-          child: TextFormField(
-            controller: _reasonController,
-            maxLines: 4,
-            maxLength: 2000,
-            decoration: const InputDecoration(
-              labelText: 'Reason',
-              alignLabelWithHint: true,
-            ),
-            validator: (value) {
-              if (value == null || value.trim().isEmpty) {
-                return 'Required';
-              }
-              return null;
-            },
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (widget.templates.isNotEmpty)
+                ReasonTemplateChips(
+                  templates: widget.templates,
+                  controller: _reasonController,
+                ),
+              TextFormField(
+                controller: _reasonController,
+                maxLines: 4,
+                maxLength: 2000,
+                decoration: const InputDecoration(
+                  labelText: 'Reason',
+                  alignLabelWithHint: true,
+                  helperText: 'Required for audit quality',
+                ),
+                validator: (value) {
+                  if (value == null || value.trim().isEmpty) {
+                    return 'Required';
+                  }
+                  return null;
+                },
+              ),
+            ],
           ),
         ),
       ),
@@ -413,6 +435,7 @@ Future<String?> showBanUserDialog({required BuildContext context}) {
     title: 'Ban user',
     confirmLabel: 'Ban',
     confirmColor: AppColors.error,
+    templates: ReasonTemplates.banUser,
   );
 }
 
@@ -429,5 +452,6 @@ Future<String?> showForceLogoutDialog({required BuildContext context}) {
     context: context,
     title: 'Force logout',
     confirmLabel: 'Revoke sessions',
+    templates: ReasonTemplates.forceLogout,
   );
 }

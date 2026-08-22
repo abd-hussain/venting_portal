@@ -29,6 +29,9 @@ abstract class AnalyticsFunnels with _$AnalyticsFunnels {
 abstract class GaEmbedConfig with _$GaEmbedConfig {
   const factory GaEmbedConfig({
     @JsonKey(name: 'measurement_id') @Default('') String measurementId,
+
+    /// Looker Studio / GA dashboard embed URL (optional; also via app config).
+    @JsonKey(name: 'looker_studio_url') @Default('') String lookerStudioUrl,
   }) = _GaEmbedConfig;
 
   factory GaEmbedConfig.fromJson(Map<String, dynamic> json) =>
