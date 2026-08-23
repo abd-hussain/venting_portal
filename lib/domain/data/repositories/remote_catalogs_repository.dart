@@ -30,22 +30,34 @@ class RemoteCatalogsRepository implements CatalogsRepository {
     required String nameAr,
     required bool isActive,
     String? topicGroup,
+    List<int>? imageBytes,
+    String? imageFileName,
   }) {
     return TaskEither.tryCatch(() async {
-      final body = <String, dynamic>{
+      final fields = <String, dynamic>{
         'name_en': nameEn.trim(),
         'name_ar': nameAr.trim(),
         'is_active': isActive,
       };
       if (type == CatalogType.comfortAreas) {
-        body['topic_group'] = topicGroup?.trim().isEmpty == true
+        fields['topic_group'] = topicGroup?.trim().isEmpty == true
             ? null
             : topicGroup?.trim();
       }
 
+      final dynamic data;
+      if (imageBytes != null && imageFileName != null) {
+        data = FormData.fromMap({
+          ...fields,
+          'image': MultipartFile.fromBytes(imageBytes, filename: imageFileName),
+        });
+      } else {
+        data = fields;
+      }
+
       final response = await _dio.put<dynamic>(
         _itemPath(type, id.trim()),
-        data: body,
+        data: data,
       );
       return CatalogItem.fromJson(ApiEnvelope.requireData(response));
     }, _mapError);

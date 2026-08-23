@@ -177,7 +177,10 @@ _ListenerSummary _$ListenerSummaryFromJson(Map<String, dynamic> json) =>
       isVerified: json['is_verified'] as bool? ?? false,
       profileStatus: json['profile_status'] as String,
       rating: (json['rating'] as num?)?.toDouble() ?? 0,
+      ratingCount: (json['rating_count'] as num?)?.toInt() ?? 0,
+      ratePerMinute: (json['rate_per_minute'] as num?)?.toDouble() ?? 0,
       sessionCount: (json['session_count'] as num?)?.toInt() ?? 0,
+      favoriteCount: (json['favorite_count'] as num?)?.toInt() ?? 0,
       createdAt: DateTime.parse(json['created_at'] as String),
     );
 
@@ -192,7 +195,46 @@ Map<String, dynamic> _$ListenerSummaryToJson(_ListenerSummary instance) =>
       'is_verified': instance.isVerified,
       'profile_status': instance.profileStatus,
       'rating': instance.rating,
+      'rating_count': instance.ratingCount,
+      'rate_per_minute': instance.ratePerMinute,
       'session_count': instance.sessionCount,
+      'favorite_count': instance.favoriteCount,
+      'created_at': instance.createdAt.toIso8601String(),
+    };
+
+_ListenerDetail _$ListenerDetailFromJson(Map<String, dynamic> json) =>
+    _ListenerDetail(
+      id: json['id'] as String,
+      email: json['email'] as String,
+      fullName: json['full_name'] as String,
+      avatarUrl: json['avatar_url'] as String?,
+      isActive: json['is_active'] as bool,
+      isOnline: json['is_online'] as bool? ?? false,
+      isVerified: json['is_verified'] as bool? ?? false,
+      profileStatus: json['profile_status'] as String,
+      rating: (json['rating'] as num?)?.toDouble() ?? 0,
+      ratingCount: (json['rating_count'] as num?)?.toInt() ?? 0,
+      sessionCount: (json['session_count'] as num?)?.toInt() ?? 0,
+      favoriteCount: (json['favorite_count'] as num?)?.toInt() ?? 0,
+      ratePerMinute: (json['rate_per_minute'] as num?)?.toDouble() ?? 0,
+      createdAt: DateTime.parse(json['created_at'] as String),
+    );
+
+Map<String, dynamic> _$ListenerDetailToJson(_ListenerDetail instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'email': instance.email,
+      'full_name': instance.fullName,
+      'avatar_url': instance.avatarUrl,
+      'is_active': instance.isActive,
+      'is_online': instance.isOnline,
+      'is_verified': instance.isVerified,
+      'profile_status': instance.profileStatus,
+      'rating': instance.rating,
+      'rating_count': instance.ratingCount,
+      'session_count': instance.sessionCount,
+      'favorite_count': instance.favoriteCount,
+      'rate_per_minute': instance.ratePerMinute,
       'created_at': instance.createdAt.toIso8601String(),
     };
 

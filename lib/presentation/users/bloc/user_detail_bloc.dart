@@ -154,6 +154,87 @@ class UserDetailBloc extends Bloc<UserDetailEvent, UserDetailState> {
             },
           );
         },
+        updateListenerMetricsRequested: (e) async {
+          emit(
+            state.copyWith(
+              actionStatus: ProcessStatus.loading,
+              actionErrorMessage: null,
+              successMessage: null,
+            ),
+          );
+          final result = await _repository
+              .updateListener(
+                listenerId: state.userId,
+                ratePerMinute: e.ratePerMinute,
+                rating: e.rating,
+                ratingCount: e.ratingCount,
+              )
+              .run();
+          await result.fold(
+            (error) async {
+              emit(
+                state.copyWith(
+                  actionStatus: ProcessStatus.error,
+                  actionErrorMessage: error.message,
+                ),
+              );
+            },
+            (detail) async {
+              emit(
+                state.copyWith(
+                  actionStatus: ProcessStatus.success,
+                  listenerDetail: detail,
+                  successMessage: 'Listener rate and rating updated.',
+                ),
+              );
+            },
+          );
+        },
+        updateSessionRatingRequested: (e) async {
+          emit(
+            state.copyWith(
+              actionStatus: ProcessStatus.loading,
+              actionErrorMessage: null,
+              successMessage: null,
+            ),
+          );
+          final result = await _repository
+              .updateSessionRating(
+                ratingId: e.ratingId,
+                stars: e.stars,
+                review: e.review,
+                clearReview: e.clearReview,
+              )
+              .run();
+          await result.fold(
+            (error) async {
+              emit(
+                state.copyWith(
+                  actionStatus: ProcessStatus.error,
+                  actionErrorMessage: error.message,
+                ),
+              );
+            },
+            (updated) async {
+              emit(
+                state.copyWith(
+                  actionStatus: ProcessStatus.success,
+                  listenerRatings: state.listenerRatings
+                      .map((row) => row.id == updated.id ? updated : row)
+                      .toList(),
+                  successMessage: 'Review updated.',
+                ),
+              );
+              final listenerResult = await _repository
+                  .getListener(state.userId)
+                  .run();
+              listenerResult.fold(
+                (_) {},
+                (detail) => emit(state.copyWith(listenerDetail: detail)),
+              );
+            },
+          );
+        },
         clearMessages: (_) async => emit(
           state.copyWith(
             successMessage: null,
@@ -187,6 +268,8 @@ class UserDetailBloc extends Bloc<UserDetailEvent, UserDetailState> {
             dossier: dossier,
             errorMessage: null,
             ventorDetail: null,
+            listenerDetail: null,
+            listenerRatings: const [],
           ),
         );
         if (dossier.userRole == PortalUserRole.ventor) {
@@ -195,8 +278,46 @@ class UserDetailBloc extends Bloc<UserDetailEvent, UserDetailState> {
             (_) {},
             (detail) => emit(state.copyWith(ventorDetail: detail)),
           );
+        } else if (dossier.userRole == PortalUserRole.listener) {
+          final listenerResult = await _repository
+              .getListener(state.userId)
+              .run();
+          await listenerResult.fold((_) async {}, (detail) async {
+            emit(state.copyWith(listenerDetail: detail));
+            await _loadListenerRatings(emit);
+          });
         }
         await _loadNotes(emit);
+      },
+    );
+  }
+
+  Future<void> _loadListenerRatings(Emitter<UserDetailState> emit) async {
+    emit(
+      state.copyWith(
+        listenerRatingsStatus: ProcessStatus.loading,
+        listenerRatings: const [],
+      ),
+    );
+    final result = await _repository
+        .listListenerRatings(listenerId: state.userId)
+        .run();
+    result.fold(
+      (_) {
+        emit(
+          state.copyWith(
+            listenerRatingsStatus: ProcessStatus.error,
+            listenerRatings: const [],
+          ),
+        );
+      },
+      (page) {
+        emit(
+          state.copyWith(
+            listenerRatingsStatus: ProcessStatus.success,
+            listenerRatings: page.items,
+          ),
+        );
       },
     );
   }

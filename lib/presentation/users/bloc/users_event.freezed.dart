@@ -55,7 +55,7 @@ extension UsersEventPatterns on UsersEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Started value)?  started,TResult Function( _RefreshRequested value)?  refreshRequested,TResult Function( _TabChanged value)?  tabChanged,TResult Function( _QueryChanged value)?  queryChanged,TResult Function( _RoleFilterChanged value)?  roleFilterChanged,TResult Function( _ActiveFilterChanged value)?  activeFilterChanged,TResult Function( _ApplyUserFiltersRequested value)?  applyUserFiltersRequested,TResult Function( _UsersPageChanged value)?  usersPageChanged,TResult Function( _VentorQueryChanged value)?  ventorQueryChanged,TResult Function( _ApplyVentorFiltersRequested value)?  applyVentorFiltersRequested,TResult Function( _VentorsPageChanged value)?  ventorsPageChanged,TResult Function( _ListenerStatusFilterChanged value)?  listenerStatusFilterChanged,TResult Function( _ListenersPageChanged value)?  listenersPageChanged,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Started value)?  started,TResult Function( _RefreshRequested value)?  refreshRequested,TResult Function( _TabChanged value)?  tabChanged,TResult Function( _QueryChanged value)?  queryChanged,TResult Function( _RoleFilterChanged value)?  roleFilterChanged,TResult Function( _ActiveFilterChanged value)?  activeFilterChanged,TResult Function( _ApplyUserFiltersRequested value)?  applyUserFiltersRequested,TResult Function( _UsersPageChanged value)?  usersPageChanged,TResult Function( _VentorQueryChanged value)?  ventorQueryChanged,TResult Function( _ApplyVentorFiltersRequested value)?  applyVentorFiltersRequested,TResult Function( _VentorsPageChanged value)?  ventorsPageChanged,TResult Function( _ListenerStatusFilterChanged value)?  listenerStatusFilterChanged,TResult Function( _ListenerQueryChanged value)?  listenerQueryChanged,TResult Function( _ApplyListenerFiltersRequested value)?  applyListenerFiltersRequested,TResult Function( _ListenersPageChanged value)?  listenersPageChanged,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Started() when started != null:
@@ -70,7 +70,9 @@ return usersPageChanged(_that);case _VentorQueryChanged() when ventorQueryChange
 return ventorQueryChanged(_that);case _ApplyVentorFiltersRequested() when applyVentorFiltersRequested != null:
 return applyVentorFiltersRequested(_that);case _VentorsPageChanged() when ventorsPageChanged != null:
 return ventorsPageChanged(_that);case _ListenerStatusFilterChanged() when listenerStatusFilterChanged != null:
-return listenerStatusFilterChanged(_that);case _ListenersPageChanged() when listenersPageChanged != null:
+return listenerStatusFilterChanged(_that);case _ListenerQueryChanged() when listenerQueryChanged != null:
+return listenerQueryChanged(_that);case _ApplyListenerFiltersRequested() when applyListenerFiltersRequested != null:
+return applyListenerFiltersRequested(_that);case _ListenersPageChanged() when listenersPageChanged != null:
 return listenersPageChanged(_that);case _:
   return orElse();
 
@@ -89,7 +91,7 @@ return listenersPageChanged(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Started value)  started,required TResult Function( _RefreshRequested value)  refreshRequested,required TResult Function( _TabChanged value)  tabChanged,required TResult Function( _QueryChanged value)  queryChanged,required TResult Function( _RoleFilterChanged value)  roleFilterChanged,required TResult Function( _ActiveFilterChanged value)  activeFilterChanged,required TResult Function( _ApplyUserFiltersRequested value)  applyUserFiltersRequested,required TResult Function( _UsersPageChanged value)  usersPageChanged,required TResult Function( _VentorQueryChanged value)  ventorQueryChanged,required TResult Function( _ApplyVentorFiltersRequested value)  applyVentorFiltersRequested,required TResult Function( _VentorsPageChanged value)  ventorsPageChanged,required TResult Function( _ListenerStatusFilterChanged value)  listenerStatusFilterChanged,required TResult Function( _ListenersPageChanged value)  listenersPageChanged,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Started value)  started,required TResult Function( _RefreshRequested value)  refreshRequested,required TResult Function( _TabChanged value)  tabChanged,required TResult Function( _QueryChanged value)  queryChanged,required TResult Function( _RoleFilterChanged value)  roleFilterChanged,required TResult Function( _ActiveFilterChanged value)  activeFilterChanged,required TResult Function( _ApplyUserFiltersRequested value)  applyUserFiltersRequested,required TResult Function( _UsersPageChanged value)  usersPageChanged,required TResult Function( _VentorQueryChanged value)  ventorQueryChanged,required TResult Function( _ApplyVentorFiltersRequested value)  applyVentorFiltersRequested,required TResult Function( _VentorsPageChanged value)  ventorsPageChanged,required TResult Function( _ListenerStatusFilterChanged value)  listenerStatusFilterChanged,required TResult Function( _ListenerQueryChanged value)  listenerQueryChanged,required TResult Function( _ApplyListenerFiltersRequested value)  applyListenerFiltersRequested,required TResult Function( _ListenersPageChanged value)  listenersPageChanged,}){
 final _that = this;
 switch (_that) {
 case _Started():
@@ -104,7 +106,9 @@ return usersPageChanged(_that);case _VentorQueryChanged():
 return ventorQueryChanged(_that);case _ApplyVentorFiltersRequested():
 return applyVentorFiltersRequested(_that);case _VentorsPageChanged():
 return ventorsPageChanged(_that);case _ListenerStatusFilterChanged():
-return listenerStatusFilterChanged(_that);case _ListenersPageChanged():
+return listenerStatusFilterChanged(_that);case _ListenerQueryChanged():
+return listenerQueryChanged(_that);case _ApplyListenerFiltersRequested():
+return applyListenerFiltersRequested(_that);case _ListenersPageChanged():
 return listenersPageChanged(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
@@ -119,7 +123,7 @@ return listenersPageChanged(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Started value)?  started,TResult? Function( _RefreshRequested value)?  refreshRequested,TResult? Function( _TabChanged value)?  tabChanged,TResult? Function( _QueryChanged value)?  queryChanged,TResult? Function( _RoleFilterChanged value)?  roleFilterChanged,TResult? Function( _ActiveFilterChanged value)?  activeFilterChanged,TResult? Function( _ApplyUserFiltersRequested value)?  applyUserFiltersRequested,TResult? Function( _UsersPageChanged value)?  usersPageChanged,TResult? Function( _VentorQueryChanged value)?  ventorQueryChanged,TResult? Function( _ApplyVentorFiltersRequested value)?  applyVentorFiltersRequested,TResult? Function( _VentorsPageChanged value)?  ventorsPageChanged,TResult? Function( _ListenerStatusFilterChanged value)?  listenerStatusFilterChanged,TResult? Function( _ListenersPageChanged value)?  listenersPageChanged,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Started value)?  started,TResult? Function( _RefreshRequested value)?  refreshRequested,TResult? Function( _TabChanged value)?  tabChanged,TResult? Function( _QueryChanged value)?  queryChanged,TResult? Function( _RoleFilterChanged value)?  roleFilterChanged,TResult? Function( _ActiveFilterChanged value)?  activeFilterChanged,TResult? Function( _ApplyUserFiltersRequested value)?  applyUserFiltersRequested,TResult? Function( _UsersPageChanged value)?  usersPageChanged,TResult? Function( _VentorQueryChanged value)?  ventorQueryChanged,TResult? Function( _ApplyVentorFiltersRequested value)?  applyVentorFiltersRequested,TResult? Function( _VentorsPageChanged value)?  ventorsPageChanged,TResult? Function( _ListenerStatusFilterChanged value)?  listenerStatusFilterChanged,TResult? Function( _ListenerQueryChanged value)?  listenerQueryChanged,TResult? Function( _ApplyListenerFiltersRequested value)?  applyListenerFiltersRequested,TResult? Function( _ListenersPageChanged value)?  listenersPageChanged,}){
 final _that = this;
 switch (_that) {
 case _Started() when started != null:
@@ -134,7 +138,9 @@ return usersPageChanged(_that);case _VentorQueryChanged() when ventorQueryChange
 return ventorQueryChanged(_that);case _ApplyVentorFiltersRequested() when applyVentorFiltersRequested != null:
 return applyVentorFiltersRequested(_that);case _VentorsPageChanged() when ventorsPageChanged != null:
 return ventorsPageChanged(_that);case _ListenerStatusFilterChanged() when listenerStatusFilterChanged != null:
-return listenerStatusFilterChanged(_that);case _ListenersPageChanged() when listenersPageChanged != null:
+return listenerStatusFilterChanged(_that);case _ListenerQueryChanged() when listenerQueryChanged != null:
+return listenerQueryChanged(_that);case _ApplyListenerFiltersRequested() when applyListenerFiltersRequested != null:
+return applyListenerFiltersRequested(_that);case _ListenersPageChanged() when listenersPageChanged != null:
 return listenersPageChanged(_that);case _:
   return null;
 
@@ -152,7 +158,7 @@ return listenersPageChanged(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function()?  refreshRequested,TResult Function( int index)?  tabChanged,TResult Function( String query)?  queryChanged,TResult Function( PortalUserRole? role)?  roleFilterChanged,TResult Function( bool? isActive)?  activeFilterChanged,TResult Function()?  applyUserFiltersRequested,TResult Function( int page)?  usersPageChanged,TResult Function( String query)?  ventorQueryChanged,TResult Function()?  applyVentorFiltersRequested,TResult Function( int page)?  ventorsPageChanged,TResult Function( ListenerProfileStatus? status)?  listenerStatusFilterChanged,TResult Function( int page)?  listenersPageChanged,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function()?  refreshRequested,TResult Function( int index)?  tabChanged,TResult Function( String query)?  queryChanged,TResult Function( PortalUserRole? role)?  roleFilterChanged,TResult Function( bool? isActive)?  activeFilterChanged,TResult Function()?  applyUserFiltersRequested,TResult Function( int page)?  usersPageChanged,TResult Function( String query)?  ventorQueryChanged,TResult Function()?  applyVentorFiltersRequested,TResult Function( int page)?  ventorsPageChanged,TResult Function( ListenerProfileStatus? status)?  listenerStatusFilterChanged,TResult Function( String query)?  listenerQueryChanged,TResult Function()?  applyListenerFiltersRequested,TResult Function( int page)?  listenersPageChanged,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started();case _RefreshRequested() when refreshRequested != null:
@@ -166,7 +172,9 @@ return usersPageChanged(_that.page);case _VentorQueryChanged() when ventorQueryC
 return ventorQueryChanged(_that.query);case _ApplyVentorFiltersRequested() when applyVentorFiltersRequested != null:
 return applyVentorFiltersRequested();case _VentorsPageChanged() when ventorsPageChanged != null:
 return ventorsPageChanged(_that.page);case _ListenerStatusFilterChanged() when listenerStatusFilterChanged != null:
-return listenerStatusFilterChanged(_that.status);case _ListenersPageChanged() when listenersPageChanged != null:
+return listenerStatusFilterChanged(_that.status);case _ListenerQueryChanged() when listenerQueryChanged != null:
+return listenerQueryChanged(_that.query);case _ApplyListenerFiltersRequested() when applyListenerFiltersRequested != null:
+return applyListenerFiltersRequested();case _ListenersPageChanged() when listenersPageChanged != null:
 return listenersPageChanged(_that.page);case _:
   return orElse();
 
@@ -185,7 +193,7 @@ return listenersPageChanged(_that.page);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function()  refreshRequested,required TResult Function( int index)  tabChanged,required TResult Function( String query)  queryChanged,required TResult Function( PortalUserRole? role)  roleFilterChanged,required TResult Function( bool? isActive)  activeFilterChanged,required TResult Function()  applyUserFiltersRequested,required TResult Function( int page)  usersPageChanged,required TResult Function( String query)  ventorQueryChanged,required TResult Function()  applyVentorFiltersRequested,required TResult Function( int page)  ventorsPageChanged,required TResult Function( ListenerProfileStatus? status)  listenerStatusFilterChanged,required TResult Function( int page)  listenersPageChanged,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function()  refreshRequested,required TResult Function( int index)  tabChanged,required TResult Function( String query)  queryChanged,required TResult Function( PortalUserRole? role)  roleFilterChanged,required TResult Function( bool? isActive)  activeFilterChanged,required TResult Function()  applyUserFiltersRequested,required TResult Function( int page)  usersPageChanged,required TResult Function( String query)  ventorQueryChanged,required TResult Function()  applyVentorFiltersRequested,required TResult Function( int page)  ventorsPageChanged,required TResult Function( ListenerProfileStatus? status)  listenerStatusFilterChanged,required TResult Function( String query)  listenerQueryChanged,required TResult Function()  applyListenerFiltersRequested,required TResult Function( int page)  listenersPageChanged,}) {final _that = this;
 switch (_that) {
 case _Started():
 return started();case _RefreshRequested():
@@ -199,7 +207,9 @@ return usersPageChanged(_that.page);case _VentorQueryChanged():
 return ventorQueryChanged(_that.query);case _ApplyVentorFiltersRequested():
 return applyVentorFiltersRequested();case _VentorsPageChanged():
 return ventorsPageChanged(_that.page);case _ListenerStatusFilterChanged():
-return listenerStatusFilterChanged(_that.status);case _ListenersPageChanged():
+return listenerStatusFilterChanged(_that.status);case _ListenerQueryChanged():
+return listenerQueryChanged(_that.query);case _ApplyListenerFiltersRequested():
+return applyListenerFiltersRequested();case _ListenersPageChanged():
 return listenersPageChanged(_that.page);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -214,7 +224,7 @@ return listenersPageChanged(_that.page);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function()?  refreshRequested,TResult? Function( int index)?  tabChanged,TResult? Function( String query)?  queryChanged,TResult? Function( PortalUserRole? role)?  roleFilterChanged,TResult? Function( bool? isActive)?  activeFilterChanged,TResult? Function()?  applyUserFiltersRequested,TResult? Function( int page)?  usersPageChanged,TResult? Function( String query)?  ventorQueryChanged,TResult? Function()?  applyVentorFiltersRequested,TResult? Function( int page)?  ventorsPageChanged,TResult? Function( ListenerProfileStatus? status)?  listenerStatusFilterChanged,TResult? Function( int page)?  listenersPageChanged,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function()?  refreshRequested,TResult? Function( int index)?  tabChanged,TResult? Function( String query)?  queryChanged,TResult? Function( PortalUserRole? role)?  roleFilterChanged,TResult? Function( bool? isActive)?  activeFilterChanged,TResult? Function()?  applyUserFiltersRequested,TResult? Function( int page)?  usersPageChanged,TResult? Function( String query)?  ventorQueryChanged,TResult? Function()?  applyVentorFiltersRequested,TResult? Function( int page)?  ventorsPageChanged,TResult? Function( ListenerProfileStatus? status)?  listenerStatusFilterChanged,TResult? Function( String query)?  listenerQueryChanged,TResult? Function()?  applyListenerFiltersRequested,TResult? Function( int page)?  listenersPageChanged,}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started();case _RefreshRequested() when refreshRequested != null:
@@ -228,7 +238,9 @@ return usersPageChanged(_that.page);case _VentorQueryChanged() when ventorQueryC
 return ventorQueryChanged(_that.query);case _ApplyVentorFiltersRequested() when applyVentorFiltersRequested != null:
 return applyVentorFiltersRequested();case _VentorsPageChanged() when ventorsPageChanged != null:
 return ventorsPageChanged(_that.page);case _ListenerStatusFilterChanged() when listenerStatusFilterChanged != null:
-return listenerStatusFilterChanged(_that.status);case _ListenersPageChanged() when listenersPageChanged != null:
+return listenerStatusFilterChanged(_that.status);case _ListenerQueryChanged() when listenerQueryChanged != null:
+return listenerQueryChanged(_that.query);case _ApplyListenerFiltersRequested() when applyListenerFiltersRequested != null:
+return applyListenerFiltersRequested();case _ListenersPageChanged() when listenersPageChanged != null:
 return listenersPageChanged(_that.page);case _:
   return null;
 
@@ -892,6 +904,104 @@ as ListenerProfileStatus?,
 
 
 }
+
+/// @nodoc
+
+
+class _ListenerQueryChanged implements UsersEvent {
+  const _ListenerQueryChanged(this.query);
+  
+
+ final  String query;
+
+/// Create a copy of UsersEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ListenerQueryChangedCopyWith<_ListenerQueryChanged> get copyWith => __$ListenerQueryChangedCopyWithImpl<_ListenerQueryChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListenerQueryChanged&&(identical(other.query, query) || other.query == query));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,query);
+
+@override
+String toString() {
+  return 'UsersEvent.listenerQueryChanged(query: $query)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ListenerQueryChangedCopyWith<$Res> implements $UsersEventCopyWith<$Res> {
+  factory _$ListenerQueryChangedCopyWith(_ListenerQueryChanged value, $Res Function(_ListenerQueryChanged) _then) = __$ListenerQueryChangedCopyWithImpl;
+@useResult
+$Res call({
+ String query
+});
+
+
+
+
+}
+/// @nodoc
+class __$ListenerQueryChangedCopyWithImpl<$Res>
+    implements _$ListenerQueryChangedCopyWith<$Res> {
+  __$ListenerQueryChangedCopyWithImpl(this._self, this._then);
+
+  final _ListenerQueryChanged _self;
+  final $Res Function(_ListenerQueryChanged) _then;
+
+/// Create a copy of UsersEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? query = null,}) {
+  return _then(_ListenerQueryChanged(
+null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _ApplyListenerFiltersRequested implements UsersEvent {
+  const _ApplyListenerFiltersRequested();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ApplyListenerFiltersRequested);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'UsersEvent.applyListenerFiltersRequested()';
+}
+
+
+}
+
+
+
 
 /// @nodoc
 

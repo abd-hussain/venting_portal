@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CatalogItem {
 
- String get id;@JsonKey(name: 'name_en') String get nameEn;@JsonKey(name: 'name_ar') String get nameAr;@JsonKey(name: 'is_active') bool get isActive;@JsonKey(name: 'topic_group') String? get topicGroup;
+ String get id;@JsonKey(name: 'name_en') String get nameEn;@JsonKey(name: 'name_ar') String get nameAr;@JsonKey(name: 'is_active') bool get isActive;@JsonKey(name: 'topic_group') String? get topicGroup;@JsonKey(name: 'image_url') String? get imageUrl;
 /// Create a copy of CatalogItem
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $CatalogItemCopyWith<CatalogItem> get copyWith => _$CatalogItemCopyWithImpl<Cata
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CatalogItem&&(identical(other.id, id) || other.id == id)&&(identical(other.nameEn, nameEn) || other.nameEn == nameEn)&&(identical(other.nameAr, nameAr) || other.nameAr == nameAr)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.topicGroup, topicGroup) || other.topicGroup == topicGroup));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CatalogItem&&(identical(other.id, id) || other.id == id)&&(identical(other.nameEn, nameEn) || other.nameEn == nameEn)&&(identical(other.nameAr, nameAr) || other.nameAr == nameAr)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.topicGroup, topicGroup) || other.topicGroup == topicGroup)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,nameEn,nameAr,isActive,topicGroup);
+int get hashCode => Object.hash(runtimeType,id,nameEn,nameAr,isActive,topicGroup,imageUrl);
 
 @override
 String toString() {
-  return 'CatalogItem(id: $id, nameEn: $nameEn, nameAr: $nameAr, isActive: $isActive, topicGroup: $topicGroup)';
+  return 'CatalogItem(id: $id, nameEn: $nameEn, nameAr: $nameAr, isActive: $isActive, topicGroup: $topicGroup, imageUrl: $imageUrl)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $CatalogItemCopyWith<$Res>  {
   factory $CatalogItemCopyWith(CatalogItem value, $Res Function(CatalogItem) _then) = _$CatalogItemCopyWithImpl;
 @useResult
 $Res call({
- String id,@JsonKey(name: 'name_en') String nameEn,@JsonKey(name: 'name_ar') String nameAr,@JsonKey(name: 'is_active') bool isActive,@JsonKey(name: 'topic_group') String? topicGroup
+ String id,@JsonKey(name: 'name_en') String nameEn,@JsonKey(name: 'name_ar') String nameAr,@JsonKey(name: 'is_active') bool isActive,@JsonKey(name: 'topic_group') String? topicGroup,@JsonKey(name: 'image_url') String? imageUrl
 });
 
 
@@ -65,13 +65,14 @@ class _$CatalogItemCopyWithImpl<$Res>
 
 /// Create a copy of CatalogItem
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? nameEn = null,Object? nameAr = null,Object? isActive = null,Object? topicGroup = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? nameEn = null,Object? nameAr = null,Object? isActive = null,Object? topicGroup = freezed,Object? imageUrl = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,nameEn: null == nameEn ? _self.nameEn : nameEn // ignore: cast_nullable_to_non_nullable
 as String,nameAr: null == nameAr ? _self.nameAr : nameAr // ignore: cast_nullable_to_non_nullable
 as String,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
 as bool,topicGroup: freezed == topicGroup ? _self.topicGroup : topicGroup // ignore: cast_nullable_to_non_nullable
+as String?,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -157,10 +158,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'name_en')  String nameEn, @JsonKey(name: 'name_ar')  String nameAr, @JsonKey(name: 'is_active')  bool isActive, @JsonKey(name: 'topic_group')  String? topicGroup)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'name_en')  String nameEn, @JsonKey(name: 'name_ar')  String nameAr, @JsonKey(name: 'is_active')  bool isActive, @JsonKey(name: 'topic_group')  String? topicGroup, @JsonKey(name: 'image_url')  String? imageUrl)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CatalogItem() when $default != null:
-return $default(_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGroup);case _:
+return $default(_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGroup,_that.imageUrl);case _:
   return orElse();
 
 }
@@ -178,10 +179,10 @@ return $default(_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGro
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'name_en')  String nameEn, @JsonKey(name: 'name_ar')  String nameAr, @JsonKey(name: 'is_active')  bool isActive, @JsonKey(name: 'topic_group')  String? topicGroup)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'name_en')  String nameEn, @JsonKey(name: 'name_ar')  String nameAr, @JsonKey(name: 'is_active')  bool isActive, @JsonKey(name: 'topic_group')  String? topicGroup, @JsonKey(name: 'image_url')  String? imageUrl)  $default,) {final _that = this;
 switch (_that) {
 case _CatalogItem():
-return $default(_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGroup);case _:
+return $default(_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGroup,_that.imageUrl);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -198,10 +199,10 @@ return $default(_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGro
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'name_en')  String nameEn, @JsonKey(name: 'name_ar')  String nameAr, @JsonKey(name: 'is_active')  bool isActive, @JsonKey(name: 'topic_group')  String? topicGroup)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'name_en')  String nameEn, @JsonKey(name: 'name_ar')  String nameAr, @JsonKey(name: 'is_active')  bool isActive, @JsonKey(name: 'topic_group')  String? topicGroup, @JsonKey(name: 'image_url')  String? imageUrl)?  $default,) {final _that = this;
 switch (_that) {
 case _CatalogItem() when $default != null:
-return $default(_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGroup);case _:
+return $default(_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGroup,_that.imageUrl);case _:
   return null;
 
 }
@@ -212,8 +213,8 @@ return $default(_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGro
 /// @nodoc
 @JsonSerializable()
 
-class _CatalogItem implements CatalogItem {
-  const _CatalogItem({required this.id, @JsonKey(name: 'name_en') required this.nameEn, @JsonKey(name: 'name_ar') required this.nameAr, @JsonKey(name: 'is_active') this.isActive = true, @JsonKey(name: 'topic_group') this.topicGroup});
+class _CatalogItem extends CatalogItem {
+  const _CatalogItem({required this.id, @JsonKey(name: 'name_en') required this.nameEn, @JsonKey(name: 'name_ar') required this.nameAr, @JsonKey(name: 'is_active') this.isActive = true, @JsonKey(name: 'topic_group') this.topicGroup, @JsonKey(name: 'image_url') this.imageUrl}): super._();
   factory _CatalogItem.fromJson(Map<String, dynamic> json) => _$CatalogItemFromJson(json);
 
 @override final  String id;
@@ -221,6 +222,7 @@ class _CatalogItem implements CatalogItem {
 @override@JsonKey(name: 'name_ar') final  String nameAr;
 @override@JsonKey(name: 'is_active') final  bool isActive;
 @override@JsonKey(name: 'topic_group') final  String? topicGroup;
+@override@JsonKey(name: 'image_url') final  String? imageUrl;
 
 /// Create a copy of CatalogItem
 /// with the given fields replaced by the non-null parameter values.
@@ -235,16 +237,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CatalogItem&&(identical(other.id, id) || other.id == id)&&(identical(other.nameEn, nameEn) || other.nameEn == nameEn)&&(identical(other.nameAr, nameAr) || other.nameAr == nameAr)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.topicGroup, topicGroup) || other.topicGroup == topicGroup));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CatalogItem&&(identical(other.id, id) || other.id == id)&&(identical(other.nameEn, nameEn) || other.nameEn == nameEn)&&(identical(other.nameAr, nameAr) || other.nameAr == nameAr)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.topicGroup, topicGroup) || other.topicGroup == topicGroup)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,nameEn,nameAr,isActive,topicGroup);
+int get hashCode => Object.hash(runtimeType,id,nameEn,nameAr,isActive,topicGroup,imageUrl);
 
 @override
 String toString() {
-  return 'CatalogItem(id: $id, nameEn: $nameEn, nameAr: $nameAr, isActive: $isActive, topicGroup: $topicGroup)';
+  return 'CatalogItem(id: $id, nameEn: $nameEn, nameAr: $nameAr, isActive: $isActive, topicGroup: $topicGroup, imageUrl: $imageUrl)';
 }
 
 
@@ -255,7 +257,7 @@ abstract mixin class _$CatalogItemCopyWith<$Res> implements $CatalogItemCopyWith
   factory _$CatalogItemCopyWith(_CatalogItem value, $Res Function(_CatalogItem) _then) = __$CatalogItemCopyWithImpl;
 @override @useResult
 $Res call({
- String id,@JsonKey(name: 'name_en') String nameEn,@JsonKey(name: 'name_ar') String nameAr,@JsonKey(name: 'is_active') bool isActive,@JsonKey(name: 'topic_group') String? topicGroup
+ String id,@JsonKey(name: 'name_en') String nameEn,@JsonKey(name: 'name_ar') String nameAr,@JsonKey(name: 'is_active') bool isActive,@JsonKey(name: 'topic_group') String? topicGroup,@JsonKey(name: 'image_url') String? imageUrl
 });
 
 
@@ -272,13 +274,14 @@ class __$CatalogItemCopyWithImpl<$Res>
 
 /// Create a copy of CatalogItem
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? nameEn = null,Object? nameAr = null,Object? isActive = null,Object? topicGroup = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? nameEn = null,Object? nameAr = null,Object? isActive = null,Object? topicGroup = freezed,Object? imageUrl = freezed,}) {
   return _then(_CatalogItem(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,nameEn: null == nameEn ? _self.nameEn : nameEn // ignore: cast_nullable_to_non_nullable
 as String,nameAr: null == nameAr ? _self.nameAr : nameAr // ignore: cast_nullable_to_non_nullable
 as String,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
 as bool,topicGroup: freezed == topicGroup ? _self.topicGroup : topicGroup // ignore: cast_nullable_to_non_nullable
+as String?,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

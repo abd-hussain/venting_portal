@@ -36,5 +36,18 @@ sealed class UserDetailEvent with _$UserDetailEvent {
     required String body,
   }) = _UpdateNoteRequested;
 
+  const factory UserDetailEvent.updateListenerMetricsRequested({
+    required double ratePerMinute,
+    required double rating,
+    required int ratingCount,
+  }) = _UpdateListenerMetricsRequested;
+
+  const factory UserDetailEvent.updateSessionRatingRequested({
+    required String ratingId,
+    required int stars,
+    String? review,
+    @Default(false) bool clearReview,
+  }) = _UpdateSessionRatingRequested;
+
   const factory UserDetailEvent.clearMessages() = _ClearMessages;
 }

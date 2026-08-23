@@ -455,3 +455,270 @@ Future<String?> showForceLogoutDialog({required BuildContext context}) {
     templates: ReasonTemplates.forceLogout,
   );
 }
+
+Future<({double ratePerMinute, double rating, int ratingCount})?>
+showEditListenerMetricsDialog({
+  required BuildContext context,
+  required double ratePerMinute,
+  required double rating,
+  required int ratingCount,
+}) {
+  return showDialog(
+    context: context,
+    builder: (context) => _EditListenerMetricsDialog(
+      ratePerMinute: ratePerMinute,
+      rating: rating,
+      ratingCount: ratingCount,
+    ),
+  );
+}
+
+class _EditListenerMetricsDialog extends StatefulWidget {
+  const _EditListenerMetricsDialog({
+    required this.ratePerMinute,
+    required this.rating,
+    required this.ratingCount,
+  });
+
+  final double ratePerMinute;
+  final double rating;
+  final int ratingCount;
+
+  @override
+  State<_EditListenerMetricsDialog> createState() =>
+      _EditListenerMetricsDialogState();
+}
+
+class _EditListenerMetricsDialogState
+    extends State<_EditListenerMetricsDialog> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _rateController;
+  late final TextEditingController _ratingController;
+  late final TextEditingController _ratingCountController;
+  String? _formError;
+
+  @override
+  void initState() {
+    super.initState();
+    _rateController = TextEditingController(
+      text: widget.ratePerMinute.toStringAsFixed(2),
+    );
+    _ratingController = TextEditingController(
+      text: widget.rating.toStringAsFixed(1),
+    );
+    _ratingCountController = TextEditingController(
+      text: widget.ratingCount.toString(),
+    );
+  }
+
+  @override
+  void dispose() {
+    _rateController.dispose();
+    _ratingController.dispose();
+    _ratingCountController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Edit rate & rating'),
+      content: SizedBox(
+        width: 420,
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextFormField(
+                controller: _rateController,
+                decoration: const InputDecoration(
+                  labelText: 'Rate per minute',
+                  prefixText: '\$ ',
+                  helperText: 'Shown in discovery and booking',
+                ),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                validator: (value) {
+                  final parsed = double.tryParse(value?.trim() ?? '');
+                  if (parsed == null || parsed < 0) {
+                    return 'Enter 0 or greater';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: _ratingController,
+                decoration: const InputDecoration(
+                  labelText: 'Average rating',
+                  helperText: '0.0 – 5.0',
+                ),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                validator: (value) {
+                  final parsed = double.tryParse(value?.trim() ?? '');
+                  if (parsed == null || parsed < 0 || parsed > 5) {
+                    return 'Enter a value between 0 and 5';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: _ratingCountController,
+                decoration: const InputDecoration(
+                  labelText: 'Review count',
+                  helperText: 'Total number of ventor reviews',
+                ),
+                keyboardType: TextInputType.number,
+                validator: (value) {
+                  final parsed = int.tryParse(value?.trim() ?? '');
+                  if (parsed == null || parsed < 0) {
+                    return 'Enter 0 or greater';
+                  }
+                  return null;
+                },
+              ),
+              if (_formError != null) ...[
+                const SizedBox(height: 8),
+                Text(
+                  _formError!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          onPressed: () {
+            setState(() => _formError = null);
+            if (!_formKey.currentState!.validate()) {
+              return;
+            }
+            Navigator.of(context).pop((
+              ratePerMinute: double.parse(_rateController.text.trim()),
+              rating: double.parse(_ratingController.text.trim()),
+              ratingCount: int.parse(_ratingCountController.text.trim()),
+            ));
+          },
+          child: const Text('Save'),
+        ),
+      ],
+    );
+  }
+}
+
+Future<({int stars, String? review, bool clearReview})?>
+showEditSessionRatingDialog({
+  required BuildContext context,
+  required int stars,
+  String? review,
+}) {
+  return showDialog(
+    context: context,
+    builder: (context) =>
+        _EditSessionRatingDialog(stars: stars, review: review),
+  );
+}
+
+class _EditSessionRatingDialog extends StatefulWidget {
+  const _EditSessionRatingDialog({required this.stars, this.review});
+
+  final int stars;
+  final String? review;
+
+  @override
+  State<_EditSessionRatingDialog> createState() =>
+      _EditSessionRatingDialogState();
+}
+
+class _EditSessionRatingDialogState extends State<_EditSessionRatingDialog> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _reviewController;
+  late int _stars;
+
+  @override
+  void initState() {
+    super.initState();
+    _reviewController = TextEditingController(text: widget.review ?? '');
+    _stars = widget.stars.clamp(1, 5);
+  }
+
+  @override
+  void dispose() {
+    _reviewController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Edit ventor review'),
+      content: SizedBox(
+        width: 480,
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              DropdownButtonFormField<int>(
+                initialValue: _stars,
+                decoration: const InputDecoration(labelText: 'Stars'),
+                items: [
+                  for (var stars = 1; stars <= 5; stars++)
+                    DropdownMenuItem(value: stars, child: Text('$stars')),
+                ],
+                onChanged: (value) {
+                  if (value != null) {
+                    setState(() => _stars = value);
+                  }
+                },
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: _reviewController,
+                maxLines: 4,
+                maxLength: 2000,
+                decoration: const InputDecoration(
+                  labelText: 'Review text',
+                  alignLabelWithHint: true,
+                  helperText: 'Leave empty to remove review text',
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          onPressed: () {
+            if (!_formKey.currentState!.validate()) {
+              return;
+            }
+            final reviewText = _reviewController.text.trim();
+            Navigator.of(context).pop((
+              stars: _stars,
+              review: reviewText.isEmpty ? null : reviewText,
+              clearReview: reviewText.isEmpty,
+            ));
+          },
+          child: const Text('Save'),
+        ),
+      ],
+    );
+  }
+}

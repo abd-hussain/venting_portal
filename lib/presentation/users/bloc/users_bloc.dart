@@ -67,6 +67,12 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
           );
           await _loadListeners(emit);
         },
+        listenerQueryChanged: (e) async =>
+            emit(state.copyWith(listenerQuery: e.query)),
+        applyListenerFiltersRequested: (_) async {
+          emit(state.copyWith(listenersPage: 1));
+          await _loadListeners(emit);
+        },
         listenersPageChanged: (e) async {
           emit(state.copyWith(listenersPage: e.page));
           await _loadListeners(emit);
@@ -89,7 +95,7 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
         .listUsers(
           role: state.roleFilter,
           isActive: state.activeFilter,
-          query: state.query,
+          email: state.query,
           page: state.usersPage,
           pageSize: state.usersPageSize,
         )
@@ -129,7 +135,7 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
 
     final result = await _repository
         .listVentors(
-          query: state.ventorQuery,
+          email: state.ventorQuery,
           page: state.ventorsPage,
           pageSize: state.ventorsPageSize,
         )
@@ -170,6 +176,7 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
     final result = await _repository
         .listListeners(
           profileStatus: state.listenerStatusFilter,
+          email: state.listenerQuery,
           page: state.listenersPage,
           pageSize: state.listenersPageSize,
         )

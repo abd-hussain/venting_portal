@@ -19,6 +19,7 @@ abstract class RewardOffer with _$RewardOffer {
     @JsonKey(name: 'max_tier') String? maxTier,
     @JsonKey(name: 'is_welcome_gift') @Default(false) bool isWelcomeGift,
     @JsonKey(name: 'is_active') @Default(true) bool isActive,
+    @JsonKey(name: 'expires_at') DateTime? expiresAt,
     @JsonKey(name: 'created_at') required DateTime createdAt,
   }) = _RewardOffer;
 
@@ -27,6 +28,9 @@ abstract class RewardOffer with _$RewardOffer {
   EarningsTier? get minEarningsTier => EarningsTier.fromApi(minTier);
 
   EarningsTier? get maxEarningsTier => EarningsTier.fromApi(maxTier);
+
+  bool get isExpired =>
+      expiresAt != null && expiresAt!.isBefore(DateTime.now().toUtc());
 
   factory RewardOffer.fromJson(Map<String, dynamic> json) =>
       _$RewardOfferFromJson(json);

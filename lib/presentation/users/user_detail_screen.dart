@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:venting_portal/di/di_container.dart';
+import 'package:venting_portal/domain/entities/portal_user.dart';
+import 'package:venting_portal/domain/entities/session_rating.dart';
 import 'package:venting_portal/domain/enums/admin_permissions.dart';
 import 'package:venting_portal/domain/enums/process_status.dart';
 import 'package:venting_portal/domain/services/session_service.dart';
@@ -22,6 +24,16 @@ String _formatDateTime(DateTime value) {
   final hh = local.hour.toString().padLeft(2, '0');
   final mm = local.minute.toString().padLeft(2, '0');
   return '$y-$m-$d $hh:$mm';
+}
+
+String _formatFavoriteCount(int count) {
+  if (count == 0) {
+    return 'Not favorited by any ventor yet';
+  }
+  if (count == 1) {
+    return 'Favorited by 1 ventor';
+  }
+  return 'Favorited by $count ventors';
 }
 
 class UserDetailScreen extends StatelessWidget {
@@ -393,6 +405,59 @@ class _OverviewColumn extends StatelessWidget {
             ),
           ),
         ],
+        if (state.listenerDetail != null) ...[
+          const SizedBox(height: 16),
+          Card(
+            margin: EdgeInsets.zero,
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    'Listener extras',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 12),
+                  _DetailRow(
+                    label: 'Full name',
+                    value: state.listenerDetail!.fullName,
+                  ),
+                  _DetailRow(
+                    label: 'Profile status',
+                    value:
+                        state.listenerDetail!.status?.label ??
+                        state.listenerDetail!.profileStatus,
+                  ),
+                  _DetailRow(
+                    label: 'Verified',
+                    value: state.listenerDetail!.isVerified ? 'Yes' : 'No',
+                  ),
+                  _DetailRow(
+                    label: 'Online',
+                    value: state.listenerDetail!.isOnline ? 'Yes' : 'No',
+                  ),
+                  _DetailRow(
+                    label: 'Sessions',
+                    value: '${state.listenerDetail!.sessionCount}',
+                  ),
+                  _DetailRow(
+                    label: 'Ventor favorites',
+                    value: _formatFavoriteCount(
+                      state.listenerDetail!.favoriteCount,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          _ListenerRateReviewsCard(
+            state: state,
+            canWrite: canWrite,
+            isBusy: isBusy,
+          ),
+        ],
       ],
     );
   }
@@ -437,6 +502,183 @@ class _OverviewColumn extends StatelessWidget {
     }
     context.read<UserDetailBloc>().add(
       UserDetailEvent.forceLogoutRequested(reason: reason),
+    );
+  }
+}
+
+class _ListenerRateReviewsCard extends StatelessWidget {
+  const _ListenerRateReviewsCard({
+    required this.state,
+    required this.canWrite,
+    required this.isBusy,
+  });
+
+  final UserDetailState state;
+  final bool canWrite;
+  final bool isBusy;
+
+  @override
+  Widget build(BuildContext context) {
+    final listener = state.listenerDetail!;
+
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Rate & reviews',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                if (canWrite)
+                  TextButton.icon(
+                    onPressed: isBusy
+                        ? null
+                        : () => _editMetrics(context, listener),
+                    icon: const Icon(Icons.edit_outlined, size: 18),
+                    label: const Text('Edit rate & rating'),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            _DetailRow(
+              label: 'Rate',
+              value: '\$${listener.ratePerMinute.toStringAsFixed(2)}/min',
+            ),
+            _DetailRow(
+              label: 'Average rating',
+              value: listener.rating.toStringAsFixed(1),
+            ),
+            _DetailRow(label: 'Review count', value: '${listener.ratingCount}'),
+            const SizedBox(height: 16),
+            Text(
+              'Ventor reviews',
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            const SizedBox(height: 8),
+            if (state.listenerRatingsStatus == ProcessStatus.loading)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 16),
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else if (state.listenerRatings.isEmpty)
+              Text(
+                'No ventor reviews yet.',
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: AppColors.textSecondary,
+                ),
+              )
+            else
+              for (final rating in state.listenerRatings)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      border: Border.all(color: AppColors.border),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  '${rating.stars}★ · ${_formatDateTime(rating.createdAt)}',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                              if (canWrite)
+                                IconButton(
+                                  tooltip: 'Edit review',
+                                  onPressed: isBusy
+                                      ? null
+                                      : () => _editReview(context, rating),
+                                  icon: const Icon(Icons.edit_outlined),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 4),
+                          SelectableText(
+                            rating.review?.trim().isNotEmpty == true
+                                ? rating.review!
+                                : 'No review text',
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(
+                                  color:
+                                      rating.review?.trim().isNotEmpty == true
+                                      ? null
+                                      : AppColors.textSecondary,
+                                ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            'Session ${rating.sessionId}',
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(
+                                  color: AppColors.textSecondary,
+                                  fontFamily: 'monospace',
+                                ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _editMetrics(
+    BuildContext context,
+    ListenerDetail listener,
+  ) async {
+    final result = await showEditListenerMetricsDialog(
+      context: context,
+      ratePerMinute: listener.ratePerMinute,
+      rating: listener.rating,
+      ratingCount: listener.ratingCount,
+    );
+    if (result == null || !context.mounted) {
+      return;
+    }
+    context.read<UserDetailBloc>().add(
+      UserDetailEvent.updateListenerMetricsRequested(
+        ratePerMinute: result.ratePerMinute,
+        rating: result.rating,
+        ratingCount: result.ratingCount,
+      ),
+    );
+  }
+
+  Future<void> _editReview(BuildContext context, SessionRating rating) async {
+    final result = await showEditSessionRatingDialog(
+      context: context,
+      stars: rating.stars,
+      review: rating.review,
+    );
+    if (result == null || !context.mounted) {
+      return;
+    }
+    context.read<UserDetailBloc>().add(
+      UserDetailEvent.updateSessionRatingRequested(
+        ratingId: rating.id,
+        stars: result.stars,
+        review: result.review,
+        clearReview: result.clearReview,
+      ),
     );
   }
 }

@@ -63,7 +63,7 @@ class _UsersView extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        'Search ventors and listeners. Open a dossier to suspend, ban, or add notes.',
+                        'Search ventors and listeners by email. Open a dossier to suspend, ban, or add notes.',
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           color: AppColors.textSecondary,
                         ),
@@ -153,10 +153,12 @@ class _UsersTabState extends State<_UsersTab> {
               child: TextField(
                 controller: _queryController,
                 decoration: const InputDecoration(
-                  labelText: 'Search email',
+                  labelText: 'Search by email',
+                  helperText: 'Partial email match',
                   isDense: true,
                   prefixIcon: Icon(Icons.search),
                 ),
+                keyboardType: TextInputType.emailAddress,
                 onChanged: (value) => context.read<UsersBloc>().add(
                   UsersEvent.queryChanged(value),
                 ),
@@ -355,10 +357,12 @@ class _VentorsTabState extends State<_VentorsTab> {
               child: TextField(
                 controller: _queryController,
                 decoration: const InputDecoration(
-                  labelText: 'Search email or nickname',
+                  labelText: 'Search by email',
+                  helperText: 'Partial email match',
                   isDense: true,
                   prefixIcon: Icon(Icons.search),
                 ),
+                keyboardType: TextInputType.emailAddress,
                 onChanged: (value) => context.read<UsersBloc>().add(
                   UsersEvent.ventorQueryChanged(value),
                 ),
@@ -463,13 +467,33 @@ class _VentorsTabState extends State<_VentorsTab> {
   }
 }
 
-class _ListenersTab extends StatelessWidget {
+class _ListenersTab extends StatefulWidget {
   const _ListenersTab({required this.state});
 
   final UsersState state;
 
   @override
+  State<_ListenersTab> createState() => _ListenersTabState();
+}
+
+class _ListenersTabState extends State<_ListenersTab> {
+  late final TextEditingController _queryController;
+
+  @override
+  void initState() {
+    super.initState();
+    _queryController = TextEditingController(text: widget.state.listenerQuery);
+  }
+
+  @override
+  void dispose() {
+    _queryController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final state = widget.state;
     final totalPages = (state.listenersTotal / state.listenersPageSize)
         .ceil()
         .clamp(1, 9999);
@@ -477,6 +501,36 @@ class _ListenersTab extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        Row(
+          children: [
+            Expanded(
+              child: TextField(
+                controller: _queryController,
+                decoration: const InputDecoration(
+                  labelText: 'Search by email',
+                  helperText: 'Partial email match',
+                  isDense: true,
+                  prefixIcon: Icon(Icons.search),
+                ),
+                keyboardType: TextInputType.emailAddress,
+                onChanged: (value) => context.read<UsersBloc>().add(
+                  UsersEvent.listenerQueryChanged(value),
+                ),
+                onSubmitted: (_) => context.read<UsersBloc>().add(
+                  const UsersEvent.applyListenerFiltersRequested(),
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            FilledButton(
+              onPressed: () => context.read<UsersBloc>().add(
+                const UsersEvent.applyListenerFiltersRequested(),
+              ),
+              child: const Text('Search'),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
         Wrap(
           spacing: 8,
           runSpacing: 8,
@@ -499,7 +553,7 @@ class _ListenersTab extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 16),
-        Expanded(child: _buildTable(context)),
+        Expanded(child: _buildTable(context, state)),
         const SizedBox(height: 12),
         _PaginationRow(
           total: state.listenersTotal,
@@ -516,7 +570,7 @@ class _ListenersTab extends StatelessWidget {
     );
   }
 
-  Widget _buildTable(BuildContext context) {
+  Widget _buildTable(BuildContext context, UsersState state) {
     if (state.listenersStatus == ProcessStatus.loading &&
         state.listeners.isEmpty) {
       return const Center(child: CircularProgressIndicator());
@@ -553,8 +607,10 @@ class _ListenersTab extends StatelessWidget {
                   DataColumn(label: Text('Name')),
                   DataColumn(label: Text('Email')),
                   DataColumn(label: Text('Status')),
+                  DataColumn(label: Text('Rate')),
                   DataColumn(label: Text('Rating')),
                   DataColumn(label: Text('Sessions')),
+                  DataColumn(label: Text('Favorites')),
                   DataColumn(label: Text('Online')),
                   DataColumn(label: Text('')),
                 ],
@@ -569,8 +625,18 @@ class _ListenersTab extends StatelessWidget {
                             listener.status?.label ?? listener.profileStatus,
                           ),
                         ),
-                        DataCell(Text(listener.rating.toStringAsFixed(1))),
+                        DataCell(
+                          Text(
+                            '\$${listener.ratePerMinute.toStringAsFixed(2)}/min',
+                          ),
+                        ),
+                        DataCell(
+                          Text(
+                            '${listener.rating.toStringAsFixed(1)} · ${listener.ratingCount} reviews',
+                          ),
+                        ),
                         DataCell(Text('${listener.sessionCount}')),
+                        DataCell(Text('${listener.favoriteCount}')),
                         DataCell(
                           Icon(
                             listener.isOnline

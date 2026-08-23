@@ -1,6 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:venting_portal/domain/entities/paginated_result.dart';
 import 'package:venting_portal/domain/entities/portal_user.dart';
+import 'package:venting_portal/domain/entities/session_rating.dart';
 import 'package:venting_portal/domain/enums/user_enums.dart';
 import 'package:venting_portal/domain/exceptions/portal_api_exception.dart';
 
@@ -8,7 +9,7 @@ abstract interface class UsersRepository {
   TaskEither<PortalApiException, PaginatedResult<PortalUser>> listUsers({
     PortalUserRole? role,
     bool? isActive,
-    String? query,
+    String? email,
     int page = 1,
     int pageSize = 20,
   });
@@ -44,16 +45,40 @@ abstract interface class UsersRepository {
   });
 
   TaskEither<PortalApiException, PaginatedResult<VentorSummary>> listVentors({
-    String? query,
+    String? email,
     int page = 1,
     int pageSize = 20,
   });
 
   TaskEither<PortalApiException, VentorDetail> getVentor(String ventorId);
 
+  TaskEither<PortalApiException, ListenerDetail> getListener(String listenerId);
+
+  TaskEither<PortalApiException, ListenerDetail> updateListener({
+    required String listenerId,
+    double? ratePerMinute,
+    double? rating,
+    int? ratingCount,
+  });
+
+  TaskEither<PortalApiException, PaginatedResult<SessionRating>>
+  listListenerRatings({
+    required String listenerId,
+    int page = 1,
+    int pageSize = 20,
+  });
+
+  TaskEither<PortalApiException, SessionRating> updateSessionRating({
+    required String ratingId,
+    int? stars,
+    String? review,
+    bool clearReview = false,
+  });
+
   TaskEither<PortalApiException, PaginatedResult<ListenerSummary>>
   listListeners({
     ListenerProfileStatus? profileStatus,
+    String? email,
     int page = 1,
     int pageSize = 20,
   });

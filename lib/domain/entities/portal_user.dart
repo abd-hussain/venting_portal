@@ -171,7 +171,10 @@ abstract class ListenerSummary with _$ListenerSummary {
     @JsonKey(name: 'is_verified') @Default(false) bool isVerified,
     @JsonKey(name: 'profile_status') required String profileStatus,
     @Default(0) double rating,
+    @JsonKey(name: 'rating_count') @Default(0) int ratingCount,
+    @JsonKey(name: 'rate_per_minute') @Default(0) double ratePerMinute,
     @JsonKey(name: 'session_count') @Default(0) int sessionCount,
+    @JsonKey(name: 'favorite_count') @Default(0) int favoriteCount,
     @JsonKey(name: 'created_at') required DateTime createdAt,
   }) = _ListenerSummary;
 
@@ -180,6 +183,34 @@ abstract class ListenerSummary with _$ListenerSummary {
 
   factory ListenerSummary.fromJson(Map<String, dynamic> json) =>
       _$ListenerSummaryFromJson(json);
+}
+
+@freezed
+abstract class ListenerDetail with _$ListenerDetail {
+  const ListenerDetail._();
+
+  const factory ListenerDetail({
+    required String id,
+    required String email,
+    @JsonKey(name: 'full_name') required String fullName,
+    @JsonKey(name: 'avatar_url') String? avatarUrl,
+    @JsonKey(name: 'is_active') required bool isActive,
+    @JsonKey(name: 'is_online') @Default(false) bool isOnline,
+    @JsonKey(name: 'is_verified') @Default(false) bool isVerified,
+    @JsonKey(name: 'profile_status') required String profileStatus,
+    @Default(0) double rating,
+    @JsonKey(name: 'rating_count') @Default(0) int ratingCount,
+    @JsonKey(name: 'session_count') @Default(0) int sessionCount,
+    @JsonKey(name: 'favorite_count') @Default(0) int favoriteCount,
+    @JsonKey(name: 'rate_per_minute') @Default(0) double ratePerMinute,
+    @JsonKey(name: 'created_at') required DateTime createdAt,
+  }) = _ListenerDetail;
+
+  ListenerProfileStatus? get status =>
+      ListenerProfileStatus.fromApi(profileStatus);
+
+  factory ListenerDetail.fromJson(Map<String, dynamic> json) =>
+      _$ListenerDetailFromJson(json);
 }
 
 @freezed

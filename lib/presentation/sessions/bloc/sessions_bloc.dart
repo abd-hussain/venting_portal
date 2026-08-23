@@ -2,11 +2,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:venting_portal/domain/entities/booking_session.dart';
 import 'package:venting_portal/domain/enums/process_status.dart';
 import 'package:venting_portal/domain/repositories/sessions_repository.dart';
+import 'package:venting_portal/domain/repositories/users_repository.dart';
 import 'package:venting_portal/presentation/sessions/bloc/sessions_event.dart';
 import 'package:venting_portal/presentation/sessions/bloc/sessions_state.dart';
 
 class SessionsBloc extends Bloc<SessionsEvent, SessionsState> {
-  SessionsBloc(this._repository) : super(const SessionsState()) {
+  SessionsBloc(this._repository, this._usersRepository)
+    : super(const SessionsState()) {
     on<SessionsEvent>((event, emit) async {
       await event.map(
         started: (_) async {
@@ -48,6 +50,9 @@ class SessionsBloc extends Bloc<SessionsEvent, SessionsState> {
         clearSelectedSession: (_) async => emit(
           state.copyWith(
             selectedSession: null,
+            sessionVentor: null,
+            sessionListener: null,
+            participantsStatus: ProcessStatus.idle,
             timeline: null,
             detailErrorMessage: null,
             detailStatus: ProcessStatus.idle,
@@ -73,6 +78,7 @@ class SessionsBloc extends Bloc<SessionsEvent, SessionsState> {
   }
 
   final SessionsRepository _repository;
+  final UsersRepository _usersRepository;
 
   Future<void> _loadSessions(Emitter<SessionsState> emit) async {
     emit(
@@ -174,6 +180,9 @@ class SessionsBloc extends Bloc<SessionsEvent, SessionsState> {
     emit(
       state.copyWith(
         selectedSession: selected,
+        sessionVentor: null,
+        sessionListener: null,
+        participantsStatus: ProcessStatus.loading,
         timeline: null,
         detailStatus: ProcessStatus.loading,
         detailErrorMessage: null,
@@ -183,16 +192,17 @@ class SessionsBloc extends Bloc<SessionsEvent, SessionsState> {
     final detailResult = await _repository.getSession(sessionId).run();
     final timelineResult = await _repository.getTimeline(sessionId).run();
 
-    detailResult.fold(
-      (error) {
+    await detailResult.fold(
+      (error) async {
         emit(
           state.copyWith(
             detailStatus: ProcessStatus.error,
             detailErrorMessage: error.message,
+            participantsStatus: ProcessStatus.idle,
           ),
         );
       },
-      (detail) {
+      (detail) async {
         emit(
           state.copyWith(
             selectedSession: detail,
@@ -200,12 +210,54 @@ class SessionsBloc extends Bloc<SessionsEvent, SessionsState> {
             detailErrorMessage: null,
           ),
         );
+        await _loadParticipants(emit, detail);
       },
     );
 
     timelineResult.fold(
       (_) {},
       (timeline) => emit(state.copyWith(timeline: timeline)),
+    );
+  }
+
+  Future<void> _loadParticipants(
+    Emitter<SessionsState> emit,
+    BookingSession session,
+  ) async {
+    emit(
+      state.copyWith(
+        participantsStatus: ProcessStatus.loading,
+        sessionVentor: null,
+        sessionListener: null,
+      ),
+    );
+
+    final ventorResult = await _usersRepository
+        .getVentor(session.ventorId)
+        .run();
+    final listenerResult = await _usersRepository
+        .getListener(session.listenerId)
+        .run();
+
+    ventorResult.fold(
+      (_) {},
+      (ventor) => emit(state.copyWith(sessionVentor: ventor)),
+    );
+
+    listenerResult.fold(
+      (_) {},
+      (listener) => emit(state.copyWith(sessionListener: listener)),
+    );
+
+    final ventorLoaded = ventorResult.isRight();
+    final listenerLoaded = listenerResult.isRight();
+
+    emit(
+      state.copyWith(
+        participantsStatus: ventorLoaded || listenerLoaded
+            ? ProcessStatus.success
+            : ProcessStatus.error,
+      ),
     );
   }
 

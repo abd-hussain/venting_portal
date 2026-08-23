@@ -23,9 +23,15 @@ sealed class ConfigEvent with _$ConfigEvent {
     required Object? value,
   }) = _UpsertConfigRequested;
 
-  const factory ConfigEvent.updateEarningsTiersRequested(
-    Map<String, dynamic> tiers,
-  ) = _UpdateEarningsTiersRequested;
+  const factory ConfigEvent.upsertEarningsTierRequested({
+    required String id,
+    required double ratePerMinute,
+    String? label,
+    @Default(false) bool isNew,
+  }) = _UpsertEarningsTierRequested;
+
+  const factory ConfigEvent.deleteEarningsTierRequested(String id) =
+      _DeleteEarningsTierRequested;
 
   const factory ConfigEvent.clearMessages() = _ClearMessages;
 }

@@ -14,6 +14,8 @@ Future<
     EarningsTier? maxTier,
     bool isWelcomeGift,
     bool isActive,
+    DateTime? expiresAt,
+    bool clearExpiresAt,
   })?
 >
 showRewardOfferDialog({required BuildContext context, RewardOffer? existing}) {
@@ -43,6 +45,7 @@ class _RewardOfferDialogState extends State<_RewardOfferDialog> {
   EarningsTier? _maxTier;
   late bool _isWelcomeGift;
   late bool _isActive;
+  DateTime? _expiresAt;
   String? _formError;
 
   bool get _isEdit => widget.existing != null;
@@ -66,6 +69,7 @@ class _RewardOfferDialogState extends State<_RewardOfferDialog> {
     _maxTier = offer?.maxEarningsTier;
     _isWelcomeGift = offer?.isWelcomeGift ?? false;
     _isActive = offer?.isActive ?? true;
+    _expiresAt = offer?.expiresAt?.toLocal();
   }
 
   @override
@@ -75,6 +79,32 @@ class _RewardOfferDialogState extends State<_RewardOfferDialog> {
     _percentController.dispose();
     _minutesController.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickExpirationDate() async {
+    final initial = _expiresAt ?? DateTime.now().add(const Duration(days: 30));
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: initial,
+      firstDate: DateTime(2020),
+      lastDate: DateTime(2100),
+    );
+    if (picked == null) {
+      return;
+    }
+    setState(() {
+      _expiresAt = DateTime(picked.year, picked.month, picked.day, 23, 59, 59);
+    });
+  }
+
+  String _dateLabel(DateTime? value) {
+    if (value == null) {
+      return 'No expiration';
+    }
+    final y = value.year.toString().padLeft(4, '0');
+    final m = value.month.toString().padLeft(2, '0');
+    final d = value.day.toString().padLeft(2, '0');
+    return '$y-$m-$d';
   }
 
   int? _parseOptionalInt(String raw) {
@@ -131,6 +161,9 @@ class _RewardOfferDialogState extends State<_RewardOfferDialog> {
       maxTier: _maxTier,
       isWelcomeGift: _isWelcomeGift,
       isActive: _isActive,
+      expiresAt: _expiresAt,
+      clearExpiresAt:
+          _isEdit && _expiresAt == null && widget.existing?.expiresAt != null,
     ));
   }
 
@@ -276,6 +309,26 @@ class _RewardOfferDialogState extends State<_RewardOfferDialog> {
                   title: const Text('Active'),
                   value: _isActive,
                   onChanged: (value) => setState(() => _isActive = value),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: _pickExpirationDate,
+                        icon: const Icon(Icons.event_outlined, size: 18),
+                        label: Text('Expires: ${_dateLabel(_expiresAt)}'),
+                      ),
+                    ),
+                    if (_expiresAt != null) ...[
+                      const SizedBox(width: 8),
+                      IconButton(
+                        tooltip: 'Clear expiration',
+                        onPressed: () => setState(() => _expiresAt = null),
+                        icon: const Icon(Icons.clear),
+                      ),
+                    ],
+                  ],
                 ),
                 if (_formError != null) ...[
                   const SizedBox(height: 8),

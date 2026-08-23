@@ -34,6 +34,7 @@ class RewardsBloc extends Bloc<RewardsEvent, RewardsState> {
           maxTier: e.maxTier,
           isWelcomeGift: e.isWelcomeGift,
           isActive: e.isActive,
+          expiresAt: e.expiresAt,
         ),
         updateOfferRequested: (e) => _updateOffer(
           emit,
@@ -47,6 +48,8 @@ class RewardsBloc extends Bloc<RewardsEvent, RewardsState> {
           maxTier: e.maxTier,
           isWelcomeGift: e.isWelcomeGift,
           isActive: e.isActive,
+          expiresAt: e.expiresAt,
+          clearExpiresAt: e.clearExpiresAt,
         ),
         clearMessages: (_) async => emit(
           state.copyWith(successMessage: null, actionErrorMessage: null),
@@ -162,6 +165,7 @@ class RewardsBloc extends Bloc<RewardsEvent, RewardsState> {
     EarningsTier? maxTier,
     required bool isWelcomeGift,
     required bool isActive,
+    DateTime? expiresAt,
   }) async {
     emit(
       state.copyWith(
@@ -182,6 +186,7 @@ class RewardsBloc extends Bloc<RewardsEvent, RewardsState> {
           maxTier: maxTier,
           isWelcomeGift: isWelcomeGift,
           isActive: isActive,
+          expiresAt: expiresAt,
         )
         .run();
 
@@ -219,6 +224,8 @@ class RewardsBloc extends Bloc<RewardsEvent, RewardsState> {
     EarningsTier? maxTier,
     required bool isWelcomeGift,
     required bool isActive,
+    DateTime? expiresAt,
+    bool clearExpiresAt = false,
   }) async {
     emit(
       state.copyWith(
@@ -244,6 +251,8 @@ class RewardsBloc extends Bloc<RewardsEvent, RewardsState> {
           clearMaxTier: maxTier == null,
           isWelcomeGift: isWelcomeGift,
           isActive: isActive,
+          expiresAt: expiresAt,
+          clearExpiresAt: clearExpiresAt,
         )
         .run();
 

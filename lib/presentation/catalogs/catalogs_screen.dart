@@ -234,6 +234,7 @@ class _CatalogsView extends StatelessWidget {
                   AppColors.primarySoft.withValues(alpha: 0.4),
                 ),
                 columns: [
+                  const DataColumn(label: Text('Image')),
                   const DataColumn(label: Text('ID')),
                   const DataColumn(label: Text('English')),
                   const DataColumn(label: Text('Arabic')),
@@ -245,6 +246,7 @@ class _CatalogsView extends StatelessWidget {
                   for (final item in items)
                     DataRow(
                       cells: [
+                        DataCell(_CatalogImageCell(item: item)),
                         DataCell(
                           SelectableText(
                             item.id,
@@ -287,10 +289,17 @@ class _CatalogsView extends StatelessWidget {
     CatalogType type, {
     CatalogItem? existing,
   }) async {
+    final bloc = context.read<CatalogsBloc>();
+    final existingIds = bloc.state
+        .itemsFor(type)
+        .map((item) => item.id)
+        .toSet();
+
     final result = await showCatalogUpsertDialog(
       context: context,
       type: type,
       existing: existing,
+      existingIds: existingIds,
     );
     if (result == null || !context.mounted) {
       return;
@@ -304,6 +313,55 @@ class _CatalogsView extends StatelessWidget {
         nameAr: result.nameAr,
         isActive: result.isActive,
         topicGroup: result.topicGroup,
+        imageBytes: result.imageBytes,
+        imageFileName: result.imageFileName,
+      ),
+    );
+  }
+}
+
+class _CatalogImageCell extends StatelessWidget {
+  const _CatalogImageCell({required this.item});
+
+  final CatalogItem item;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!item.hasImage) {
+      return Tooltip(
+        message: 'Missing image',
+        child: Container(
+          width: 40,
+          height: 40,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: AppColors.error.withValues(alpha: 0.12),
+            borderRadius: BorderRadius.circular(6),
+            border: Border.all(color: AppColors.error.withValues(alpha: 0.4)),
+          ),
+          child: const Icon(
+            Icons.warning_amber,
+            size: 18,
+            color: AppColors.error,
+          ),
+        ),
+      );
+    }
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(6),
+      child: Image.network(
+        item.imageUrl!,
+        width: 40,
+        height: 40,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) => Container(
+          width: 40,
+          height: 40,
+          alignment: Alignment.center,
+          color: AppColors.border,
+          child: const Icon(Icons.broken_image_outlined, size: 18),
+        ),
       ),
     );
   }

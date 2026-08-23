@@ -13,5 +13,7 @@ abstract interface class CatalogsRepository {
     required String nameAr,
     required bool isActive,
     String? topicGroup,
+    List<int>? imageBytes,
+    String? imageFileName,
   });
 }

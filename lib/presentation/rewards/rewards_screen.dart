@@ -185,6 +185,7 @@ class _RewardsView extends StatelessWidget {
           maxTier: result.maxTier,
           isWelcomeGift: result.isWelcomeGift,
           isActive: result.isActive,
+          expiresAt: result.expiresAt,
         ),
       );
     } else {
@@ -200,6 +201,8 @@ class _RewardsView extends StatelessWidget {
           maxTier: result.maxTier,
           isWelcomeGift: result.isWelcomeGift,
           isActive: result.isActive,
+          expiresAt: result.expiresAt,
+          clearExpiresAt: result.clearExpiresAt,
         ),
       );
     }
@@ -273,6 +276,7 @@ class _OffersTable extends StatelessWidget {
                         const DataColumn(label: Text('Benefit')),
                         const DataColumn(label: Text('Tier')),
                         const DataColumn(label: Text('Flags')),
+                        const DataColumn(label: Text('Expires')),
                         const DataColumn(label: Text('Created')),
                         if (canWrite) const DataColumn(label: Text('Actions')),
                       ],
@@ -293,6 +297,7 @@ class _OffersTable extends StatelessWidget {
                               DataCell(Text(_benefitLabel(offer))),
                               DataCell(Text(_tierLabel(offer))),
                               DataCell(_FlagsCell(offer: offer)),
+                              DataCell(Text(_expiresLabel(offer))),
                               DataCell(Text(_formatDateTime(offer.createdAt))),
                               if (canWrite)
                                 DataCell(
@@ -350,6 +355,13 @@ class _OffersTable extends StatelessWidget {
       return 'From $min';
     }
     return 'Up to $max';
+  }
+
+  String _expiresLabel(RewardOffer offer) {
+    if (offer.expiresAt == null) {
+      return 'Never';
+    }
+    return _formatDateTime(offer.expiresAt!.toLocal());
   }
 }
 
@@ -475,6 +487,17 @@ class _FlagsCell extends StatelessWidget {
       runSpacing: 4,
       children: [
         _StatusChip(active: offer.isActive),
+        if (offer.isExpired)
+          Chip(
+            label: const Text('Expired'),
+            visualDensity: VisualDensity.compact,
+            side: BorderSide.none,
+            backgroundColor: AppColors.error.withValues(alpha: 0.15),
+            labelStyle: const TextStyle(
+              color: AppColors.error,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
         if (offer.isWelcomeGift)
           Chip(
             label: const Text('Welcome'),

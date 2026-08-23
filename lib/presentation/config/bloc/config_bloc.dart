@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:venting_portal/di/di_container.dart';
+import 'package:venting_portal/domain/entities/earnings_tier_config.dart';
 import 'package:venting_portal/domain/enums/process_status.dart';
 import 'package:venting_portal/domain/repositories/config_repository.dart';
 import 'package:venting_portal/domain/services/portal_ga_service.dart';
@@ -23,7 +24,14 @@ class ConfigBloc extends Bloc<ConfigEvent, ConfigState> {
         ),
         upsertConfigRequested: (e) =>
             _upsertConfig(emit, key: e.key, value: e.value),
-        updateEarningsTiersRequested: (e) => _updateTiers(emit, tiers: e.tiers),
+        upsertEarningsTierRequested: (e) => _upsertEarningsTier(
+          emit,
+          id: e.id,
+          ratePerMinute: e.ratePerMinute,
+          label: e.label,
+          isNew: e.isNew,
+        ),
+        deleteEarningsTierRequested: (e) => _deleteEarningsTier(emit, id: e.id),
         clearMessages: (_) async => emit(
           state.copyWith(successMessage: null, actionErrorMessage: null),
         ),
@@ -38,7 +46,7 @@ class ConfigBloc extends Bloc<ConfigEvent, ConfigState> {
 
     final flagsResult = await _repository.listFeatureFlags().run();
     final configResult = await _repository.listConfig().run();
-    final tiersResult = await _repository.getEarningsTiers().run();
+    final tiersResult = await _repository.listEarningsTiers().run();
 
     final errors = <String>[
       ...flagsResult.fold((e) => [e.message], (_) => const <String>[]),
@@ -165,9 +173,95 @@ class ConfigBloc extends Bloc<ConfigEvent, ConfigState> {
     );
   }
 
-  Future<void> _updateTiers(
+  Future<void> _upsertEarningsTier(
     Emitter<ConfigState> emit, {
-    required Map<String, dynamic> tiers,
+    required String id,
+    required double ratePerMinute,
+    String? label,
+    required bool isNew,
+  }) async {
+    final normalizedId = id.trim().toLowerCase();
+    if (normalizedId.isEmpty) {
+      emit(state.copyWith(actionErrorMessage: 'Tier ID is required.'));
+      return;
+    }
+
+    if (isNew && state.earningsTiers.any((tier) => tier.id == normalizedId)) {
+      emit(
+        state.copyWith(
+          actionErrorMessage: 'A tier with ID "$normalizedId" already exists.',
+        ),
+      );
+      return;
+    }
+
+    final updated = [...state.earningsTiers];
+    final index = updated.indexWhere((tier) => tier.id == normalizedId);
+    final next = EarningsTierConfig(
+      id: normalizedId,
+      ratePerMinute: ratePerMinute,
+      label: label,
+      listenerCount: index >= 0 ? updated[index].listenerCount : 0,
+    );
+
+    if (index >= 0) {
+      updated[index] = next;
+    } else {
+      updated.add(next);
+    }
+
+    await _saveEarningsTiers(
+      emit,
+      tiers: updated,
+      successMessage: isNew
+          ? 'Session price tier added.'
+          : 'Session price tier updated.',
+    );
+  }
+
+  Future<void> _deleteEarningsTier(
+    Emitter<ConfigState> emit, {
+    required String id,
+  }) async {
+    EarningsTierConfig? tier;
+    for (final entry in state.earningsTiers) {
+      if (entry.id == id) {
+        tier = entry;
+        break;
+      }
+    }
+
+    if (tier == null) {
+      return;
+    }
+
+    if (tier.listenerCount > 0) {
+      emit(
+        state.copyWith(
+          actionErrorMessage:
+              'Cannot delete "${tier.displayLabel}": '
+              '${tier.listenerCount} listener${tier.listenerCount == 1 ? '' : 's'} '
+              'are assigned to this tier. Reassign them first.',
+        ),
+      );
+      return;
+    }
+
+    final updated = state.earningsTiers
+        .where((entry) => entry.id != id)
+        .toList();
+
+    await _saveEarningsTiers(
+      emit,
+      tiers: updated,
+      successMessage: 'Session price tier deleted.',
+    );
+  }
+
+  Future<void> _saveEarningsTiers(
+    Emitter<ConfigState> emit, {
+    required List<EarningsTierConfig> tiers,
+    required String successMessage,
   }) async {
     emit(
       state.copyWith(
@@ -177,7 +271,7 @@ class ConfigBloc extends Bloc<ConfigEvent, ConfigState> {
       ),
     );
 
-    final result = await _repository.updateEarningsTiers(tiers).run();
+    final result = await _repository.saveEarningsTiers(tiers).run();
 
     await result.fold(
       (error) async {
@@ -194,7 +288,7 @@ class ConfigBloc extends Bloc<ConfigEvent, ConfigState> {
           state.copyWith(
             actionStatus: ProcessStatus.success,
             earningsTiers: value,
-            successMessage: 'Earnings tiers updated.',
+            successMessage: successMessage,
           ),
         );
       },

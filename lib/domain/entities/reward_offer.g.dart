@@ -17,6 +17,9 @@ _RewardOffer _$RewardOfferFromJson(Map<String, dynamic> json) => _RewardOffer(
   maxTier: json['max_tier'] as String?,
   isWelcomeGift: json['is_welcome_gift'] as bool? ?? false,
   isActive: json['is_active'] as bool? ?? true,
+  expiresAt: json['expires_at'] == null
+      ? null
+      : DateTime.parse(json['expires_at'] as String),
   createdAt: DateTime.parse(json['created_at'] as String),
 );
 
@@ -32,5 +35,6 @@ Map<String, dynamic> _$RewardOfferToJson(_RewardOffer instance) =>
       'max_tier': instance.maxTier,
       'is_welcome_gift': instance.isWelcomeGift,
       'is_active': instance.isActive,
+      'expires_at': instance.expiresAt?.toIso8601String(),
       'created_at': instance.createdAt.toIso8601String(),
     };

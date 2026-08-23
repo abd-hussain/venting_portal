@@ -24,6 +24,8 @@ class CatalogsBloc extends Bloc<CatalogsEvent, CatalogsState> {
           nameAr: e.nameAr,
           isActive: e.isActive,
           topicGroup: e.topicGroup,
+          imageBytes: e.imageBytes,
+          imageFileName: e.imageFileName,
         ),
         clearMessages: (_) async => emit(
           state.copyWith(successMessage: null, actionErrorMessage: null),
@@ -82,6 +84,8 @@ class CatalogsBloc extends Bloc<CatalogsEvent, CatalogsState> {
     required String nameAr,
     required bool isActive,
     String? topicGroup,
+    List<int>? imageBytes,
+    String? imageFileName,
   }) async {
     emit(
       state.copyWith(
@@ -99,6 +103,8 @@ class CatalogsBloc extends Bloc<CatalogsEvent, CatalogsState> {
           nameAr: nameAr,
           isActive: isActive,
           topicGroup: topicGroup,
+          imageBytes: imageBytes,
+          imageFileName: imageFileName,
         )
         .run();
 

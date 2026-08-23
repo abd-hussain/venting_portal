@@ -20,6 +20,7 @@ abstract class UsersState with _$UsersState {
     @Default(1) int usersPage,
     @Default(20) int usersPageSize,
     @Default('') String ventorQuery,
+    @Default('') String listenerQuery,
     @Default(<VentorSummary>[]) List<VentorSummary> ventors,
     @Default(0) int ventorsTotal,
     @Default(1) int ventorsPage,

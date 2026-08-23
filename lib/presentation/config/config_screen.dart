@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:venting_portal/di/di_container.dart';
 import 'package:venting_portal/domain/entities/app_feature_flag.dart';
+import 'package:venting_portal/domain/entities/earnings_tier_config.dart';
 import 'package:venting_portal/domain/enums/admin_permissions.dart';
 import 'package:venting_portal/domain/enums/process_status.dart';
 import 'package:venting_portal/domain/services/session_service.dart';
@@ -95,7 +96,7 @@ class _ConfigView extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        'Feature flags, key/value config, and earnings tiers.',
+                        'Feature flags, key/value config, and session price tiers.',
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           color: AppColors.textSecondary,
                         ),
@@ -128,7 +129,7 @@ class _ConfigView extends StatelessWidget {
                     segments: const [
                       ButtonSegment(value: 0, label: Text('Feature flags')),
                       ButtonSegment(value: 1, label: Text('Config KV')),
-                      ButtonSegment(value: 2, label: Text('Earnings tiers')),
+                      ButtonSegment(value: 2, label: Text('Session prices')),
                     ],
                     selected: {state.tabIndex},
                     onSelectionChanged: (values) {
@@ -421,8 +422,7 @@ class _EarningsTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tiers = state.earningsTiers.entries.toList()
-      ..sort((a, b) => a.key.compareTo(b.key));
+    final tiers = state.earningsTiers;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -431,43 +431,115 @@ class _EarningsTab extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                'Typed helper for the earnings_tiers config key.',
+                'Manage listener session price tiers. Each tier sets the per-minute rate used when ventors book sessions.',
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: AppColors.textSecondary,
                 ),
               ),
             ),
             FilledButton.icon(
-              onPressed: isBusy ? null : () => _edit(context),
-              icon: const Icon(Icons.edit_outlined),
-              label: const Text('Edit JSON'),
+              onPressed: isBusy ? null : () => _addTier(context),
+              icon: const Icon(Icons.add),
+              label: const Text('Add tier'),
             ),
           ],
         ),
         const SizedBox(height: 16),
         Expanded(
           child: tiers.isEmpty
-              ? const Center(child: Text('No earnings tiers configured.'))
+              ? const Center(child: Text('No session price tiers configured.'))
               : Card(
                   margin: EdgeInsets.zero,
                   clipBehavior: Clip.antiAlias,
-                  child: ListView.separated(
-                    itemCount: tiers.length,
-                    separatorBuilder: (_, _) => const Divider(height: 1),
-                    itemBuilder: (context, index) {
-                      final tier = tiers[index];
-                      final value = tier.value;
-                      String rateLabel = _compactJson(value);
-                      if (value is Map && value['rate_per_minute'] != null) {
-                        rateLabel = '\$${value['rate_per_minute']}/min';
-                      }
-                      return ListTile(
-                        title: Text(tier.key),
-                        subtitle: Text(
-                          rateLabel,
-                          style: const TextStyle(
-                            fontFamily: 'monospace',
-                            fontSize: 12,
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      return SingleChildScrollView(
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minWidth: constraints.maxWidth,
+                          ),
+                          child: DataTable(
+                            headingRowColor: WidgetStatePropertyAll(
+                              AppColors.primarySoft.withValues(alpha: 0.4),
+                            ),
+                            columns: const [
+                              DataColumn(label: Text('Tier')),
+                              DataColumn(label: Text('Rate / min')),
+                              DataColumn(label: Text('Listeners')),
+                              DataColumn(label: Text('')),
+                            ],
+                            rows: [
+                              for (final tier in tiers)
+                                DataRow(
+                                  cells: [
+                                    DataCell(
+                                      Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Text(
+                                            tier.displayLabel,
+                                            style: const TextStyle(
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                          Text(
+                                            tier.id,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodySmall
+                                                ?.copyWith(
+                                                  color:
+                                                      AppColors.textSecondary,
+                                                  fontFamily: 'monospace',
+                                                ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    DataCell(
+                                      Text(
+                                        '\$${tier.ratePerMinute.toStringAsFixed(2)}',
+                                      ),
+                                    ),
+                                    DataCell(Text('${tier.listenerCount}')),
+                                    DataCell(
+                                      Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          IconButton(
+                                            tooltip: 'Edit price',
+                                            onPressed: isBusy
+                                                ? null
+                                                : () =>
+                                                      _editTier(context, tier),
+                                            icon: const Icon(
+                                              Icons.edit_outlined,
+                                            ),
+                                          ),
+                                          IconButton(
+                                            tooltip: 'Delete tier',
+                                            onPressed: isBusy
+                                                ? null
+                                                : () => _deleteTier(
+                                                    context,
+                                                    tier,
+                                                  ),
+                                            icon: Icon(
+                                              Icons.delete_outline,
+                                              color: tier.listenerCount > 0
+                                                  ? AppColors.textSecondary
+                                                  : AppColors.error,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                            ],
                           ),
                         ),
                       );
@@ -479,16 +551,60 @@ class _EarningsTab extends StatelessWidget {
     );
   }
 
-  Future<void> _edit(BuildContext context) async {
-    final result = await showEarningsTiersDialog(
+  Future<void> _addTier(BuildContext context) async {
+    final reservedIds = state.earningsTiers.map((tier) => tier.id).toSet();
+    final result = await showEarningsTierDialog(
       context: context,
-      initial: state.earningsTiers,
+      reservedIds: reservedIds,
     );
     if (result == null || !context.mounted) {
       return;
     }
     context.read<ConfigBloc>().add(
-      ConfigEvent.updateEarningsTiersRequested(result),
+      ConfigEvent.upsertEarningsTierRequested(
+        id: result.id,
+        ratePerMinute: result.ratePerMinute,
+        label: result.label,
+        isNew: true,
+      ),
+    );
+  }
+
+  Future<void> _editTier(BuildContext context, EarningsTierConfig tier) async {
+    final reservedIds = state.earningsTiers
+        .where((entry) => entry.id != tier.id)
+        .map((entry) => entry.id)
+        .toSet();
+    final result = await showEarningsTierDialog(
+      context: context,
+      existing: tier,
+      reservedIds: reservedIds,
+    );
+    if (result == null || !context.mounted) {
+      return;
+    }
+    context.read<ConfigBloc>().add(
+      ConfigEvent.upsertEarningsTierRequested(
+        id: result.id,
+        ratePerMinute: result.ratePerMinute,
+        label: result.label,
+      ),
+    );
+  }
+
+  Future<void> _deleteTier(
+    BuildContext context,
+    EarningsTierConfig tier,
+  ) async {
+    final confirmed = await confirmDeleteEarningsTier(
+      context: context,
+      tier: tier,
+    );
+    if (!confirmed || !context.mounted) {
+      return;
+    }
+    context.read<ConfigBloc>().add(
+      ConfigEvent.deleteEarningsTierRequested(tier.id),
     );
   }
 }

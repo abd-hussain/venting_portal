@@ -3,6 +3,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:venting_portal/domain/data/network/admin_api_endpoints.dart';
 import 'package:venting_portal/domain/data/network/api_envelope.dart';
 import 'package:venting_portal/domain/entities/app_feature_flag.dart';
+import 'package:venting_portal/domain/entities/earnings_tier_config.dart';
 import 'package:venting_portal/domain/exceptions/portal_api_exception.dart';
 import 'package:venting_portal/domain/repositories/config_repository.dart';
 
@@ -68,37 +69,29 @@ class RemoteConfigRepository implements ConfigRepository {
   }
 
   @override
-  TaskEither<PortalApiException, Map<String, dynamic>> getEarningsTiers() {
+  TaskEither<PortalApiException, List<EarningsTierConfig>> listEarningsTiers() {
     return TaskEither.tryCatch(() async {
-      final response = await _dio.get<dynamic>(
-        AdminApiEndpoints.configEarningsTiers,
+      final response = await _dio.get<dynamic>(AdminApiEndpoints.earningsTiers);
+      return EarningsTierConfig.listFromResponse(
+        ApiEnvelope.requireData(response),
       );
-      final data = ApiEnvelope.rawData(response);
-      if (data is Map<String, dynamic>) {
-        return data;
-      }
-      if (data is Map) {
-        return Map<String, dynamic>.from(data);
-      }
-      return <String, dynamic>{};
     }, _mapError);
   }
 
   @override
-  TaskEither<PortalApiException, Map<String, dynamic>> updateEarningsTiers(
-    Map<String, dynamic> tiers,
+  TaskEither<PortalApiException, List<EarningsTierConfig>> saveEarningsTiers(
+    List<EarningsTierConfig> tiers,
   ) {
     return TaskEither.tryCatch(() async {
       final response = await _dio.put<dynamic>(
         AdminApiEndpoints.configEarningsTiers,
-        data: tiers,
+        data: EarningsTierConfig.mapFromList(tiers),
       );
-      final data = ApiEnvelope.rawData(response);
-      if (data is Map<String, dynamic>) {
-        return data;
-      }
-      if (data is Map) {
-        return Map<String, dynamic>.from(data);
+      final saved = EarningsTierConfig.listFromResponse(
+        ApiEnvelope.rawData(response),
+      );
+      if (saved.isNotEmpty) {
+        return saved;
       }
       return tiers;
     }, _mapError);

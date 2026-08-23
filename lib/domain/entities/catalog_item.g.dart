@@ -12,6 +12,7 @@ _CatalogItem _$CatalogItemFromJson(Map<String, dynamic> json) => _CatalogItem(
   nameAr: json['name_ar'] as String,
   isActive: json['is_active'] as bool? ?? true,
   topicGroup: json['topic_group'] as String?,
+  imageUrl: json['image_url'] as String?,
 );
 
 Map<String, dynamic> _$CatalogItemToJson(_CatalogItem instance) =>
@@ -21,4 +22,5 @@ Map<String, dynamic> _$CatalogItemToJson(_CatalogItem instance) =>
       'name_ar': instance.nameAr,
       'is_active': instance.isActive,
       'topic_group': instance.topicGroup,
+      'image_url': instance.imageUrl,
     };

@@ -21,6 +21,7 @@ abstract final class AdminApiEndpoints {
   static String reportById(String id) => '/v1/admin/reports/$id';
   static const moderation = '/v1/admin/moderation';
   static const ratings = '/v1/admin/ratings';
+  static String ratingById(String id) => '/v1/admin/ratings/$id';
   static const feedback = '/v1/admin/feedback';
 
   static const catalogLanguages = '/v1/admin/catalog/languages';
@@ -92,6 +93,7 @@ abstract final class AdminApiEndpoints {
   static const listeners = '/v1/admin/listeners';
   static const listenersQueue = '/v1/admin/listeners/queue';
   static String listenerById(String id) => '/v1/admin/listeners/$id';
+  static String listenerRatings(String id) => '/v1/admin/listeners/$id/ratings';
   static String listenerIdentity(String id) =>
       '/v1/admin/listeners/$id/identity';
   static String listenerApprove(String id) => '/v1/admin/listeners/$id/approve';

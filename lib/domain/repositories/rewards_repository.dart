@@ -21,6 +21,7 @@ abstract interface class RewardsRepository {
     EarningsTier? maxTier,
     bool isWelcomeGift = false,
     bool isActive = true,
+    DateTime? expiresAt,
   });
 
   TaskEither<PortalApiException, RewardOffer> updateOffer({
@@ -38,6 +39,8 @@ abstract interface class RewardsRepository {
     bool clearMaxTier = false,
     bool? isWelcomeGift,
     bool? isActive,
+    DateTime? expiresAt,
+    bool clearExpiresAt = false,
   });
 
   TaskEither<PortalApiException, PaginatedResult<RewardTrade>> listTrades({

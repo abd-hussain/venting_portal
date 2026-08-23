@@ -25,6 +25,8 @@ sealed class RewardsEvent with _$RewardsEvent {
     EarningsTier? maxTier,
     required bool isWelcomeGift,
     required bool isActive,
+    DateTime? expiresAt,
+    @Default(false) bool clearExpiresAt,
   }) = _CreateOfferRequested;
 
   const factory RewardsEvent.updateOfferRequested({
@@ -38,6 +40,8 @@ sealed class RewardsEvent with _$RewardsEvent {
     EarningsTier? maxTier,
     required bool isWelcomeGift,
     required bool isActive,
+    DateTime? expiresAt,
+    @Default(false) bool clearExpiresAt,
   }) = _UpdateOfferRequested;
 
   const factory RewardsEvent.clearMessages() = _ClearMessages;

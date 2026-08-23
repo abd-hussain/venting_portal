@@ -55,7 +55,7 @@ extension UserDetailEventPatterns on UserDetailEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Started value)?  started,TResult Function( _RefreshRequested value)?  refreshRequested,TResult Function( _SuspendRequested value)?  suspendRequested,TResult Function( _UnsuspendRequested value)?  unsuspendRequested,TResult Function( _BanRequested value)?  banRequested,TResult Function( _ForceLogoutRequested value)?  forceLogoutRequested,TResult Function( _UpdateRequested value)?  updateRequested,TResult Function( _AddNoteRequested value)?  addNoteRequested,TResult Function( _UpdateNoteRequested value)?  updateNoteRequested,TResult Function( _ClearMessages value)?  clearMessages,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Started value)?  started,TResult Function( _RefreshRequested value)?  refreshRequested,TResult Function( _SuspendRequested value)?  suspendRequested,TResult Function( _UnsuspendRequested value)?  unsuspendRequested,TResult Function( _BanRequested value)?  banRequested,TResult Function( _ForceLogoutRequested value)?  forceLogoutRequested,TResult Function( _UpdateRequested value)?  updateRequested,TResult Function( _AddNoteRequested value)?  addNoteRequested,TResult Function( _UpdateNoteRequested value)?  updateNoteRequested,TResult Function( _UpdateListenerMetricsRequested value)?  updateListenerMetricsRequested,TResult Function( _UpdateSessionRatingRequested value)?  updateSessionRatingRequested,TResult Function( _ClearMessages value)?  clearMessages,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Started() when started != null:
@@ -67,7 +67,9 @@ return banRequested(_that);case _ForceLogoutRequested() when forceLogoutRequeste
 return forceLogoutRequested(_that);case _UpdateRequested() when updateRequested != null:
 return updateRequested(_that);case _AddNoteRequested() when addNoteRequested != null:
 return addNoteRequested(_that);case _UpdateNoteRequested() when updateNoteRequested != null:
-return updateNoteRequested(_that);case _ClearMessages() when clearMessages != null:
+return updateNoteRequested(_that);case _UpdateListenerMetricsRequested() when updateListenerMetricsRequested != null:
+return updateListenerMetricsRequested(_that);case _UpdateSessionRatingRequested() when updateSessionRatingRequested != null:
+return updateSessionRatingRequested(_that);case _ClearMessages() when clearMessages != null:
 return clearMessages(_that);case _:
   return orElse();
 
@@ -86,7 +88,7 @@ return clearMessages(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Started value)  started,required TResult Function( _RefreshRequested value)  refreshRequested,required TResult Function( _SuspendRequested value)  suspendRequested,required TResult Function( _UnsuspendRequested value)  unsuspendRequested,required TResult Function( _BanRequested value)  banRequested,required TResult Function( _ForceLogoutRequested value)  forceLogoutRequested,required TResult Function( _UpdateRequested value)  updateRequested,required TResult Function( _AddNoteRequested value)  addNoteRequested,required TResult Function( _UpdateNoteRequested value)  updateNoteRequested,required TResult Function( _ClearMessages value)  clearMessages,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Started value)  started,required TResult Function( _RefreshRequested value)  refreshRequested,required TResult Function( _SuspendRequested value)  suspendRequested,required TResult Function( _UnsuspendRequested value)  unsuspendRequested,required TResult Function( _BanRequested value)  banRequested,required TResult Function( _ForceLogoutRequested value)  forceLogoutRequested,required TResult Function( _UpdateRequested value)  updateRequested,required TResult Function( _AddNoteRequested value)  addNoteRequested,required TResult Function( _UpdateNoteRequested value)  updateNoteRequested,required TResult Function( _UpdateListenerMetricsRequested value)  updateListenerMetricsRequested,required TResult Function( _UpdateSessionRatingRequested value)  updateSessionRatingRequested,required TResult Function( _ClearMessages value)  clearMessages,}){
 final _that = this;
 switch (_that) {
 case _Started():
@@ -98,7 +100,9 @@ return banRequested(_that);case _ForceLogoutRequested():
 return forceLogoutRequested(_that);case _UpdateRequested():
 return updateRequested(_that);case _AddNoteRequested():
 return addNoteRequested(_that);case _UpdateNoteRequested():
-return updateNoteRequested(_that);case _ClearMessages():
+return updateNoteRequested(_that);case _UpdateListenerMetricsRequested():
+return updateListenerMetricsRequested(_that);case _UpdateSessionRatingRequested():
+return updateSessionRatingRequested(_that);case _ClearMessages():
 return clearMessages(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
@@ -113,7 +117,7 @@ return clearMessages(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Started value)?  started,TResult? Function( _RefreshRequested value)?  refreshRequested,TResult? Function( _SuspendRequested value)?  suspendRequested,TResult? Function( _UnsuspendRequested value)?  unsuspendRequested,TResult? Function( _BanRequested value)?  banRequested,TResult? Function( _ForceLogoutRequested value)?  forceLogoutRequested,TResult? Function( _UpdateRequested value)?  updateRequested,TResult? Function( _AddNoteRequested value)?  addNoteRequested,TResult? Function( _UpdateNoteRequested value)?  updateNoteRequested,TResult? Function( _ClearMessages value)?  clearMessages,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Started value)?  started,TResult? Function( _RefreshRequested value)?  refreshRequested,TResult? Function( _SuspendRequested value)?  suspendRequested,TResult? Function( _UnsuspendRequested value)?  unsuspendRequested,TResult? Function( _BanRequested value)?  banRequested,TResult? Function( _ForceLogoutRequested value)?  forceLogoutRequested,TResult? Function( _UpdateRequested value)?  updateRequested,TResult? Function( _AddNoteRequested value)?  addNoteRequested,TResult? Function( _UpdateNoteRequested value)?  updateNoteRequested,TResult? Function( _UpdateListenerMetricsRequested value)?  updateListenerMetricsRequested,TResult? Function( _UpdateSessionRatingRequested value)?  updateSessionRatingRequested,TResult? Function( _ClearMessages value)?  clearMessages,}){
 final _that = this;
 switch (_that) {
 case _Started() when started != null:
@@ -125,7 +129,9 @@ return banRequested(_that);case _ForceLogoutRequested() when forceLogoutRequeste
 return forceLogoutRequested(_that);case _UpdateRequested() when updateRequested != null:
 return updateRequested(_that);case _AddNoteRequested() when addNoteRequested != null:
 return addNoteRequested(_that);case _UpdateNoteRequested() when updateNoteRequested != null:
-return updateNoteRequested(_that);case _ClearMessages() when clearMessages != null:
+return updateNoteRequested(_that);case _UpdateListenerMetricsRequested() when updateListenerMetricsRequested != null:
+return updateListenerMetricsRequested(_that);case _UpdateSessionRatingRequested() when updateSessionRatingRequested != null:
+return updateSessionRatingRequested(_that);case _ClearMessages() when clearMessages != null:
 return clearMessages(_that);case _:
   return null;
 
@@ -143,7 +149,7 @@ return clearMessages(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String userId)?  started,TResult Function()?  refreshRequested,TResult Function( String reason,  DateTime? suspendedUntil)?  suspendRequested,TResult Function( String reason)?  unsuspendRequested,TResult Function( String reason)?  banRequested,TResult Function( String reason)?  forceLogoutRequested,TResult Function( String? email,  bool? isActive,  bool? registrationComplete)?  updateRequested,TResult Function( String body)?  addNoteRequested,TResult Function( String noteId,  String body)?  updateNoteRequested,TResult Function()?  clearMessages,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String userId)?  started,TResult Function()?  refreshRequested,TResult Function( String reason,  DateTime? suspendedUntil)?  suspendRequested,TResult Function( String reason)?  unsuspendRequested,TResult Function( String reason)?  banRequested,TResult Function( String reason)?  forceLogoutRequested,TResult Function( String? email,  bool? isActive,  bool? registrationComplete)?  updateRequested,TResult Function( String body)?  addNoteRequested,TResult Function( String noteId,  String body)?  updateNoteRequested,TResult Function( double ratePerMinute,  double rating,  int ratingCount)?  updateListenerMetricsRequested,TResult Function( String ratingId,  int stars,  String? review,  bool clearReview)?  updateSessionRatingRequested,TResult Function()?  clearMessages,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started(_that.userId);case _RefreshRequested() when refreshRequested != null:
@@ -154,7 +160,9 @@ return banRequested(_that.reason);case _ForceLogoutRequested() when forceLogoutR
 return forceLogoutRequested(_that.reason);case _UpdateRequested() when updateRequested != null:
 return updateRequested(_that.email,_that.isActive,_that.registrationComplete);case _AddNoteRequested() when addNoteRequested != null:
 return addNoteRequested(_that.body);case _UpdateNoteRequested() when updateNoteRequested != null:
-return updateNoteRequested(_that.noteId,_that.body);case _ClearMessages() when clearMessages != null:
+return updateNoteRequested(_that.noteId,_that.body);case _UpdateListenerMetricsRequested() when updateListenerMetricsRequested != null:
+return updateListenerMetricsRequested(_that.ratePerMinute,_that.rating,_that.ratingCount);case _UpdateSessionRatingRequested() when updateSessionRatingRequested != null:
+return updateSessionRatingRequested(_that.ratingId,_that.stars,_that.review,_that.clearReview);case _ClearMessages() when clearMessages != null:
 return clearMessages();case _:
   return orElse();
 
@@ -173,7 +181,7 @@ return clearMessages();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String userId)  started,required TResult Function()  refreshRequested,required TResult Function( String reason,  DateTime? suspendedUntil)  suspendRequested,required TResult Function( String reason)  unsuspendRequested,required TResult Function( String reason)  banRequested,required TResult Function( String reason)  forceLogoutRequested,required TResult Function( String? email,  bool? isActive,  bool? registrationComplete)  updateRequested,required TResult Function( String body)  addNoteRequested,required TResult Function( String noteId,  String body)  updateNoteRequested,required TResult Function()  clearMessages,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String userId)  started,required TResult Function()  refreshRequested,required TResult Function( String reason,  DateTime? suspendedUntil)  suspendRequested,required TResult Function( String reason)  unsuspendRequested,required TResult Function( String reason)  banRequested,required TResult Function( String reason)  forceLogoutRequested,required TResult Function( String? email,  bool? isActive,  bool? registrationComplete)  updateRequested,required TResult Function( String body)  addNoteRequested,required TResult Function( String noteId,  String body)  updateNoteRequested,required TResult Function( double ratePerMinute,  double rating,  int ratingCount)  updateListenerMetricsRequested,required TResult Function( String ratingId,  int stars,  String? review,  bool clearReview)  updateSessionRatingRequested,required TResult Function()  clearMessages,}) {final _that = this;
 switch (_that) {
 case _Started():
 return started(_that.userId);case _RefreshRequested():
@@ -184,7 +192,9 @@ return banRequested(_that.reason);case _ForceLogoutRequested():
 return forceLogoutRequested(_that.reason);case _UpdateRequested():
 return updateRequested(_that.email,_that.isActive,_that.registrationComplete);case _AddNoteRequested():
 return addNoteRequested(_that.body);case _UpdateNoteRequested():
-return updateNoteRequested(_that.noteId,_that.body);case _ClearMessages():
+return updateNoteRequested(_that.noteId,_that.body);case _UpdateListenerMetricsRequested():
+return updateListenerMetricsRequested(_that.ratePerMinute,_that.rating,_that.ratingCount);case _UpdateSessionRatingRequested():
+return updateSessionRatingRequested(_that.ratingId,_that.stars,_that.review,_that.clearReview);case _ClearMessages():
 return clearMessages();}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -199,7 +209,7 @@ return clearMessages();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String userId)?  started,TResult? Function()?  refreshRequested,TResult? Function( String reason,  DateTime? suspendedUntil)?  suspendRequested,TResult? Function( String reason)?  unsuspendRequested,TResult? Function( String reason)?  banRequested,TResult? Function( String reason)?  forceLogoutRequested,TResult? Function( String? email,  bool? isActive,  bool? registrationComplete)?  updateRequested,TResult? Function( String body)?  addNoteRequested,TResult? Function( String noteId,  String body)?  updateNoteRequested,TResult? Function()?  clearMessages,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String userId)?  started,TResult? Function()?  refreshRequested,TResult? Function( String reason,  DateTime? suspendedUntil)?  suspendRequested,TResult? Function( String reason)?  unsuspendRequested,TResult? Function( String reason)?  banRequested,TResult? Function( String reason)?  forceLogoutRequested,TResult? Function( String? email,  bool? isActive,  bool? registrationComplete)?  updateRequested,TResult? Function( String body)?  addNoteRequested,TResult? Function( String noteId,  String body)?  updateNoteRequested,TResult? Function( double ratePerMinute,  double rating,  int ratingCount)?  updateListenerMetricsRequested,TResult? Function( String ratingId,  int stars,  String? review,  bool clearReview)?  updateSessionRatingRequested,TResult? Function()?  clearMessages,}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started(_that.userId);case _RefreshRequested() when refreshRequested != null:
@@ -210,7 +220,9 @@ return banRequested(_that.reason);case _ForceLogoutRequested() when forceLogoutR
 return forceLogoutRequested(_that.reason);case _UpdateRequested() when updateRequested != null:
 return updateRequested(_that.email,_that.isActive,_that.registrationComplete);case _AddNoteRequested() when addNoteRequested != null:
 return addNoteRequested(_that.body);case _UpdateNoteRequested() when updateNoteRequested != null:
-return updateNoteRequested(_that.noteId,_that.body);case _ClearMessages() when clearMessages != null:
+return updateNoteRequested(_that.noteId,_that.body);case _UpdateListenerMetricsRequested() when updateListenerMetricsRequested != null:
+return updateListenerMetricsRequested(_that.ratePerMinute,_that.rating,_that.ratingCount);case _UpdateSessionRatingRequested() when updateSessionRatingRequested != null:
+return updateSessionRatingRequested(_that.ratingId,_that.stars,_that.review,_that.clearReview);case _ClearMessages() when clearMessages != null:
 return clearMessages();case _:
   return null;
 
@@ -781,6 +793,148 @@ class __$UpdateNoteRequestedCopyWithImpl<$Res>
 noteId: null == noteId ? _self.noteId : noteId // ignore: cast_nullable_to_non_nullable
 as String,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
 as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _UpdateListenerMetricsRequested implements UserDetailEvent {
+  const _UpdateListenerMetricsRequested({required this.ratePerMinute, required this.rating, required this.ratingCount});
+  
+
+ final  double ratePerMinute;
+ final  double rating;
+ final  int ratingCount;
+
+/// Create a copy of UserDetailEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$UpdateListenerMetricsRequestedCopyWith<_UpdateListenerMetricsRequested> get copyWith => __$UpdateListenerMetricsRequestedCopyWithImpl<_UpdateListenerMetricsRequested>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpdateListenerMetricsRequested&&(identical(other.ratePerMinute, ratePerMinute) || other.ratePerMinute == ratePerMinute)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.ratingCount, ratingCount) || other.ratingCount == ratingCount));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,ratePerMinute,rating,ratingCount);
+
+@override
+String toString() {
+  return 'UserDetailEvent.updateListenerMetricsRequested(ratePerMinute: $ratePerMinute, rating: $rating, ratingCount: $ratingCount)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$UpdateListenerMetricsRequestedCopyWith<$Res> implements $UserDetailEventCopyWith<$Res> {
+  factory _$UpdateListenerMetricsRequestedCopyWith(_UpdateListenerMetricsRequested value, $Res Function(_UpdateListenerMetricsRequested) _then) = __$UpdateListenerMetricsRequestedCopyWithImpl;
+@useResult
+$Res call({
+ double ratePerMinute, double rating, int ratingCount
+});
+
+
+
+
+}
+/// @nodoc
+class __$UpdateListenerMetricsRequestedCopyWithImpl<$Res>
+    implements _$UpdateListenerMetricsRequestedCopyWith<$Res> {
+  __$UpdateListenerMetricsRequestedCopyWithImpl(this._self, this._then);
+
+  final _UpdateListenerMetricsRequested _self;
+  final $Res Function(_UpdateListenerMetricsRequested) _then;
+
+/// Create a copy of UserDetailEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? ratePerMinute = null,Object? rating = null,Object? ratingCount = null,}) {
+  return _then(_UpdateListenerMetricsRequested(
+ratePerMinute: null == ratePerMinute ? _self.ratePerMinute : ratePerMinute // ignore: cast_nullable_to_non_nullable
+as double,rating: null == rating ? _self.rating : rating // ignore: cast_nullable_to_non_nullable
+as double,ratingCount: null == ratingCount ? _self.ratingCount : ratingCount // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _UpdateSessionRatingRequested implements UserDetailEvent {
+  const _UpdateSessionRatingRequested({required this.ratingId, required this.stars, this.review, this.clearReview = false});
+  
+
+ final  String ratingId;
+ final  int stars;
+ final  String? review;
+@JsonKey() final  bool clearReview;
+
+/// Create a copy of UserDetailEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$UpdateSessionRatingRequestedCopyWith<_UpdateSessionRatingRequested> get copyWith => __$UpdateSessionRatingRequestedCopyWithImpl<_UpdateSessionRatingRequested>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpdateSessionRatingRequested&&(identical(other.ratingId, ratingId) || other.ratingId == ratingId)&&(identical(other.stars, stars) || other.stars == stars)&&(identical(other.review, review) || other.review == review)&&(identical(other.clearReview, clearReview) || other.clearReview == clearReview));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,ratingId,stars,review,clearReview);
+
+@override
+String toString() {
+  return 'UserDetailEvent.updateSessionRatingRequested(ratingId: $ratingId, stars: $stars, review: $review, clearReview: $clearReview)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$UpdateSessionRatingRequestedCopyWith<$Res> implements $UserDetailEventCopyWith<$Res> {
+  factory _$UpdateSessionRatingRequestedCopyWith(_UpdateSessionRatingRequested value, $Res Function(_UpdateSessionRatingRequested) _then) = __$UpdateSessionRatingRequestedCopyWithImpl;
+@useResult
+$Res call({
+ String ratingId, int stars, String? review, bool clearReview
+});
+
+
+
+
+}
+/// @nodoc
+class __$UpdateSessionRatingRequestedCopyWithImpl<$Res>
+    implements _$UpdateSessionRatingRequestedCopyWith<$Res> {
+  __$UpdateSessionRatingRequestedCopyWithImpl(this._self, this._then);
+
+  final _UpdateSessionRatingRequested _self;
+  final $Res Function(_UpdateSessionRatingRequested) _then;
+
+/// Create a copy of UserDetailEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? ratingId = null,Object? stars = null,Object? review = freezed,Object? clearReview = null,}) {
+  return _then(_UpdateSessionRatingRequested(
+ratingId: null == ratingId ? _self.ratingId : ratingId // ignore: cast_nullable_to_non_nullable
+as String,stars: null == stars ? _self.stars : stars // ignore: cast_nullable_to_non_nullable
+as int,review: freezed == review ? _self.review : review // ignore: cast_nullable_to_non_nullable
+as String?,clearReview: null == clearReview ? _self.clearReview : clearReview // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

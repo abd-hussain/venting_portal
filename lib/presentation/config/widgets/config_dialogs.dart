@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:venting_portal/domain/entities/app_feature_flag.dart';
+import 'package:venting_portal/domain/entities/earnings_tier_config.dart';
+import 'package:venting_portal/domain/enums/reward_enums.dart';
 import 'package:venting_portal/theme/app_colors.dart';
 
 Future<
@@ -277,67 +279,161 @@ class _ConfigEntryDialogState extends State<_ConfigEntryDialog> {
   }
 }
 
-Future<Map<String, dynamic>?> showEarningsTiersDialog({
+Future<({String id, double ratePerMinute, String? label, bool isNew})?>
+showEarningsTierDialog({
   required BuildContext context,
-  required Map<String, dynamic> initial,
+  EarningsTierConfig? existing,
+  required Set<String> reservedIds,
 }) {
-  return showDialog<Map<String, dynamic>>(
+  return showDialog(
     context: context,
-    builder: (context) => _EarningsTiersDialog(initial: initial),
+    builder: (context) =>
+        _EarningsTierDialog(existing: existing, reservedIds: reservedIds),
   );
 }
 
-class _EarningsTiersDialog extends StatefulWidget {
-  const _EarningsTiersDialog({required this.initial});
+class _EarningsTierDialog extends StatefulWidget {
+  const _EarningsTierDialog({this.existing, required this.reservedIds});
 
-  final Map<String, dynamic> initial;
+  final EarningsTierConfig? existing;
+  final Set<String> reservedIds;
 
   @override
-  State<_EarningsTiersDialog> createState() => _EarningsTiersDialogState();
+  State<_EarningsTierDialog> createState() => _EarningsTierDialogState();
 }
 
-class _EarningsTiersDialogState extends State<_EarningsTiersDialog> {
-  late final TextEditingController _controller;
-  String? _error;
+class _EarningsTierDialogState extends State<_EarningsTierDialog> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _idController;
+  late final TextEditingController _rateController;
+  late final TextEditingController _labelController;
+  EarningsTier? _presetTier;
 
   @override
   void initState() {
     super.initState();
-    _controller = TextEditingController(
-      text: const JsonEncoder.withIndent('  ').convert(widget.initial),
+    final existing = widget.existing;
+    _idController = TextEditingController(text: existing?.id ?? '');
+    _rateController = TextEditingController(
+      text: existing == null ? '' : existing.ratePerMinute.toStringAsFixed(2),
     );
+    _labelController = TextEditingController(text: existing?.label ?? '');
+    _presetTier = EarningsTier.fromApi(existing?.id);
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _idController.dispose();
+    _rateController.dispose();
+    _labelController.dispose();
     super.dispose();
+  }
+
+  Iterable<EarningsTier> get _availablePresets {
+    return EarningsTier.values.where(
+      (tier) =>
+          widget.existing?.id == tier.apiValue ||
+          !widget.reservedIds.contains(tier.apiValue),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+    final editing = widget.existing != null;
     return AlertDialog(
-      title: const Text('Edit earnings tiers'),
+      title: Text(
+        editing ? 'Edit session price tier' : 'Add session price tier',
+      ),
       content: SizedBox(
-        width: 520,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: _controller,
-              maxLines: 16,
-              decoration: const InputDecoration(
-                labelText: 'Tiers JSON object',
-                alignLabelWithHint: true,
-                helperText:
-                    'Example: {"bronze":{"rate_per_minute":0.5},"silver":{"rate_per_minute":0.75}}',
+        width: 440,
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (!editing) ...[
+                DropdownButtonFormField<EarningsTier?>(
+                  initialValue: _presetTier,
+                  decoration: const InputDecoration(
+                    labelText: 'Preset tier',
+                    helperText: 'Optional — pick a standard tier id',
+                  ),
+                  items: [
+                    const DropdownMenuItem<EarningsTier?>(
+                      value: null,
+                      child: Text('Custom ID'),
+                    ),
+                    for (final tier in _availablePresets)
+                      DropdownMenuItem(value: tier, child: Text(tier.label)),
+                  ],
+                  onChanged: (value) {
+                    setState(() {
+                      _presetTier = value;
+                      if (value != null) {
+                        _idController.text = value.apiValue;
+                        if (_labelController.text.trim().isEmpty) {
+                          _labelController.text = value.label;
+                        }
+                      }
+                    });
+                  },
+                ),
+                const SizedBox(height: 12),
+              ],
+              TextFormField(
+                controller: _idController,
+                enabled: !editing,
+                decoration: const InputDecoration(
+                  labelText: 'Tier ID',
+                  helperText: 'Lowercase slug, e.g. starter',
+                ),
+                validator: (value) {
+                  final trimmed = value?.trim().toLowerCase() ?? '';
+                  if (trimmed.isEmpty) {
+                    return 'Required';
+                  }
+                  if (!RegExp(r'^[a-z][a-z0-9_]*$').hasMatch(trimmed)) {
+                    return 'Use lowercase letters, numbers, underscores';
+                  }
+                  if (!editing && widget.reservedIds.contains(trimmed)) {
+                    return 'This tier ID already exists';
+                  }
+                  return null;
+                },
               ),
-            ),
-            if (_error != null) ...[
-              const SizedBox(height: 8),
-              Text(_error!, style: const TextStyle(color: AppColors.error)),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: _labelController,
+                decoration: const InputDecoration(
+                  labelText: 'Display label',
+                  helperText: 'Optional — shown in admin UI',
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: _rateController,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
+                ],
+                decoration: const InputDecoration(
+                  labelText: 'Rate per minute',
+                  prefixText: '\$ ',
+                  helperText:
+                      'Drives session pricing for listeners on this tier',
+                ),
+                validator: (value) {
+                  final parsed = double.tryParse(value?.trim() ?? '');
+                  if (parsed == null || parsed <= 0) {
+                    return 'Enter a price greater than 0';
+                  }
+                  return null;
+                },
+              ),
             ],
-          ],
+          ),
         ),
       ),
       actions: [
@@ -347,20 +443,67 @@ class _EarningsTiersDialogState extends State<_EarningsTiersDialog> {
         ),
         FilledButton(
           onPressed: () {
-            try {
-              final decoded = jsonDecode(_controller.text.trim());
-              if (decoded is! Map) {
-                setState(() => _error = 'Root value must be a JSON object.');
-                return;
-              }
-              Navigator.of(context).pop(Map<String, dynamic>.from(decoded));
-            } on FormatException catch (error) {
-              setState(() => _error = error.message);
+            if (!_formKey.currentState!.validate()) {
+              return;
             }
+            final label = _labelController.text.trim();
+            Navigator.of(context).pop((
+              id: _idController.text.trim().toLowerCase(),
+              ratePerMinute: double.parse(_rateController.text.trim()),
+              label: label.isEmpty ? null : label,
+              isNew: !editing,
+            ));
           },
           child: const Text('Save'),
         ),
       ],
     );
   }
+}
+
+Future<bool> confirmDeleteEarningsTier({
+  required BuildContext context,
+  required EarningsTierConfig tier,
+}) {
+  if (tier.listenerCount > 0) {
+    return showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Cannot delete tier'),
+        content: Text(
+          '${tier.listenerCount} listener${tier.listenerCount == 1 ? '' : 's'} '
+          'are assigned to "${tier.displayLabel}". '
+          'Reassign them to another tier before deleting.',
+        ),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    ).then((_) => false);
+  }
+
+  return showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: const Text('Delete session price tier'),
+      content: Text(
+        'Delete "${tier.displayLabel}" (\$${tier.ratePerMinute.toStringAsFixed(2)}/min)? '
+        'This cannot be undone.',
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          style: FilledButton.styleFrom(backgroundColor: AppColors.error),
+          onPressed: () => Navigator.of(context).pop(true),
+          child: const Text('Delete'),
+        ),
+      ],
+    ),
+  ).then((value) => value ?? false);
 }

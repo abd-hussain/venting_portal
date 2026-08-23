@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:venting_portal/di/di_container.dart';
 import 'package:venting_portal/domain/entities/booking_session.dart';
+import 'package:venting_portal/domain/entities/portal_user.dart';
 import 'package:venting_portal/domain/enums/admin_permissions.dart';
 import 'package:venting_portal/domain/enums/process_status.dart';
 import 'package:venting_portal/domain/enums/session_enums.dart';
@@ -13,6 +15,7 @@ import 'package:venting_portal/presentation/sessions/bloc/sessions_state.dart';
 import 'package:venting_portal/presentation/sessions/widgets/session_dialogs.dart';
 import 'package:venting_portal/presentation/widgets/role_empty_state.dart';
 import 'package:venting_portal/theme/app_colors.dart';
+import 'package:venting_portal/utils/app_routes.dart';
 
 String _formatDateTime(DateTime value) {
   final local = value.toLocal();
@@ -636,6 +639,7 @@ class _SessionDetailSheet extends StatelessWidget {
         final paid = session.payment?.amountPaid ?? session.amountPaid ?? 0;
         final refunded = session.payment?.refundedAmount ?? 0;
         final canRefund = canWrite && paid > 0 && refunded < paid;
+        final currency = session.payment?.currency ?? session.currency;
 
         return SafeArea(
           child: Padding(
@@ -680,268 +684,339 @@ class _SessionDetailSheet extends StatelessWidget {
                   Expanded(
                     child: ListView(
                       children: [
-                        _DetailRow(
-                          label: 'ID',
-                          value: session.id,
-                          mono: true,
-                          copyable: true,
+                        _SessionOverviewHeader(
+                          session: session,
+                          paid: paid,
+                          currency: currency,
                         ),
-                        _DetailRow(
-                          label: 'Status',
-                          valueWidget: _SessionStatusChip(
-                            status: session.status,
+                        const SizedBox(height: 16),
+                        _SessionParticipantsRow(
+                          session: session,
+                          ventor: state.sessionVentor,
+                          listener: state.sessionListener,
+                          loading:
+                              state.participantsStatus == ProcessStatus.loading,
+                        ),
+                        const SizedBox(height: 16),
+                        _SessionDetailSection(
+                          title: 'Identifiers',
+                          child: Column(
+                            children: [
+                              _DetailRow(
+                                label: 'Session ID',
+                                value: session.id,
+                                mono: true,
+                                copyable: true,
+                              ),
+                              if (session.requestId != null)
+                                _DetailRow(
+                                  label: 'Request ID',
+                                  value: session.requestId!,
+                                  mono: true,
+                                  copyable: true,
+                                ),
+                            ],
                           ),
                         ),
-                        _DetailRow(
-                          label: 'Ventor',
-                          value: session.ventorId,
-                          mono: true,
-                          copyable: true,
-                        ),
-                        _DetailRow(
-                          label: 'Listener',
-                          value: session.listenerId,
-                          mono: true,
-                          copyable: true,
-                        ),
-                        if (session.requestId != null)
-                          _DetailRow(
-                            label: 'Request',
-                            value: session.requestId!,
-                            mono: true,
-                            copyable: true,
-                          ),
-                        _DetailRow(
-                          label: 'Booked duration',
-                          value: '${session.durationMinutes} min',
-                        ),
-                        if (session.actualDurationSeconds != null)
-                          _DetailRow(
-                            label: 'Actual duration',
-                            value:
-                                '${(session.actualDurationSeconds! / 60).toStringAsFixed(1)} min',
-                          ),
-                        if (session.timeMode != null)
-                          _DetailRow(
-                            label: 'Time mode',
-                            value: session.timeMode!,
-                          ),
-                        if (session.callMode != null)
-                          _DetailRow(
-                            label: 'Call mode',
-                            value: session.callMode!,
-                          ),
-                        if (session.speechLanguage != null)
-                          _DetailRow(
-                            label: 'Language',
-                            value: session.speechLanguage!,
-                          ),
-                        if (session.isInstant != null)
-                          _DetailRow(
-                            label: 'Instant',
-                            value: session.isInstant! ? 'Yes' : 'No',
-                          ),
-                        if (session.voiceChangeEnabled != null)
-                          _DetailRow(
-                            label: 'Voice change',
-                            value: session.voiceChangeEnabled! ? 'Yes' : 'No',
-                          ),
-                        _DetailRow(
-                          label: 'Created',
-                          value: _formatDateTime(session.createdAt),
-                        ),
-                        if (session.scheduledAt != null)
-                          _DetailRow(
-                            label: 'Scheduled',
-                            value: _formatDateTime(session.scheduledAt!),
-                          ),
-                        if (session.startedAt != null)
-                          _DetailRow(
-                            label: 'Started',
-                            value: _formatDateTime(session.startedAt!),
-                          ),
-                        if (session.endedAt != null)
-                          _DetailRow(
-                            label: 'Ended',
-                            value: _formatDateTime(session.endedAt!),
-                          ),
-                        if (session.cancelledAt != null)
-                          _DetailRow(
-                            label: 'Cancelled',
-                            value: _formatDateTime(session.cancelledAt!),
-                          ),
-                        if (session.cancelReason != null &&
-                            session.cancelReason!.isNotEmpty)
-                          _DetailRow(
-                            label: 'Cancel reason',
-                            value: session.cancelReason!,
-                          ),
-                        if (session.message != null &&
-                            session.message!.isNotEmpty)
-                          _DetailRow(label: 'Message', value: session.message!),
-                        if (session.chosenReason != null &&
-                            session.chosenReason!.isNotEmpty)
-                          _DetailRow(
-                            label: 'Chosen reason',
-                            value: session.chosenReason!,
-                          ),
-                        if (session.tags != null && session.tags!.isNotEmpty)
-                          _DetailRow(
-                            label: 'Tags',
-                            value: session.tags!.join(', '),
-                          ),
                         const SizedBox(height: 12),
-                        Text(
-                          'Payment',
-                          style: Theme.of(context).textTheme.titleMedium,
+                        _SessionDetailSection(
+                          title: 'Schedule',
+                          child: Column(
+                            children: [
+                              _DetailRow(
+                                label: 'Booked duration',
+                                value: '${session.durationMinutes} min',
+                              ),
+                              if (session.actualDurationSeconds != null)
+                                _DetailRow(
+                                  label: 'Actual duration',
+                                  value:
+                                      '${(session.actualDurationSeconds! / 60).toStringAsFixed(1)} min',
+                                ),
+                              _DetailRow(
+                                label: 'Created',
+                                value: _formatDateTime(session.createdAt),
+                              ),
+                              if (session.scheduledAt != null)
+                                _DetailRow(
+                                  label: 'Scheduled',
+                                  value: _formatDateTime(session.scheduledAt!),
+                                ),
+                              if (session.startedAt != null)
+                                _DetailRow(
+                                  label: 'Started',
+                                  value: _formatDateTime(session.startedAt!),
+                                ),
+                              if (session.endedAt != null)
+                                _DetailRow(
+                                  label: 'Ended',
+                                  value: _formatDateTime(session.endedAt!),
+                                ),
+                              if (session.cancelledAt != null)
+                                _DetailRow(
+                                  label: 'Cancelled',
+                                  value: _formatDateTime(session.cancelledAt!),
+                                ),
+                              if (session.cancelReason != null &&
+                                  session.cancelReason!.isNotEmpty)
+                                _DetailRow(
+                                  label: 'Cancel reason',
+                                  value: session.cancelReason!,
+                                ),
+                            ],
+                          ),
                         ),
-                        const SizedBox(height: 8),
-                        if (session.payment == null)
-                          Text(
-                            _money(
-                              session.amountPaid,
-                              currency: session.currency,
-                            ),
-                            style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(color: AppColors.textSecondary),
-                          )
-                        else ...[
-                          _DetailRow(
-                            label: 'Status',
-                            value: session.payment!.status,
-                          ),
-                          _DetailRow(
-                            label: 'Session price',
-                            value: _money(
-                              session.payment!.sessionPrice,
-                              currency: session.payment!.currency,
-                            ),
-                          ),
-                          _DetailRow(
-                            label: 'Voice fee',
-                            value: _money(
-                              session.payment!.voiceChangeFee,
-                              currency: session.payment!.currency,
+                        if (_hasSessionContext(session)) ...[
+                          const SizedBox(height: 12),
+                          _SessionDetailSection(
+                            title: 'Session context',
+                            child: Column(
+                              children: [
+                                if (session.message != null &&
+                                    session.message!.isNotEmpty)
+                                  _DetailRow(
+                                    label: 'Message',
+                                    value: session.message!,
+                                  ),
+                                if (session.chosenReason != null &&
+                                    session.chosenReason!.isNotEmpty)
+                                  _DetailRow(
+                                    label: 'Chosen reason',
+                                    value: session.chosenReason!,
+                                  ),
+                                if (session.tags != null &&
+                                    session.tags!.isNotEmpty)
+                                  _DetailRow(
+                                    label: 'Tags',
+                                    value: session.tags!.join(', '),
+                                  ),
+                              ],
                             ),
                           ),
-                          _DetailRow(
-                            label: 'Discount',
-                            value: _money(
-                              session.payment!.discountAmount,
-                              currency: session.payment!.currency,
-                            ),
-                          ),
-                          _DetailRow(
-                            label: 'Tip',
-                            value: _money(
-                              session.payment!.tipAmount,
-                              currency: session.payment!.currency,
-                            ),
-                          ),
-                          _DetailRow(
-                            label: 'Paid',
-                            value: _money(
-                              session.payment!.amountPaid,
-                              currency: session.payment!.currency,
-                            ),
-                          ),
-                          _DetailRow(
-                            label: 'Refunded',
-                            value: _money(
-                              session.payment!.refundedAmount,
-                              currency: session.payment!.currency,
-                            ),
-                          ),
-                          if (session.payment!.provider != null)
-                            _DetailRow(
-                              label: 'Provider',
-                              value: session.payment!.provider!,
-                            ),
-                          if (session.payment!.providerPaymentId != null)
-                            _DetailRow(
-                              label: 'Provider payment',
-                              value: session.payment!.providerPaymentId!,
-                              mono: true,
-                              copyable: true,
-                            ),
                         ],
+                        const SizedBox(height: 12),
+                        _SessionDetailSection(
+                          title: 'Call settings',
+                          child: Column(
+                            children: [
+                              if (session.timeMode != null)
+                                _DetailRow(
+                                  label: 'Time mode',
+                                  value: session.timeMode!,
+                                ),
+                              if (session.callMode != null)
+                                _DetailRow(
+                                  label: 'Call mode',
+                                  value: session.callMode!,
+                                ),
+                              if (session.speechLanguage != null)
+                                _DetailRow(
+                                  label: 'Language',
+                                  value: session.speechLanguage!,
+                                ),
+                              if (session.isInstant != null)
+                                _DetailRow(
+                                  label: 'Instant',
+                                  value: session.isInstant! ? 'Yes' : 'No',
+                                ),
+                              if (session.voiceChangeEnabled != null)
+                                _DetailRow(
+                                  label: 'Voice change',
+                                  value: session.voiceChangeEnabled!
+                                      ? 'Yes'
+                                      : 'No',
+                                ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        _SessionDetailSection(
+                          title: 'Payment',
+                          child: session.payment == null
+                              ? _DetailRow(
+                                  label: 'Paid',
+                                  value: _money(
+                                    session.amountPaid,
+                                    currency: session.currency,
+                                  ),
+                                )
+                              : Column(
+                                  children: [
+                                    _DetailRow(
+                                      label: 'Status',
+                                      value: session.payment!.status,
+                                    ),
+                                    _DetailRow(
+                                      label: 'Session price',
+                                      value: _money(
+                                        session.payment!.sessionPrice,
+                                        currency: session.payment!.currency,
+                                      ),
+                                    ),
+                                    _DetailRow(
+                                      label: 'Voice fee',
+                                      value: _money(
+                                        session.payment!.voiceChangeFee,
+                                        currency: session.payment!.currency,
+                                      ),
+                                    ),
+                                    _DetailRow(
+                                      label: 'Discount',
+                                      value: _money(
+                                        session.payment!.discountAmount,
+                                        currency: session.payment!.currency,
+                                      ),
+                                    ),
+                                    _DetailRow(
+                                      label: 'Tip',
+                                      value: _money(
+                                        session.payment!.tipAmount,
+                                        currency: session.payment!.currency,
+                                      ),
+                                    ),
+                                    _DetailRow(
+                                      label: 'Paid',
+                                      value: _money(
+                                        session.payment!.amountPaid,
+                                        currency: session.payment!.currency,
+                                      ),
+                                    ),
+                                    _DetailRow(
+                                      label: 'Refunded',
+                                      value: _money(
+                                        session.payment!.refundedAmount,
+                                        currency: session.payment!.currency,
+                                      ),
+                                    ),
+                                    if (session.payment!.provider != null)
+                                      _DetailRow(
+                                        label: 'Provider',
+                                        value: session.payment!.provider!,
+                                      ),
+                                    if (session.payment!.providerPaymentId !=
+                                        null)
+                                      _DetailRow(
+                                        label: 'Provider payment',
+                                        value:
+                                            session.payment!.providerPaymentId!,
+                                        mono: true,
+                                        copyable: true,
+                                      ),
+                                  ],
+                                ),
+                        ),
                         if (session.rating != null) ...[
                           const SizedBox(height: 12),
-                          Text(
-                            'Rating',
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
-                          const SizedBox(height: 8),
-                          _DetailRow(
-                            label: 'Stars',
-                            value: '${session.rating!.stars}/5',
-                          ),
-                          if (session.rating!.review != null &&
-                              session.rating!.review!.isNotEmpty)
-                            _DetailRow(
-                              label: 'Review',
-                              value: session.rating!.review!,
+                          _SessionDetailSection(
+                            title: 'Ventor rating',
+                            subtitle:
+                                'Review left by the ventor after the call',
+                            child: Column(
+                              children: [
+                                _DetailRow(
+                                  label: 'Stars',
+                                  value: '${session.rating!.stars}/5',
+                                ),
+                                if (session.rating!.review != null &&
+                                    session.rating!.review!.isNotEmpty)
+                                  _DetailRow(
+                                    label: 'Review',
+                                    value: session.rating!.review!,
+                                  ),
+                                if (session.rating!.tipAmount != null)
+                                  _DetailRow(
+                                    label: 'Tip',
+                                    value: _money(session.rating!.tipAmount),
+                                  ),
+                                _DetailRow(
+                                  label: 'Submitted',
+                                  value: _formatDateTime(
+                                    session.rating!.createdAt,
+                                  ),
+                                ),
+                              ],
                             ),
+                          ),
                         ],
                         if (session.listenerFeedback != null) ...[
                           const SizedBox(height: 12),
-                          Text(
-                            'Listener feedback',
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
-                          const SizedBox(height: 8),
-                          _DetailRow(
-                            label: 'Stars',
-                            value: '${session.listenerFeedback!.stars}/5',
-                          ),
-                          _DetailRow(
-                            label: 'Felt heard',
-                            value: session.listenerFeedback!.feltHeard
-                                ? 'Yes'
-                                : 'No',
-                          ),
-                          _DetailRow(
-                            label: 'Talk again',
-                            value: session.listenerFeedback!.talkAgain
-                                ? 'Yes'
-                                : 'No',
+                          _SessionDetailSection(
+                            title: 'Listener feedback',
+                            subtitle:
+                                'Feedback left by the listener after the call',
+                            child: Column(
+                              children: [
+                                _DetailRow(
+                                  label: 'Stars',
+                                  value: '${session.listenerFeedback!.stars}/5',
+                                ),
+                                _DetailRow(
+                                  label: 'Felt heard',
+                                  value: session.listenerFeedback!.feltHeard
+                                      ? 'Yes'
+                                      : 'No',
+                                ),
+                                _DetailRow(
+                                  label: 'Talk again',
+                                  value: session.listenerFeedback!.talkAgain
+                                      ? 'Yes'
+                                      : 'No',
+                                ),
+                                _DetailRow(
+                                  label: 'Submitted',
+                                  value: _formatDateTime(
+                                    session.listenerFeedback!.createdAt,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ],
                         if (state.timeline != null) ...[
                           const SizedBox(height: 12),
-                          Text(
-                            'Timeline',
-                            style: Theme.of(context).textTheme.titleMedium,
+                          _SessionDetailSection(
+                            title: 'Timeline',
+                            child: state.timeline!.items.isEmpty
+                                ? Text(
+                                    'No timeline events.',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(
+                                          color: AppColors.textSecondary,
+                                        ),
+                                  )
+                                : Column(
+                                    children: [
+                                      for (final event in state.timeline!.items)
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                            bottom: 6,
+                                          ),
+                                          child: Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              SizedBox(
+                                                width: 140,
+                                                child: Text(
+                                                  _formatDateTime(event.at),
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .bodySmall
+                                                      ?.copyWith(
+                                                        color: AppColors
+                                                            .textSecondary,
+                                                      ),
+                                                ),
+                                              ),
+                                              Expanded(child: Text(event.key)),
+                                            ],
+                                          ),
+                                        ),
+                                    ],
+                                  ),
                           ),
-                          const SizedBox(height: 8),
-                          if (state.timeline!.items.isEmpty)
-                            Text(
-                              'No timeline events.',
-                              style: Theme.of(context).textTheme.bodyMedium
-                                  ?.copyWith(color: AppColors.textSecondary),
-                            )
-                          else
-                            for (final event in state.timeline!.items)
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 6),
-                                child: Row(
-                                  children: [
-                                    SizedBox(
-                                      width: 140,
-                                      child: Text(
-                                        _formatDateTime(event.at),
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodySmall
-                                            ?.copyWith(
-                                              color: AppColors.textSecondary,
-                                            ),
-                                      ),
-                                    ),
-                                    Expanded(child: Text(event.key)),
-                                  ],
-                                ),
-                              ),
                         ],
                       ],
                     ),
@@ -988,6 +1063,12 @@ class _SessionDetailSheet extends StatelessWidget {
     );
   }
 
+  bool _hasSessionContext(BookingSession session) {
+    return (session.message != null && session.message!.isNotEmpty) ||
+        (session.chosenReason != null && session.chosenReason!.isNotEmpty) ||
+        (session.tags != null && session.tags!.isNotEmpty);
+  }
+
   Future<void> _cancel(BuildContext context, String sessionId) async {
     final reason = await showCancelSessionDialog(context: context);
     if (reason == null || !context.mounted) {
@@ -1031,18 +1112,344 @@ class _SessionDetailSheet extends StatelessWidget {
   }
 }
 
+class _SessionOverviewHeader extends StatelessWidget {
+  const _SessionOverviewHeader({
+    required this.session,
+    required this.paid,
+    this.currency,
+  });
+
+  final BookingSession session;
+  final double paid;
+  final String? currency;
+
+  @override
+  Widget build(BuildContext context) {
+    final modeParts = <String>[
+      if (session.isInstant == true)
+        'Instant'
+      else if (session.isInstant == false)
+        'Scheduled',
+      if (session.callMode != null) session.callMode!,
+      '${session.durationMinutes} min',
+    ];
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppColors.primarySoft.withValues(alpha: 0.35),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                _SessionStatusChip(status: session.status),
+                Text(
+                  _formatDateTime(session.createdAt),
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 16,
+              runSpacing: 8,
+              children: [
+                _OverviewMetric(
+                  label: 'Paid',
+                  value: _money(paid, currency: currency),
+                ),
+                if (session.actualDurationSeconds != null)
+                  _OverviewMetric(
+                    label: 'Actual',
+                    value:
+                        '${(session.actualDurationSeconds! / 60).toStringAsFixed(1)} min',
+                  ),
+                _OverviewMetric(label: 'Mode', value: modeParts.join(' · ')),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _OverviewMetric extends StatelessWidget {
+  const _OverviewMetric({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: Theme.of(
+            context,
+          ).textTheme.bodySmall?.copyWith(color: AppColors.textSecondary),
+        ),
+        Text(
+          value,
+          style: Theme.of(
+            context,
+          ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+        ),
+      ],
+    );
+  }
+}
+
+class _SessionParticipantsRow extends StatelessWidget {
+  const _SessionParticipantsRow({
+    required this.session,
+    required this.ventor,
+    required this.listener,
+    required this.loading,
+  });
+
+  final BookingSession session;
+  final VentorDetail? ventor;
+  final ListenerDetail? listener;
+  final bool loading;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final stacked = constraints.maxWidth < 640;
+
+        final ventorCard = _ParticipantCard(
+          role: 'Ventor',
+          userId: session.ventorId,
+          displayName: ventor?.nickname,
+          email: ventor?.email,
+          avatarUrl: ventor?.avatarUrl,
+          loading: loading,
+          subtitle: ventor == null
+              ? null
+              : '${ventor!.pointsBalance} pts · ${ventor!.completedSessionsCount} sessions',
+          trailing: ventor == null
+              ? null
+              : ventor!.isActive
+              ? null
+              : 'Inactive',
+        );
+
+        final listenerCard = _ParticipantCard(
+          role: 'Listener',
+          userId: session.listenerId,
+          displayName: listener?.fullName,
+          email: listener?.email,
+          avatarUrl: listener?.avatarUrl,
+          loading: loading,
+          subtitle: listener == null
+              ? null
+              : '${listener!.rating.toStringAsFixed(1)} ★ · ${listener!.sessionCount} sessions · \$${listener!.ratePerMinute.toStringAsFixed(2)}/min',
+          trailing: listener?.status?.label,
+        );
+
+        if (stacked) {
+          return Column(
+            children: [ventorCard, const SizedBox(height: 12), listenerCard],
+          );
+        }
+
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: ventorCard),
+            const SizedBox(width: 12),
+            Expanded(child: listenerCard),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _ParticipantCard extends StatelessWidget {
+  const _ParticipantCard({
+    required this.role,
+    required this.userId,
+    this.displayName,
+    this.email,
+    this.avatarUrl,
+    this.subtitle,
+    this.trailing,
+    this.loading = false,
+  });
+
+  final String role;
+  final String userId;
+  final String? displayName;
+  final String? email;
+  final String? avatarUrl;
+  final String? subtitle;
+  final String? trailing;
+  final bool loading;
+
+  @override
+  Widget build(BuildContext context) {
+    final label = displayName ?? email ?? role;
+    final initials = label.isEmpty ? '?' : label[0].toUpperCase();
+
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                CircleAvatar(
+                  radius: 22,
+                  backgroundColor: AppColors.primarySoft,
+                  backgroundImage: avatarUrl != null && avatarUrl!.isNotEmpty
+                      ? NetworkImage(avatarUrl!)
+                      : null,
+                  child: avatarUrl == null || avatarUrl!.isEmpty
+                      ? Text(
+                          initials,
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        )
+                      : null,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        role,
+                        style: Theme.of(context).textTheme.labelMedium
+                            ?.copyWith(color: AppColors.textSecondary),
+                      ),
+                      if (loading && displayName == null && email == null)
+                        const Padding(
+                          padding: EdgeInsets.only(top: 6),
+                          child: LinearProgressIndicator(),
+                        )
+                      else ...[
+                        Text(
+                          displayName ?? 'Unknown $role',
+                          style: Theme.of(context).textTheme.titleSmall
+                              ?.copyWith(fontWeight: FontWeight.w700),
+                        ),
+                        if (email != null)
+                          SelectableText(
+                            email!,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          )
+                        else
+                          SelectableText(
+                            userId,
+                            style: const TextStyle(
+                              fontFamily: 'monospace',
+                              fontSize: 11,
+                            ),
+                          ),
+                      ],
+                    ],
+                  ),
+                ),
+                if (trailing != null)
+                  Chip(
+                    label: Text(trailing!),
+                    visualDensity: VisualDensity.compact,
+                  ),
+              ],
+            ),
+            if (subtitle != null) ...[
+              const SizedBox(height: 10),
+              Text(
+                subtitle!,
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: AppColors.textSecondary),
+              ),
+            ],
+            const SizedBox(height: 12),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  context.push(AppRoutes.userDetailPath(userId));
+                },
+                icon: const Icon(Icons.open_in_new, size: 16),
+                label: const Text('Open dossier'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SessionDetailSection extends StatelessWidget {
+  const _SessionDetailSection({
+    required this.title,
+    required this.child,
+    this.subtitle,
+  });
+
+  final String title;
+  final String? subtitle;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(title, style: Theme.of(context).textTheme.titleMedium),
+            if (subtitle != null) ...[
+              const SizedBox(height: 4),
+              Text(
+                subtitle!,
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: AppColors.textSecondary),
+              ),
+            ],
+            const SizedBox(height: 12),
+            child,
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _DetailRow extends StatelessWidget {
   const _DetailRow({
     required this.label,
     this.value,
-    this.valueWidget,
     this.mono = false,
     this.copyable = false,
   });
 
   final String label;
   final String? value;
-  final Widget? valueWidget;
   final bool mono;
   final bool copyable;
 
@@ -1064,15 +1471,13 @@ class _DetailRow extends StatelessWidget {
             ),
           ),
           Expanded(
-            child:
-                valueWidget ??
-                SelectableText(
-                  text ?? '—',
-                  style: TextStyle(
-                    fontFamily: mono ? 'monospace' : null,
-                    fontSize: mono ? 12 : null,
-                  ),
-                ),
+            child: SelectableText(
+              text ?? '—',
+              style: TextStyle(
+                fontFamily: mono ? 'monospace' : null,
+                fontSize: mono ? 12 : null,
+              ),
+            ),
           ),
           if (copyable && text != null && text.isNotEmpty)
             IconButton(

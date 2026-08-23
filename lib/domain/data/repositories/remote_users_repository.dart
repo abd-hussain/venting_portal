@@ -4,6 +4,7 @@ import 'package:venting_portal/domain/data/network/admin_api_endpoints.dart';
 import 'package:venting_portal/domain/data/network/api_envelope.dart';
 import 'package:venting_portal/domain/entities/paginated_result.dart';
 import 'package:venting_portal/domain/entities/portal_user.dart';
+import 'package:venting_portal/domain/entities/session_rating.dart';
 import 'package:venting_portal/domain/enums/user_enums.dart';
 import 'package:venting_portal/domain/exceptions/portal_api_exception.dart';
 import 'package:venting_portal/domain/repositories/users_repository.dart';
@@ -17,7 +18,7 @@ class RemoteUsersRepository implements UsersRepository {
   TaskEither<PortalApiException, PaginatedResult<PortalUser>> listUsers({
     PortalUserRole? role,
     bool? isActive,
-    String? query,
+    String? email,
     int page = 1,
     int pageSize = 20,
   }) {
@@ -27,7 +28,7 @@ class RemoteUsersRepository implements UsersRepository {
         queryParameters: {
           'role': ?role?.apiValue,
           'is_active': ?isActive,
-          if (query != null && query.trim().isNotEmpty) 'q': query.trim(),
+          if (email != null && email.trim().isNotEmpty) 'email': email.trim(),
           'page': page,
           'page_size': pageSize,
         },
@@ -131,7 +132,7 @@ class RemoteUsersRepository implements UsersRepository {
 
   @override
   TaskEither<PortalApiException, PaginatedResult<VentorSummary>> listVentors({
-    String? query,
+    String? email,
     int page = 1,
     int pageSize = 20,
   }) {
@@ -139,7 +140,7 @@ class RemoteUsersRepository implements UsersRepository {
       final response = await _dio.get<dynamic>(
         AdminApiEndpoints.ventors,
         queryParameters: {
-          if (query != null && query.trim().isNotEmpty) 'q': query.trim(),
+          if (email != null && email.trim().isNotEmpty) 'email': email.trim(),
           'page': page,
           'page_size': pageSize,
         },
@@ -162,9 +163,106 @@ class RemoteUsersRepository implements UsersRepository {
   }
 
   @override
+  TaskEither<PortalApiException, ListenerDetail> getListener(
+    String listenerId,
+  ) {
+    return TaskEither.tryCatch(() async {
+      final response = await _dio.get<dynamic>(
+        AdminApiEndpoints.listenerById(listenerId),
+      );
+      return ListenerDetail.fromJson(ApiEnvelope.requireData(response));
+    }, _mapError);
+  }
+
+  @override
+  TaskEither<PortalApiException, ListenerDetail> updateListener({
+    required String listenerId,
+    double? ratePerMinute,
+    double? rating,
+    int? ratingCount,
+  }) {
+    return TaskEither.tryCatch(() async {
+      final body = <String, dynamic>{};
+      if (ratePerMinute != null) {
+        body['rate_per_minute'] = ratePerMinute;
+      }
+      if (rating != null) {
+        body['rating'] = rating;
+      }
+      if (ratingCount != null) {
+        body['rating_count'] = ratingCount;
+      }
+      if (body.isEmpty) {
+        throw const PortalApiException(
+          message: 'At least one field is required.',
+          code: 'validation_error',
+        );
+      }
+
+      final response = await _dio.patch<dynamic>(
+        AdminApiEndpoints.listenerById(listenerId),
+        data: body,
+      );
+      return ListenerDetail.fromJson(ApiEnvelope.requireData(response));
+    }, _mapError);
+  }
+
+  @override
+  TaskEither<PortalApiException, PaginatedResult<SessionRating>>
+  listListenerRatings({
+    required String listenerId,
+    int page = 1,
+    int pageSize = 20,
+  }) {
+    return TaskEither.tryCatch(() async {
+      final response = await _dio.get<dynamic>(
+        AdminApiEndpoints.listenerRatings(listenerId),
+        queryParameters: {'page': page, 'page_size': pageSize},
+      );
+      return PaginatedResult.fromJson(
+        ApiEnvelope.requireData(response),
+        SessionRating.fromJson,
+      );
+    }, _mapError);
+  }
+
+  @override
+  TaskEither<PortalApiException, SessionRating> updateSessionRating({
+    required String ratingId,
+    int? stars,
+    String? review,
+    bool clearReview = false,
+  }) {
+    return TaskEither.tryCatch(() async {
+      final body = <String, dynamic>{};
+      if (stars != null) {
+        body['stars'] = stars;
+      }
+      if (clearReview) {
+        body['review'] = null;
+      } else if (review != null) {
+        body['review'] = review;
+      }
+      if (body.isEmpty) {
+        throw const PortalApiException(
+          message: 'At least one field is required.',
+          code: 'validation_error',
+        );
+      }
+
+      final response = await _dio.patch<dynamic>(
+        AdminApiEndpoints.ratingById(ratingId),
+        data: body,
+      );
+      return SessionRating.fromJson(ApiEnvelope.requireData(response));
+    }, _mapError);
+  }
+
+  @override
   TaskEither<PortalApiException, PaginatedResult<ListenerSummary>>
   listListeners({
     ListenerProfileStatus? profileStatus,
+    String? email,
     int page = 1,
     int pageSize = 20,
   }) {
@@ -173,6 +271,7 @@ class RemoteUsersRepository implements UsersRepository {
         AdminApiEndpoints.listeners,
         queryParameters: {
           if (profileStatus != null) 'profile_status': profileStatus.apiValue,
+          if (email != null && email.trim().isNotEmpty) 'email': email.trim(),
           'page': page,
           'page_size': pageSize,
         },

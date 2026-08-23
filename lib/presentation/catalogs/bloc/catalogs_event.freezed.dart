@@ -134,7 +134,7 @@ return clearMessages(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function()?  refreshRequested,TResult Function( CatalogType type)?  tabChanged,TResult Function( String query)?  searchChanged,TResult Function( bool showInactive)?  showInactiveChanged,TResult Function( CatalogType type,  String id,  String nameEn,  String nameAr,  bool isActive,  String? topicGroup)?  upsertRequested,TResult Function()?  clearMessages,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function()?  refreshRequested,TResult Function( CatalogType type)?  tabChanged,TResult Function( String query)?  searchChanged,TResult Function( bool showInactive)?  showInactiveChanged,TResult Function( CatalogType type,  String id,  String nameEn,  String nameAr,  bool isActive,  String? topicGroup,  List<int>? imageBytes,  String? imageFileName)?  upsertRequested,TResult Function()?  clearMessages,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started();case _RefreshRequested() when refreshRequested != null:
@@ -142,7 +142,7 @@ return refreshRequested();case _TabChanged() when tabChanged != null:
 return tabChanged(_that.type);case _SearchChanged() when searchChanged != null:
 return searchChanged(_that.query);case _ShowInactiveChanged() when showInactiveChanged != null:
 return showInactiveChanged(_that.showInactive);case _UpsertRequested() when upsertRequested != null:
-return upsertRequested(_that.type,_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGroup);case _ClearMessages() when clearMessages != null:
+return upsertRequested(_that.type,_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGroup,_that.imageBytes,_that.imageFileName);case _ClearMessages() when clearMessages != null:
 return clearMessages();case _:
   return orElse();
 
@@ -161,7 +161,7 @@ return clearMessages();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function()  refreshRequested,required TResult Function( CatalogType type)  tabChanged,required TResult Function( String query)  searchChanged,required TResult Function( bool showInactive)  showInactiveChanged,required TResult Function( CatalogType type,  String id,  String nameEn,  String nameAr,  bool isActive,  String? topicGroup)  upsertRequested,required TResult Function()  clearMessages,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function()  refreshRequested,required TResult Function( CatalogType type)  tabChanged,required TResult Function( String query)  searchChanged,required TResult Function( bool showInactive)  showInactiveChanged,required TResult Function( CatalogType type,  String id,  String nameEn,  String nameAr,  bool isActive,  String? topicGroup,  List<int>? imageBytes,  String? imageFileName)  upsertRequested,required TResult Function()  clearMessages,}) {final _that = this;
 switch (_that) {
 case _Started():
 return started();case _RefreshRequested():
@@ -169,7 +169,7 @@ return refreshRequested();case _TabChanged():
 return tabChanged(_that.type);case _SearchChanged():
 return searchChanged(_that.query);case _ShowInactiveChanged():
 return showInactiveChanged(_that.showInactive);case _UpsertRequested():
-return upsertRequested(_that.type,_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGroup);case _ClearMessages():
+return upsertRequested(_that.type,_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGroup,_that.imageBytes,_that.imageFileName);case _ClearMessages():
 return clearMessages();}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -184,7 +184,7 @@ return clearMessages();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function()?  refreshRequested,TResult? Function( CatalogType type)?  tabChanged,TResult? Function( String query)?  searchChanged,TResult? Function( bool showInactive)?  showInactiveChanged,TResult? Function( CatalogType type,  String id,  String nameEn,  String nameAr,  bool isActive,  String? topicGroup)?  upsertRequested,TResult? Function()?  clearMessages,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function()?  refreshRequested,TResult? Function( CatalogType type)?  tabChanged,TResult? Function( String query)?  searchChanged,TResult? Function( bool showInactive)?  showInactiveChanged,TResult? Function( CatalogType type,  String id,  String nameEn,  String nameAr,  bool isActive,  String? topicGroup,  List<int>? imageBytes,  String? imageFileName)?  upsertRequested,TResult? Function()?  clearMessages,}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started();case _RefreshRequested() when refreshRequested != null:
@@ -192,7 +192,7 @@ return refreshRequested();case _TabChanged() when tabChanged != null:
 return tabChanged(_that.type);case _SearchChanged() when searchChanged != null:
 return searchChanged(_that.query);case _ShowInactiveChanged() when showInactiveChanged != null:
 return showInactiveChanged(_that.showInactive);case _UpsertRequested() when upsertRequested != null:
-return upsertRequested(_that.type,_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGroup);case _ClearMessages() when clearMessages != null:
+return upsertRequested(_that.type,_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGroup,_that.imageBytes,_that.imageFileName);case _ClearMessages() when clearMessages != null:
 return clearMessages();case _:
   return null;
 
@@ -467,7 +467,7 @@ as bool,
 
 
 class _UpsertRequested implements CatalogsEvent {
-  const _UpsertRequested({required this.type, required this.id, required this.nameEn, required this.nameAr, required this.isActive, this.topicGroup});
+  const _UpsertRequested({required this.type, required this.id, required this.nameEn, required this.nameAr, required this.isActive, this.topicGroup, final  List<int>? imageBytes, this.imageFileName}): _imageBytes = imageBytes;
   
 
  final  CatalogType type;
@@ -476,6 +476,16 @@ class _UpsertRequested implements CatalogsEvent {
  final  String nameAr;
  final  bool isActive;
  final  String? topicGroup;
+ final  List<int>? _imageBytes;
+ List<int>? get imageBytes {
+  final value = _imageBytes;
+  if (value == null) return null;
+  if (_imageBytes is EqualUnmodifiableListView) return _imageBytes;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
+}
+
+ final  String? imageFileName;
 
 /// Create a copy of CatalogsEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -487,16 +497,16 @@ _$UpsertRequestedCopyWith<_UpsertRequested> get copyWith => __$UpsertRequestedCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpsertRequested&&(identical(other.type, type) || other.type == type)&&(identical(other.id, id) || other.id == id)&&(identical(other.nameEn, nameEn) || other.nameEn == nameEn)&&(identical(other.nameAr, nameAr) || other.nameAr == nameAr)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.topicGroup, topicGroup) || other.topicGroup == topicGroup));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpsertRequested&&(identical(other.type, type) || other.type == type)&&(identical(other.id, id) || other.id == id)&&(identical(other.nameEn, nameEn) || other.nameEn == nameEn)&&(identical(other.nameAr, nameAr) || other.nameAr == nameAr)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.topicGroup, topicGroup) || other.topicGroup == topicGroup)&&const DeepCollectionEquality().equals(other._imageBytes, _imageBytes)&&(identical(other.imageFileName, imageFileName) || other.imageFileName == imageFileName));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,type,id,nameEn,nameAr,isActive,topicGroup);
+int get hashCode => Object.hash(runtimeType,type,id,nameEn,nameAr,isActive,topicGroup,const DeepCollectionEquality().hash(_imageBytes),imageFileName);
 
 @override
 String toString() {
-  return 'CatalogsEvent.upsertRequested(type: $type, id: $id, nameEn: $nameEn, nameAr: $nameAr, isActive: $isActive, topicGroup: $topicGroup)';
+  return 'CatalogsEvent.upsertRequested(type: $type, id: $id, nameEn: $nameEn, nameAr: $nameAr, isActive: $isActive, topicGroup: $topicGroup, imageBytes: $imageBytes, imageFileName: $imageFileName)';
 }
 
 
@@ -507,7 +517,7 @@ abstract mixin class _$UpsertRequestedCopyWith<$Res> implements $CatalogsEventCo
   factory _$UpsertRequestedCopyWith(_UpsertRequested value, $Res Function(_UpsertRequested) _then) = __$UpsertRequestedCopyWithImpl;
 @useResult
 $Res call({
- CatalogType type, String id, String nameEn, String nameAr, bool isActive, String? topicGroup
+ CatalogType type, String id, String nameEn, String nameAr, bool isActive, String? topicGroup, List<int>? imageBytes, String? imageFileName
 });
 
 
@@ -524,7 +534,7 @@ class __$UpsertRequestedCopyWithImpl<$Res>
 
 /// Create a copy of CatalogsEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? type = null,Object? id = null,Object? nameEn = null,Object? nameAr = null,Object? isActive = null,Object? topicGroup = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? type = null,Object? id = null,Object? nameEn = null,Object? nameAr = null,Object? isActive = null,Object? topicGroup = freezed,Object? imageBytes = freezed,Object? imageFileName = freezed,}) {
   return _then(_UpsertRequested(
 type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as CatalogType,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
@@ -532,6 +542,8 @@ as String,nameEn: null == nameEn ? _self.nameEn : nameEn // ignore: cast_nullabl
 as String,nameAr: null == nameAr ? _self.nameAr : nameAr // ignore: cast_nullable_to_non_nullable
 as String,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
 as bool,topicGroup: freezed == topicGroup ? _self.topicGroup : topicGroup // ignore: cast_nullable_to_non_nullable
+as String?,imageBytes: freezed == imageBytes ? _self._imageBytes : imageBytes // ignore: cast_nullable_to_non_nullable
+as List<int>?,imageFileName: freezed == imageFileName ? _self.imageFileName : imageFileName // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

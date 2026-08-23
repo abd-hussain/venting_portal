@@ -55,7 +55,7 @@ extension ConfigEventPatterns on ConfigEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Started value)?  started,TResult Function( _RefreshRequested value)?  refreshRequested,TResult Function( _TabChanged value)?  tabChanged,TResult Function( _UpsertFlagRequested value)?  upsertFlagRequested,TResult Function( _UpsertConfigRequested value)?  upsertConfigRequested,TResult Function( _UpdateEarningsTiersRequested value)?  updateEarningsTiersRequested,TResult Function( _ClearMessages value)?  clearMessages,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Started value)?  started,TResult Function( _RefreshRequested value)?  refreshRequested,TResult Function( _TabChanged value)?  tabChanged,TResult Function( _UpsertFlagRequested value)?  upsertFlagRequested,TResult Function( _UpsertConfigRequested value)?  upsertConfigRequested,TResult Function( _UpsertEarningsTierRequested value)?  upsertEarningsTierRequested,TResult Function( _DeleteEarningsTierRequested value)?  deleteEarningsTierRequested,TResult Function( _ClearMessages value)?  clearMessages,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Started() when started != null:
@@ -63,8 +63,9 @@ return started(_that);case _RefreshRequested() when refreshRequested != null:
 return refreshRequested(_that);case _TabChanged() when tabChanged != null:
 return tabChanged(_that);case _UpsertFlagRequested() when upsertFlagRequested != null:
 return upsertFlagRequested(_that);case _UpsertConfigRequested() when upsertConfigRequested != null:
-return upsertConfigRequested(_that);case _UpdateEarningsTiersRequested() when updateEarningsTiersRequested != null:
-return updateEarningsTiersRequested(_that);case _ClearMessages() when clearMessages != null:
+return upsertConfigRequested(_that);case _UpsertEarningsTierRequested() when upsertEarningsTierRequested != null:
+return upsertEarningsTierRequested(_that);case _DeleteEarningsTierRequested() when deleteEarningsTierRequested != null:
+return deleteEarningsTierRequested(_that);case _ClearMessages() when clearMessages != null:
 return clearMessages(_that);case _:
   return orElse();
 
@@ -83,7 +84,7 @@ return clearMessages(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Started value)  started,required TResult Function( _RefreshRequested value)  refreshRequested,required TResult Function( _TabChanged value)  tabChanged,required TResult Function( _UpsertFlagRequested value)  upsertFlagRequested,required TResult Function( _UpsertConfigRequested value)  upsertConfigRequested,required TResult Function( _UpdateEarningsTiersRequested value)  updateEarningsTiersRequested,required TResult Function( _ClearMessages value)  clearMessages,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Started value)  started,required TResult Function( _RefreshRequested value)  refreshRequested,required TResult Function( _TabChanged value)  tabChanged,required TResult Function( _UpsertFlagRequested value)  upsertFlagRequested,required TResult Function( _UpsertConfigRequested value)  upsertConfigRequested,required TResult Function( _UpsertEarningsTierRequested value)  upsertEarningsTierRequested,required TResult Function( _DeleteEarningsTierRequested value)  deleteEarningsTierRequested,required TResult Function( _ClearMessages value)  clearMessages,}){
 final _that = this;
 switch (_that) {
 case _Started():
@@ -91,8 +92,9 @@ return started(_that);case _RefreshRequested():
 return refreshRequested(_that);case _TabChanged():
 return tabChanged(_that);case _UpsertFlagRequested():
 return upsertFlagRequested(_that);case _UpsertConfigRequested():
-return upsertConfigRequested(_that);case _UpdateEarningsTiersRequested():
-return updateEarningsTiersRequested(_that);case _ClearMessages():
+return upsertConfigRequested(_that);case _UpsertEarningsTierRequested():
+return upsertEarningsTierRequested(_that);case _DeleteEarningsTierRequested():
+return deleteEarningsTierRequested(_that);case _ClearMessages():
 return clearMessages(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
@@ -107,7 +109,7 @@ return clearMessages(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Started value)?  started,TResult? Function( _RefreshRequested value)?  refreshRequested,TResult? Function( _TabChanged value)?  tabChanged,TResult? Function( _UpsertFlagRequested value)?  upsertFlagRequested,TResult? Function( _UpsertConfigRequested value)?  upsertConfigRequested,TResult? Function( _UpdateEarningsTiersRequested value)?  updateEarningsTiersRequested,TResult? Function( _ClearMessages value)?  clearMessages,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Started value)?  started,TResult? Function( _RefreshRequested value)?  refreshRequested,TResult? Function( _TabChanged value)?  tabChanged,TResult? Function( _UpsertFlagRequested value)?  upsertFlagRequested,TResult? Function( _UpsertConfigRequested value)?  upsertConfigRequested,TResult? Function( _UpsertEarningsTierRequested value)?  upsertEarningsTierRequested,TResult? Function( _DeleteEarningsTierRequested value)?  deleteEarningsTierRequested,TResult? Function( _ClearMessages value)?  clearMessages,}){
 final _that = this;
 switch (_that) {
 case _Started() when started != null:
@@ -115,8 +117,9 @@ return started(_that);case _RefreshRequested() when refreshRequested != null:
 return refreshRequested(_that);case _TabChanged() when tabChanged != null:
 return tabChanged(_that);case _UpsertFlagRequested() when upsertFlagRequested != null:
 return upsertFlagRequested(_that);case _UpsertConfigRequested() when upsertConfigRequested != null:
-return upsertConfigRequested(_that);case _UpdateEarningsTiersRequested() when updateEarningsTiersRequested != null:
-return updateEarningsTiersRequested(_that);case _ClearMessages() when clearMessages != null:
+return upsertConfigRequested(_that);case _UpsertEarningsTierRequested() when upsertEarningsTierRequested != null:
+return upsertEarningsTierRequested(_that);case _DeleteEarningsTierRequested() when deleteEarningsTierRequested != null:
+return deleteEarningsTierRequested(_that);case _ClearMessages() when clearMessages != null:
 return clearMessages(_that);case _:
   return null;
 
@@ -134,15 +137,16 @@ return clearMessages(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function()?  refreshRequested,TResult Function( int index)?  tabChanged,TResult Function( String key,  String? description,  bool enabled,  int rolloutPercent,  String audience)?  upsertFlagRequested,TResult Function( String key,  Object? value)?  upsertConfigRequested,TResult Function( Map<String, dynamic> tiers)?  updateEarningsTiersRequested,TResult Function()?  clearMessages,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function()?  refreshRequested,TResult Function( int index)?  tabChanged,TResult Function( String key,  String? description,  bool enabled,  int rolloutPercent,  String audience)?  upsertFlagRequested,TResult Function( String key,  Object? value)?  upsertConfigRequested,TResult Function( String id,  double ratePerMinute,  String? label,  bool isNew)?  upsertEarningsTierRequested,TResult Function( String id)?  deleteEarningsTierRequested,TResult Function()?  clearMessages,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started();case _RefreshRequested() when refreshRequested != null:
 return refreshRequested();case _TabChanged() when tabChanged != null:
 return tabChanged(_that.index);case _UpsertFlagRequested() when upsertFlagRequested != null:
 return upsertFlagRequested(_that.key,_that.description,_that.enabled,_that.rolloutPercent,_that.audience);case _UpsertConfigRequested() when upsertConfigRequested != null:
-return upsertConfigRequested(_that.key,_that.value);case _UpdateEarningsTiersRequested() when updateEarningsTiersRequested != null:
-return updateEarningsTiersRequested(_that.tiers);case _ClearMessages() when clearMessages != null:
+return upsertConfigRequested(_that.key,_that.value);case _UpsertEarningsTierRequested() when upsertEarningsTierRequested != null:
+return upsertEarningsTierRequested(_that.id,_that.ratePerMinute,_that.label,_that.isNew);case _DeleteEarningsTierRequested() when deleteEarningsTierRequested != null:
+return deleteEarningsTierRequested(_that.id);case _ClearMessages() when clearMessages != null:
 return clearMessages();case _:
   return orElse();
 
@@ -161,15 +165,16 @@ return clearMessages();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function()  refreshRequested,required TResult Function( int index)  tabChanged,required TResult Function( String key,  String? description,  bool enabled,  int rolloutPercent,  String audience)  upsertFlagRequested,required TResult Function( String key,  Object? value)  upsertConfigRequested,required TResult Function( Map<String, dynamic> tiers)  updateEarningsTiersRequested,required TResult Function()  clearMessages,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function()  refreshRequested,required TResult Function( int index)  tabChanged,required TResult Function( String key,  String? description,  bool enabled,  int rolloutPercent,  String audience)  upsertFlagRequested,required TResult Function( String key,  Object? value)  upsertConfigRequested,required TResult Function( String id,  double ratePerMinute,  String? label,  bool isNew)  upsertEarningsTierRequested,required TResult Function( String id)  deleteEarningsTierRequested,required TResult Function()  clearMessages,}) {final _that = this;
 switch (_that) {
 case _Started():
 return started();case _RefreshRequested():
 return refreshRequested();case _TabChanged():
 return tabChanged(_that.index);case _UpsertFlagRequested():
 return upsertFlagRequested(_that.key,_that.description,_that.enabled,_that.rolloutPercent,_that.audience);case _UpsertConfigRequested():
-return upsertConfigRequested(_that.key,_that.value);case _UpdateEarningsTiersRequested():
-return updateEarningsTiersRequested(_that.tiers);case _ClearMessages():
+return upsertConfigRequested(_that.key,_that.value);case _UpsertEarningsTierRequested():
+return upsertEarningsTierRequested(_that.id,_that.ratePerMinute,_that.label,_that.isNew);case _DeleteEarningsTierRequested():
+return deleteEarningsTierRequested(_that.id);case _ClearMessages():
 return clearMessages();}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -184,15 +189,16 @@ return clearMessages();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function()?  refreshRequested,TResult? Function( int index)?  tabChanged,TResult? Function( String key,  String? description,  bool enabled,  int rolloutPercent,  String audience)?  upsertFlagRequested,TResult? Function( String key,  Object? value)?  upsertConfigRequested,TResult? Function( Map<String, dynamic> tiers)?  updateEarningsTiersRequested,TResult? Function()?  clearMessages,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function()?  refreshRequested,TResult? Function( int index)?  tabChanged,TResult? Function( String key,  String? description,  bool enabled,  int rolloutPercent,  String audience)?  upsertFlagRequested,TResult? Function( String key,  Object? value)?  upsertConfigRequested,TResult? Function( String id,  double ratePerMinute,  String? label,  bool isNew)?  upsertEarningsTierRequested,TResult? Function( String id)?  deleteEarningsTierRequested,TResult? Function()?  clearMessages,}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started();case _RefreshRequested() when refreshRequested != null:
 return refreshRequested();case _TabChanged() when tabChanged != null:
 return tabChanged(_that.index);case _UpsertFlagRequested() when upsertFlagRequested != null:
 return upsertFlagRequested(_that.key,_that.description,_that.enabled,_that.rolloutPercent,_that.audience);case _UpsertConfigRequested() when upsertConfigRequested != null:
-return upsertConfigRequested(_that.key,_that.value);case _UpdateEarningsTiersRequested() when updateEarningsTiersRequested != null:
-return updateEarningsTiersRequested(_that.tiers);case _ClearMessages() when clearMessages != null:
+return upsertConfigRequested(_that.key,_that.value);case _UpsertEarningsTierRequested() when upsertEarningsTierRequested != null:
+return upsertEarningsTierRequested(_that.id,_that.ratePerMinute,_that.label,_that.isNew);case _DeleteEarningsTierRequested() when deleteEarningsTierRequested != null:
+return deleteEarningsTierRequested(_that.id);case _ClearMessages() when clearMessages != null:
 return clearMessages();case _:
   return null;
 
@@ -475,49 +481,46 @@ as String,value: freezed == value ? _self.value : value ,
 /// @nodoc
 
 
-class _UpdateEarningsTiersRequested implements ConfigEvent {
-  const _UpdateEarningsTiersRequested(final  Map<String, dynamic> tiers): _tiers = tiers;
+class _UpsertEarningsTierRequested implements ConfigEvent {
+  const _UpsertEarningsTierRequested({required this.id, required this.ratePerMinute, this.label, this.isNew = false});
   
 
- final  Map<String, dynamic> _tiers;
- Map<String, dynamic> get tiers {
-  if (_tiers is EqualUnmodifiableMapView) return _tiers;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableMapView(_tiers);
-}
-
+ final  String id;
+ final  double ratePerMinute;
+ final  String? label;
+@JsonKey() final  bool isNew;
 
 /// Create a copy of ConfigEvent
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$UpdateEarningsTiersRequestedCopyWith<_UpdateEarningsTiersRequested> get copyWith => __$UpdateEarningsTiersRequestedCopyWithImpl<_UpdateEarningsTiersRequested>(this, _$identity);
+_$UpsertEarningsTierRequestedCopyWith<_UpsertEarningsTierRequested> get copyWith => __$UpsertEarningsTierRequestedCopyWithImpl<_UpsertEarningsTierRequested>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpdateEarningsTiersRequested&&const DeepCollectionEquality().equals(other._tiers, _tiers));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpsertEarningsTierRequested&&(identical(other.id, id) || other.id == id)&&(identical(other.ratePerMinute, ratePerMinute) || other.ratePerMinute == ratePerMinute)&&(identical(other.label, label) || other.label == label)&&(identical(other.isNew, isNew) || other.isNew == isNew));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_tiers));
+int get hashCode => Object.hash(runtimeType,id,ratePerMinute,label,isNew);
 
 @override
 String toString() {
-  return 'ConfigEvent.updateEarningsTiersRequested(tiers: $tiers)';
+  return 'ConfigEvent.upsertEarningsTierRequested(id: $id, ratePerMinute: $ratePerMinute, label: $label, isNew: $isNew)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$UpdateEarningsTiersRequestedCopyWith<$Res> implements $ConfigEventCopyWith<$Res> {
-  factory _$UpdateEarningsTiersRequestedCopyWith(_UpdateEarningsTiersRequested value, $Res Function(_UpdateEarningsTiersRequested) _then) = __$UpdateEarningsTiersRequestedCopyWithImpl;
+abstract mixin class _$UpsertEarningsTierRequestedCopyWith<$Res> implements $ConfigEventCopyWith<$Res> {
+  factory _$UpsertEarningsTierRequestedCopyWith(_UpsertEarningsTierRequested value, $Res Function(_UpsertEarningsTierRequested) _then) = __$UpsertEarningsTierRequestedCopyWithImpl;
 @useResult
 $Res call({
- Map<String, dynamic> tiers
+ String id, double ratePerMinute, String? label, bool isNew
 });
 
 
@@ -525,19 +528,88 @@ $Res call({
 
 }
 /// @nodoc
-class __$UpdateEarningsTiersRequestedCopyWithImpl<$Res>
-    implements _$UpdateEarningsTiersRequestedCopyWith<$Res> {
-  __$UpdateEarningsTiersRequestedCopyWithImpl(this._self, this._then);
+class __$UpsertEarningsTierRequestedCopyWithImpl<$Res>
+    implements _$UpsertEarningsTierRequestedCopyWith<$Res> {
+  __$UpsertEarningsTierRequestedCopyWithImpl(this._self, this._then);
 
-  final _UpdateEarningsTiersRequested _self;
-  final $Res Function(_UpdateEarningsTiersRequested) _then;
+  final _UpsertEarningsTierRequested _self;
+  final $Res Function(_UpsertEarningsTierRequested) _then;
 
 /// Create a copy of ConfigEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? tiers = null,}) {
-  return _then(_UpdateEarningsTiersRequested(
-null == tiers ? _self._tiers : tiers // ignore: cast_nullable_to_non_nullable
-as Map<String, dynamic>,
+@pragma('vm:prefer-inline') $Res call({Object? id = null,Object? ratePerMinute = null,Object? label = freezed,Object? isNew = null,}) {
+  return _then(_UpsertEarningsTierRequested(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,ratePerMinute: null == ratePerMinute ? _self.ratePerMinute : ratePerMinute // ignore: cast_nullable_to_non_nullable
+as double,label: freezed == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as String?,isNew: null == isNew ? _self.isNew : isNew // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _DeleteEarningsTierRequested implements ConfigEvent {
+  const _DeleteEarningsTierRequested(this.id);
+  
+
+ final  String id;
+
+/// Create a copy of ConfigEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$DeleteEarningsTierRequestedCopyWith<_DeleteEarningsTierRequested> get copyWith => __$DeleteEarningsTierRequestedCopyWithImpl<_DeleteEarningsTierRequested>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeleteEarningsTierRequested&&(identical(other.id, id) || other.id == id));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,id);
+
+@override
+String toString() {
+  return 'ConfigEvent.deleteEarningsTierRequested(id: $id)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$DeleteEarningsTierRequestedCopyWith<$Res> implements $ConfigEventCopyWith<$Res> {
+  factory _$DeleteEarningsTierRequestedCopyWith(_DeleteEarningsTierRequested value, $Res Function(_DeleteEarningsTierRequested) _then) = __$DeleteEarningsTierRequestedCopyWithImpl;
+@useResult
+$Res call({
+ String id
+});
+
+
+
+
+}
+/// @nodoc
+class __$DeleteEarningsTierRequestedCopyWithImpl<$Res>
+    implements _$DeleteEarningsTierRequestedCopyWith<$Res> {
+  __$DeleteEarningsTierRequestedCopyWithImpl(this._self, this._then);
+
+  final _DeleteEarningsTierRequested _self;
+  final $Res Function(_DeleteEarningsTierRequested) _then;
+
+/// Create a copy of ConfigEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? id = null,}) {
+  return _then(_DeleteEarningsTierRequested(
+null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 

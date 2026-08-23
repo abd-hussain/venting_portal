@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ConfigState {
 
- int get tabIndex; ProcessStatus get status; ProcessStatus get actionStatus; List<AppFeatureFlag> get flags; List<AppConfigEntry> get configEntries; Map<String, dynamic> get earningsTiers; String? get errorMessage; String? get actionErrorMessage; String? get successMessage;
+ int get tabIndex; ProcessStatus get status; ProcessStatus get actionStatus; List<AppFeatureFlag> get flags; List<AppConfigEntry> get configEntries; List<EarningsTierConfig> get earningsTiers; String? get errorMessage; String? get actionErrorMessage; String? get successMessage;
 /// Create a copy of ConfigState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -45,7 +45,7 @@ abstract mixin class $ConfigStateCopyWith<$Res>  {
   factory $ConfigStateCopyWith(ConfigState value, $Res Function(ConfigState) _then) = _$ConfigStateCopyWithImpl;
 @useResult
 $Res call({
- int tabIndex, ProcessStatus status, ProcessStatus actionStatus, List<AppFeatureFlag> flags, List<AppConfigEntry> configEntries, Map<String, dynamic> earningsTiers, String? errorMessage, String? actionErrorMessage, String? successMessage
+ int tabIndex, ProcessStatus status, ProcessStatus actionStatus, List<AppFeatureFlag> flags, List<AppConfigEntry> configEntries, List<EarningsTierConfig> earningsTiers, String? errorMessage, String? actionErrorMessage, String? successMessage
 });
 
 
@@ -70,7 +70,7 @@ as ProcessStatus,actionStatus: null == actionStatus ? _self.actionStatus : actio
 as ProcessStatus,flags: null == flags ? _self.flags : flags // ignore: cast_nullable_to_non_nullable
 as List<AppFeatureFlag>,configEntries: null == configEntries ? _self.configEntries : configEntries // ignore: cast_nullable_to_non_nullable
 as List<AppConfigEntry>,earningsTiers: null == earningsTiers ? _self.earningsTiers : earningsTiers // ignore: cast_nullable_to_non_nullable
-as Map<String, dynamic>,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
+as List<EarningsTierConfig>,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,actionErrorMessage: freezed == actionErrorMessage ? _self.actionErrorMessage : actionErrorMessage // ignore: cast_nullable_to_non_nullable
 as String?,successMessage: freezed == successMessage ? _self.successMessage : successMessage // ignore: cast_nullable_to_non_nullable
 as String?,
@@ -158,7 +158,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int tabIndex,  ProcessStatus status,  ProcessStatus actionStatus,  List<AppFeatureFlag> flags,  List<AppConfigEntry> configEntries,  Map<String, dynamic> earningsTiers,  String? errorMessage,  String? actionErrorMessage,  String? successMessage)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int tabIndex,  ProcessStatus status,  ProcessStatus actionStatus,  List<AppFeatureFlag> flags,  List<AppConfigEntry> configEntries,  List<EarningsTierConfig> earningsTiers,  String? errorMessage,  String? actionErrorMessage,  String? successMessage)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ConfigState() when $default != null:
 return $default(_that.tabIndex,_that.status,_that.actionStatus,_that.flags,_that.configEntries,_that.earningsTiers,_that.errorMessage,_that.actionErrorMessage,_that.successMessage);case _:
@@ -179,7 +179,7 @@ return $default(_that.tabIndex,_that.status,_that.actionStatus,_that.flags,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int tabIndex,  ProcessStatus status,  ProcessStatus actionStatus,  List<AppFeatureFlag> flags,  List<AppConfigEntry> configEntries,  Map<String, dynamic> earningsTiers,  String? errorMessage,  String? actionErrorMessage,  String? successMessage)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int tabIndex,  ProcessStatus status,  ProcessStatus actionStatus,  List<AppFeatureFlag> flags,  List<AppConfigEntry> configEntries,  List<EarningsTierConfig> earningsTiers,  String? errorMessage,  String? actionErrorMessage,  String? successMessage)  $default,) {final _that = this;
 switch (_that) {
 case _ConfigState():
 return $default(_that.tabIndex,_that.status,_that.actionStatus,_that.flags,_that.configEntries,_that.earningsTiers,_that.errorMessage,_that.actionErrorMessage,_that.successMessage);case _:
@@ -199,7 +199,7 @@ return $default(_that.tabIndex,_that.status,_that.actionStatus,_that.flags,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int tabIndex,  ProcessStatus status,  ProcessStatus actionStatus,  List<AppFeatureFlag> flags,  List<AppConfigEntry> configEntries,  Map<String, dynamic> earningsTiers,  String? errorMessage,  String? actionErrorMessage,  String? successMessage)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int tabIndex,  ProcessStatus status,  ProcessStatus actionStatus,  List<AppFeatureFlag> flags,  List<AppConfigEntry> configEntries,  List<EarningsTierConfig> earningsTiers,  String? errorMessage,  String? actionErrorMessage,  String? successMessage)?  $default,) {final _that = this;
 switch (_that) {
 case _ConfigState() when $default != null:
 return $default(_that.tabIndex,_that.status,_that.actionStatus,_that.flags,_that.configEntries,_that.earningsTiers,_that.errorMessage,_that.actionErrorMessage,_that.successMessage);case _:
@@ -214,7 +214,7 @@ return $default(_that.tabIndex,_that.status,_that.actionStatus,_that.flags,_that
 
 
 class _ConfigState implements ConfigState {
-  const _ConfigState({this.tabIndex = 0, this.status = ProcessStatus.idle, this.actionStatus = ProcessStatus.idle, final  List<AppFeatureFlag> flags = const <AppFeatureFlag>[], final  List<AppConfigEntry> configEntries = const <AppConfigEntry>[], final  Map<String, dynamic> earningsTiers = const <String, dynamic>{}, this.errorMessage, this.actionErrorMessage, this.successMessage}): _flags = flags,_configEntries = configEntries,_earningsTiers = earningsTiers;
+  const _ConfigState({this.tabIndex = 0, this.status = ProcessStatus.idle, this.actionStatus = ProcessStatus.idle, final  List<AppFeatureFlag> flags = const <AppFeatureFlag>[], final  List<AppConfigEntry> configEntries = const <AppConfigEntry>[], final  List<EarningsTierConfig> earningsTiers = const <EarningsTierConfig>[], this.errorMessage, this.actionErrorMessage, this.successMessage}): _flags = flags,_configEntries = configEntries,_earningsTiers = earningsTiers;
   
 
 @override@JsonKey() final  int tabIndex;
@@ -234,11 +234,11 @@ class _ConfigState implements ConfigState {
   return EqualUnmodifiableListView(_configEntries);
 }
 
- final  Map<String, dynamic> _earningsTiers;
-@override@JsonKey() Map<String, dynamic> get earningsTiers {
-  if (_earningsTiers is EqualUnmodifiableMapView) return _earningsTiers;
+ final  List<EarningsTierConfig> _earningsTiers;
+@override@JsonKey() List<EarningsTierConfig> get earningsTiers {
+  if (_earningsTiers is EqualUnmodifiableListView) return _earningsTiers;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableMapView(_earningsTiers);
+  return EqualUnmodifiableListView(_earningsTiers);
 }
 
 @override final  String? errorMessage;
@@ -275,7 +275,7 @@ abstract mixin class _$ConfigStateCopyWith<$Res> implements $ConfigStateCopyWith
   factory _$ConfigStateCopyWith(_ConfigState value, $Res Function(_ConfigState) _then) = __$ConfigStateCopyWithImpl;
 @override @useResult
 $Res call({
- int tabIndex, ProcessStatus status, ProcessStatus actionStatus, List<AppFeatureFlag> flags, List<AppConfigEntry> configEntries, Map<String, dynamic> earningsTiers, String? errorMessage, String? actionErrorMessage, String? successMessage
+ int tabIndex, ProcessStatus status, ProcessStatus actionStatus, List<AppFeatureFlag> flags, List<AppConfigEntry> configEntries, List<EarningsTierConfig> earningsTiers, String? errorMessage, String? actionErrorMessage, String? successMessage
 });
 
 
@@ -300,7 +300,7 @@ as ProcessStatus,actionStatus: null == actionStatus ? _self.actionStatus : actio
 as ProcessStatus,flags: null == flags ? _self._flags : flags // ignore: cast_nullable_to_non_nullable
 as List<AppFeatureFlag>,configEntries: null == configEntries ? _self._configEntries : configEntries // ignore: cast_nullable_to_non_nullable
 as List<AppConfigEntry>,earningsTiers: null == earningsTiers ? _self._earningsTiers : earningsTiers // ignore: cast_nullable_to_non_nullable
-as Map<String, dynamic>,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
+as List<EarningsTierConfig>,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,actionErrorMessage: freezed == actionErrorMessage ? _self.actionErrorMessage : actionErrorMessage // ignore: cast_nullable_to_non_nullable
 as String?,successMessage: freezed == successMessage ? _self.successMessage : successMessage // ignore: cast_nullable_to_non_nullable
 as String?,

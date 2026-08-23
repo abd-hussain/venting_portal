@@ -1754,7 +1754,7 @@ as String?,
 /// @nodoc
 mixin _$ListenerSummary {
 
- String get id; String get email;@JsonKey(name: 'full_name') String get fullName;@JsonKey(name: 'avatar_url') String? get avatarUrl;@JsonKey(name: 'is_active') bool get isActive;@JsonKey(name: 'is_online') bool get isOnline;@JsonKey(name: 'is_verified') bool get isVerified;@JsonKey(name: 'profile_status') String get profileStatus; double get rating;@JsonKey(name: 'session_count') int get sessionCount;@JsonKey(name: 'created_at') DateTime get createdAt;
+ String get id; String get email;@JsonKey(name: 'full_name') String get fullName;@JsonKey(name: 'avatar_url') String? get avatarUrl;@JsonKey(name: 'is_active') bool get isActive;@JsonKey(name: 'is_online') bool get isOnline;@JsonKey(name: 'is_verified') bool get isVerified;@JsonKey(name: 'profile_status') String get profileStatus; double get rating;@JsonKey(name: 'rating_count') int get ratingCount;@JsonKey(name: 'rate_per_minute') double get ratePerMinute;@JsonKey(name: 'session_count') int get sessionCount;@JsonKey(name: 'favorite_count') int get favoriteCount;@JsonKey(name: 'created_at') DateTime get createdAt;
 /// Create a copy of ListenerSummary
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1767,16 +1767,16 @@ $ListenerSummaryCopyWith<ListenerSummary> get copyWith => _$ListenerSummaryCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListenerSummary&&(identical(other.id, id) || other.id == id)&&(identical(other.email, email) || other.email == email)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.isOnline, isOnline) || other.isOnline == isOnline)&&(identical(other.isVerified, isVerified) || other.isVerified == isVerified)&&(identical(other.profileStatus, profileStatus) || other.profileStatus == profileStatus)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.sessionCount, sessionCount) || other.sessionCount == sessionCount)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListenerSummary&&(identical(other.id, id) || other.id == id)&&(identical(other.email, email) || other.email == email)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.isOnline, isOnline) || other.isOnline == isOnline)&&(identical(other.isVerified, isVerified) || other.isVerified == isVerified)&&(identical(other.profileStatus, profileStatus) || other.profileStatus == profileStatus)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.ratingCount, ratingCount) || other.ratingCount == ratingCount)&&(identical(other.ratePerMinute, ratePerMinute) || other.ratePerMinute == ratePerMinute)&&(identical(other.sessionCount, sessionCount) || other.sessionCount == sessionCount)&&(identical(other.favoriteCount, favoriteCount) || other.favoriteCount == favoriteCount)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,email,fullName,avatarUrl,isActive,isOnline,isVerified,profileStatus,rating,sessionCount,createdAt);
+int get hashCode => Object.hash(runtimeType,id,email,fullName,avatarUrl,isActive,isOnline,isVerified,profileStatus,rating,ratingCount,ratePerMinute,sessionCount,favoriteCount,createdAt);
 
 @override
 String toString() {
-  return 'ListenerSummary(id: $id, email: $email, fullName: $fullName, avatarUrl: $avatarUrl, isActive: $isActive, isOnline: $isOnline, isVerified: $isVerified, profileStatus: $profileStatus, rating: $rating, sessionCount: $sessionCount, createdAt: $createdAt)';
+  return 'ListenerSummary(id: $id, email: $email, fullName: $fullName, avatarUrl: $avatarUrl, isActive: $isActive, isOnline: $isOnline, isVerified: $isVerified, profileStatus: $profileStatus, rating: $rating, ratingCount: $ratingCount, ratePerMinute: $ratePerMinute, sessionCount: $sessionCount, favoriteCount: $favoriteCount, createdAt: $createdAt)';
 }
 
 
@@ -1787,7 +1787,7 @@ abstract mixin class $ListenerSummaryCopyWith<$Res>  {
   factory $ListenerSummaryCopyWith(ListenerSummary value, $Res Function(ListenerSummary) _then) = _$ListenerSummaryCopyWithImpl;
 @useResult
 $Res call({
- String id, String email,@JsonKey(name: 'full_name') String fullName,@JsonKey(name: 'avatar_url') String? avatarUrl,@JsonKey(name: 'is_active') bool isActive,@JsonKey(name: 'is_online') bool isOnline,@JsonKey(name: 'is_verified') bool isVerified,@JsonKey(name: 'profile_status') String profileStatus, double rating,@JsonKey(name: 'session_count') int sessionCount,@JsonKey(name: 'created_at') DateTime createdAt
+ String id, String email,@JsonKey(name: 'full_name') String fullName,@JsonKey(name: 'avatar_url') String? avatarUrl,@JsonKey(name: 'is_active') bool isActive,@JsonKey(name: 'is_online') bool isOnline,@JsonKey(name: 'is_verified') bool isVerified,@JsonKey(name: 'profile_status') String profileStatus, double rating,@JsonKey(name: 'rating_count') int ratingCount,@JsonKey(name: 'rate_per_minute') double ratePerMinute,@JsonKey(name: 'session_count') int sessionCount,@JsonKey(name: 'favorite_count') int favoriteCount,@JsonKey(name: 'created_at') DateTime createdAt
 });
 
 
@@ -1804,7 +1804,7 @@ class _$ListenerSummaryCopyWithImpl<$Res>
 
 /// Create a copy of ListenerSummary
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? email = null,Object? fullName = null,Object? avatarUrl = freezed,Object? isActive = null,Object? isOnline = null,Object? isVerified = null,Object? profileStatus = null,Object? rating = null,Object? sessionCount = null,Object? createdAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? email = null,Object? fullName = null,Object? avatarUrl = freezed,Object? isActive = null,Object? isOnline = null,Object? isVerified = null,Object? profileStatus = null,Object? rating = null,Object? ratingCount = null,Object? ratePerMinute = null,Object? sessionCount = null,Object? favoriteCount = null,Object? createdAt = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
@@ -1815,7 +1815,10 @@ as bool,isOnline: null == isOnline ? _self.isOnline : isOnline // ignore: cast_n
 as bool,isVerified: null == isVerified ? _self.isVerified : isVerified // ignore: cast_nullable_to_non_nullable
 as bool,profileStatus: null == profileStatus ? _self.profileStatus : profileStatus // ignore: cast_nullable_to_non_nullable
 as String,rating: null == rating ? _self.rating : rating // ignore: cast_nullable_to_non_nullable
+as double,ratingCount: null == ratingCount ? _self.ratingCount : ratingCount // ignore: cast_nullable_to_non_nullable
+as int,ratePerMinute: null == ratePerMinute ? _self.ratePerMinute : ratePerMinute // ignore: cast_nullable_to_non_nullable
 as double,sessionCount: null == sessionCount ? _self.sessionCount : sessionCount // ignore: cast_nullable_to_non_nullable
+as int,favoriteCount: null == favoriteCount ? _self.favoriteCount : favoriteCount // ignore: cast_nullable_to_non_nullable
 as int,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,
   ));
@@ -1902,10 +1905,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String email, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'avatar_url')  String? avatarUrl, @JsonKey(name: 'is_active')  bool isActive, @JsonKey(name: 'is_online')  bool isOnline, @JsonKey(name: 'is_verified')  bool isVerified, @JsonKey(name: 'profile_status')  String profileStatus,  double rating, @JsonKey(name: 'session_count')  int sessionCount, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String email, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'avatar_url')  String? avatarUrl, @JsonKey(name: 'is_active')  bool isActive, @JsonKey(name: 'is_online')  bool isOnline, @JsonKey(name: 'is_verified')  bool isVerified, @JsonKey(name: 'profile_status')  String profileStatus,  double rating, @JsonKey(name: 'rating_count')  int ratingCount, @JsonKey(name: 'rate_per_minute')  double ratePerMinute, @JsonKey(name: 'session_count')  int sessionCount, @JsonKey(name: 'favorite_count')  int favoriteCount, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ListenerSummary() when $default != null:
-return $default(_that.id,_that.email,_that.fullName,_that.avatarUrl,_that.isActive,_that.isOnline,_that.isVerified,_that.profileStatus,_that.rating,_that.sessionCount,_that.createdAt);case _:
+return $default(_that.id,_that.email,_that.fullName,_that.avatarUrl,_that.isActive,_that.isOnline,_that.isVerified,_that.profileStatus,_that.rating,_that.ratingCount,_that.ratePerMinute,_that.sessionCount,_that.favoriteCount,_that.createdAt);case _:
   return orElse();
 
 }
@@ -1923,10 +1926,10 @@ return $default(_that.id,_that.email,_that.fullName,_that.avatarUrl,_that.isActi
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String email, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'avatar_url')  String? avatarUrl, @JsonKey(name: 'is_active')  bool isActive, @JsonKey(name: 'is_online')  bool isOnline, @JsonKey(name: 'is_verified')  bool isVerified, @JsonKey(name: 'profile_status')  String profileStatus,  double rating, @JsonKey(name: 'session_count')  int sessionCount, @JsonKey(name: 'created_at')  DateTime createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String email, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'avatar_url')  String? avatarUrl, @JsonKey(name: 'is_active')  bool isActive, @JsonKey(name: 'is_online')  bool isOnline, @JsonKey(name: 'is_verified')  bool isVerified, @JsonKey(name: 'profile_status')  String profileStatus,  double rating, @JsonKey(name: 'rating_count')  int ratingCount, @JsonKey(name: 'rate_per_minute')  double ratePerMinute, @JsonKey(name: 'session_count')  int sessionCount, @JsonKey(name: 'favorite_count')  int favoriteCount, @JsonKey(name: 'created_at')  DateTime createdAt)  $default,) {final _that = this;
 switch (_that) {
 case _ListenerSummary():
-return $default(_that.id,_that.email,_that.fullName,_that.avatarUrl,_that.isActive,_that.isOnline,_that.isVerified,_that.profileStatus,_that.rating,_that.sessionCount,_that.createdAt);case _:
+return $default(_that.id,_that.email,_that.fullName,_that.avatarUrl,_that.isActive,_that.isOnline,_that.isVerified,_that.profileStatus,_that.rating,_that.ratingCount,_that.ratePerMinute,_that.sessionCount,_that.favoriteCount,_that.createdAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1943,10 +1946,10 @@ return $default(_that.id,_that.email,_that.fullName,_that.avatarUrl,_that.isActi
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String email, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'avatar_url')  String? avatarUrl, @JsonKey(name: 'is_active')  bool isActive, @JsonKey(name: 'is_online')  bool isOnline, @JsonKey(name: 'is_verified')  bool isVerified, @JsonKey(name: 'profile_status')  String profileStatus,  double rating, @JsonKey(name: 'session_count')  int sessionCount, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String email, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'avatar_url')  String? avatarUrl, @JsonKey(name: 'is_active')  bool isActive, @JsonKey(name: 'is_online')  bool isOnline, @JsonKey(name: 'is_verified')  bool isVerified, @JsonKey(name: 'profile_status')  String profileStatus,  double rating, @JsonKey(name: 'rating_count')  int ratingCount, @JsonKey(name: 'rate_per_minute')  double ratePerMinute, @JsonKey(name: 'session_count')  int sessionCount, @JsonKey(name: 'favorite_count')  int favoriteCount, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,) {final _that = this;
 switch (_that) {
 case _ListenerSummary() when $default != null:
-return $default(_that.id,_that.email,_that.fullName,_that.avatarUrl,_that.isActive,_that.isOnline,_that.isVerified,_that.profileStatus,_that.rating,_that.sessionCount,_that.createdAt);case _:
+return $default(_that.id,_that.email,_that.fullName,_that.avatarUrl,_that.isActive,_that.isOnline,_that.isVerified,_that.profileStatus,_that.rating,_that.ratingCount,_that.ratePerMinute,_that.sessionCount,_that.favoriteCount,_that.createdAt);case _:
   return null;
 
 }
@@ -1958,7 +1961,7 @@ return $default(_that.id,_that.email,_that.fullName,_that.avatarUrl,_that.isActi
 @JsonSerializable()
 
 class _ListenerSummary extends ListenerSummary {
-  const _ListenerSummary({required this.id, required this.email, @JsonKey(name: 'full_name') required this.fullName, @JsonKey(name: 'avatar_url') this.avatarUrl, @JsonKey(name: 'is_active') required this.isActive, @JsonKey(name: 'is_online') this.isOnline = false, @JsonKey(name: 'is_verified') this.isVerified = false, @JsonKey(name: 'profile_status') required this.profileStatus, this.rating = 0, @JsonKey(name: 'session_count') this.sessionCount = 0, @JsonKey(name: 'created_at') required this.createdAt}): super._();
+  const _ListenerSummary({required this.id, required this.email, @JsonKey(name: 'full_name') required this.fullName, @JsonKey(name: 'avatar_url') this.avatarUrl, @JsonKey(name: 'is_active') required this.isActive, @JsonKey(name: 'is_online') this.isOnline = false, @JsonKey(name: 'is_verified') this.isVerified = false, @JsonKey(name: 'profile_status') required this.profileStatus, this.rating = 0, @JsonKey(name: 'rating_count') this.ratingCount = 0, @JsonKey(name: 'rate_per_minute') this.ratePerMinute = 0, @JsonKey(name: 'session_count') this.sessionCount = 0, @JsonKey(name: 'favorite_count') this.favoriteCount = 0, @JsonKey(name: 'created_at') required this.createdAt}): super._();
   factory _ListenerSummary.fromJson(Map<String, dynamic> json) => _$ListenerSummaryFromJson(json);
 
 @override final  String id;
@@ -1970,7 +1973,10 @@ class _ListenerSummary extends ListenerSummary {
 @override@JsonKey(name: 'is_verified') final  bool isVerified;
 @override@JsonKey(name: 'profile_status') final  String profileStatus;
 @override@JsonKey() final  double rating;
+@override@JsonKey(name: 'rating_count') final  int ratingCount;
+@override@JsonKey(name: 'rate_per_minute') final  double ratePerMinute;
 @override@JsonKey(name: 'session_count') final  int sessionCount;
+@override@JsonKey(name: 'favorite_count') final  int favoriteCount;
 @override@JsonKey(name: 'created_at') final  DateTime createdAt;
 
 /// Create a copy of ListenerSummary
@@ -1986,16 +1992,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListenerSummary&&(identical(other.id, id) || other.id == id)&&(identical(other.email, email) || other.email == email)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.isOnline, isOnline) || other.isOnline == isOnline)&&(identical(other.isVerified, isVerified) || other.isVerified == isVerified)&&(identical(other.profileStatus, profileStatus) || other.profileStatus == profileStatus)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.sessionCount, sessionCount) || other.sessionCount == sessionCount)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListenerSummary&&(identical(other.id, id) || other.id == id)&&(identical(other.email, email) || other.email == email)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.isOnline, isOnline) || other.isOnline == isOnline)&&(identical(other.isVerified, isVerified) || other.isVerified == isVerified)&&(identical(other.profileStatus, profileStatus) || other.profileStatus == profileStatus)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.ratingCount, ratingCount) || other.ratingCount == ratingCount)&&(identical(other.ratePerMinute, ratePerMinute) || other.ratePerMinute == ratePerMinute)&&(identical(other.sessionCount, sessionCount) || other.sessionCount == sessionCount)&&(identical(other.favoriteCount, favoriteCount) || other.favoriteCount == favoriteCount)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,email,fullName,avatarUrl,isActive,isOnline,isVerified,profileStatus,rating,sessionCount,createdAt);
+int get hashCode => Object.hash(runtimeType,id,email,fullName,avatarUrl,isActive,isOnline,isVerified,profileStatus,rating,ratingCount,ratePerMinute,sessionCount,favoriteCount,createdAt);
 
 @override
 String toString() {
-  return 'ListenerSummary(id: $id, email: $email, fullName: $fullName, avatarUrl: $avatarUrl, isActive: $isActive, isOnline: $isOnline, isVerified: $isVerified, profileStatus: $profileStatus, rating: $rating, sessionCount: $sessionCount, createdAt: $createdAt)';
+  return 'ListenerSummary(id: $id, email: $email, fullName: $fullName, avatarUrl: $avatarUrl, isActive: $isActive, isOnline: $isOnline, isVerified: $isVerified, profileStatus: $profileStatus, rating: $rating, ratingCount: $ratingCount, ratePerMinute: $ratePerMinute, sessionCount: $sessionCount, favoriteCount: $favoriteCount, createdAt: $createdAt)';
 }
 
 
@@ -2006,7 +2012,7 @@ abstract mixin class _$ListenerSummaryCopyWith<$Res> implements $ListenerSummary
   factory _$ListenerSummaryCopyWith(_ListenerSummary value, $Res Function(_ListenerSummary) _then) = __$ListenerSummaryCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String email,@JsonKey(name: 'full_name') String fullName,@JsonKey(name: 'avatar_url') String? avatarUrl,@JsonKey(name: 'is_active') bool isActive,@JsonKey(name: 'is_online') bool isOnline,@JsonKey(name: 'is_verified') bool isVerified,@JsonKey(name: 'profile_status') String profileStatus, double rating,@JsonKey(name: 'session_count') int sessionCount,@JsonKey(name: 'created_at') DateTime createdAt
+ String id, String email,@JsonKey(name: 'full_name') String fullName,@JsonKey(name: 'avatar_url') String? avatarUrl,@JsonKey(name: 'is_active') bool isActive,@JsonKey(name: 'is_online') bool isOnline,@JsonKey(name: 'is_verified') bool isVerified,@JsonKey(name: 'profile_status') String profileStatus, double rating,@JsonKey(name: 'rating_count') int ratingCount,@JsonKey(name: 'rate_per_minute') double ratePerMinute,@JsonKey(name: 'session_count') int sessionCount,@JsonKey(name: 'favorite_count') int favoriteCount,@JsonKey(name: 'created_at') DateTime createdAt
 });
 
 
@@ -2023,7 +2029,7 @@ class __$ListenerSummaryCopyWithImpl<$Res>
 
 /// Create a copy of ListenerSummary
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? email = null,Object? fullName = null,Object? avatarUrl = freezed,Object? isActive = null,Object? isOnline = null,Object? isVerified = null,Object? profileStatus = null,Object? rating = null,Object? sessionCount = null,Object? createdAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? email = null,Object? fullName = null,Object? avatarUrl = freezed,Object? isActive = null,Object? isOnline = null,Object? isVerified = null,Object? profileStatus = null,Object? rating = null,Object? ratingCount = null,Object? ratePerMinute = null,Object? sessionCount = null,Object? favoriteCount = null,Object? createdAt = null,}) {
   return _then(_ListenerSummary(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
@@ -2034,8 +2040,313 @@ as bool,isOnline: null == isOnline ? _self.isOnline : isOnline // ignore: cast_n
 as bool,isVerified: null == isVerified ? _self.isVerified : isVerified // ignore: cast_nullable_to_non_nullable
 as bool,profileStatus: null == profileStatus ? _self.profileStatus : profileStatus // ignore: cast_nullable_to_non_nullable
 as String,rating: null == rating ? _self.rating : rating // ignore: cast_nullable_to_non_nullable
+as double,ratingCount: null == ratingCount ? _self.ratingCount : ratingCount // ignore: cast_nullable_to_non_nullable
+as int,ratePerMinute: null == ratePerMinute ? _self.ratePerMinute : ratePerMinute // ignore: cast_nullable_to_non_nullable
 as double,sessionCount: null == sessionCount ? _self.sessionCount : sessionCount // ignore: cast_nullable_to_non_nullable
+as int,favoriteCount: null == favoriteCount ? _self.favoriteCount : favoriteCount // ignore: cast_nullable_to_non_nullable
 as int,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$ListenerDetail {
+
+ String get id; String get email;@JsonKey(name: 'full_name') String get fullName;@JsonKey(name: 'avatar_url') String? get avatarUrl;@JsonKey(name: 'is_active') bool get isActive;@JsonKey(name: 'is_online') bool get isOnline;@JsonKey(name: 'is_verified') bool get isVerified;@JsonKey(name: 'profile_status') String get profileStatus; double get rating;@JsonKey(name: 'rating_count') int get ratingCount;@JsonKey(name: 'session_count') int get sessionCount;@JsonKey(name: 'favorite_count') int get favoriteCount;@JsonKey(name: 'rate_per_minute') double get ratePerMinute;@JsonKey(name: 'created_at') DateTime get createdAt;
+/// Create a copy of ListenerDetail
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ListenerDetailCopyWith<ListenerDetail> get copyWith => _$ListenerDetailCopyWithImpl<ListenerDetail>(this as ListenerDetail, _$identity);
+
+  /// Serializes this ListenerDetail to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListenerDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.email, email) || other.email == email)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.isOnline, isOnline) || other.isOnline == isOnline)&&(identical(other.isVerified, isVerified) || other.isVerified == isVerified)&&(identical(other.profileStatus, profileStatus) || other.profileStatus == profileStatus)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.ratingCount, ratingCount) || other.ratingCount == ratingCount)&&(identical(other.sessionCount, sessionCount) || other.sessionCount == sessionCount)&&(identical(other.favoriteCount, favoriteCount) || other.favoriteCount == favoriteCount)&&(identical(other.ratePerMinute, ratePerMinute) || other.ratePerMinute == ratePerMinute)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,email,fullName,avatarUrl,isActive,isOnline,isVerified,profileStatus,rating,ratingCount,sessionCount,favoriteCount,ratePerMinute,createdAt);
+
+@override
+String toString() {
+  return 'ListenerDetail(id: $id, email: $email, fullName: $fullName, avatarUrl: $avatarUrl, isActive: $isActive, isOnline: $isOnline, isVerified: $isVerified, profileStatus: $profileStatus, rating: $rating, ratingCount: $ratingCount, sessionCount: $sessionCount, favoriteCount: $favoriteCount, ratePerMinute: $ratePerMinute, createdAt: $createdAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ListenerDetailCopyWith<$Res>  {
+  factory $ListenerDetailCopyWith(ListenerDetail value, $Res Function(ListenerDetail) _then) = _$ListenerDetailCopyWithImpl;
+@useResult
+$Res call({
+ String id, String email,@JsonKey(name: 'full_name') String fullName,@JsonKey(name: 'avatar_url') String? avatarUrl,@JsonKey(name: 'is_active') bool isActive,@JsonKey(name: 'is_online') bool isOnline,@JsonKey(name: 'is_verified') bool isVerified,@JsonKey(name: 'profile_status') String profileStatus, double rating,@JsonKey(name: 'rating_count') int ratingCount,@JsonKey(name: 'session_count') int sessionCount,@JsonKey(name: 'favorite_count') int favoriteCount,@JsonKey(name: 'rate_per_minute') double ratePerMinute,@JsonKey(name: 'created_at') DateTime createdAt
+});
+
+
+
+
+}
+/// @nodoc
+class _$ListenerDetailCopyWithImpl<$Res>
+    implements $ListenerDetailCopyWith<$Res> {
+  _$ListenerDetailCopyWithImpl(this._self, this._then);
+
+  final ListenerDetail _self;
+  final $Res Function(ListenerDetail) _then;
+
+/// Create a copy of ListenerDetail
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? email = null,Object? fullName = null,Object? avatarUrl = freezed,Object? isActive = null,Object? isOnline = null,Object? isVerified = null,Object? profileStatus = null,Object? rating = null,Object? ratingCount = null,Object? sessionCount = null,Object? favoriteCount = null,Object? ratePerMinute = null,Object? createdAt = null,}) {
+  return _then(_self.copyWith(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String,fullName: null == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
+as String,avatarUrl: freezed == avatarUrl ? _self.avatarUrl : avatarUrl // ignore: cast_nullable_to_non_nullable
+as String?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool,isOnline: null == isOnline ? _self.isOnline : isOnline // ignore: cast_nullable_to_non_nullable
+as bool,isVerified: null == isVerified ? _self.isVerified : isVerified // ignore: cast_nullable_to_non_nullable
+as bool,profileStatus: null == profileStatus ? _self.profileStatus : profileStatus // ignore: cast_nullable_to_non_nullable
+as String,rating: null == rating ? _self.rating : rating // ignore: cast_nullable_to_non_nullable
+as double,ratingCount: null == ratingCount ? _self.ratingCount : ratingCount // ignore: cast_nullable_to_non_nullable
+as int,sessionCount: null == sessionCount ? _self.sessionCount : sessionCount // ignore: cast_nullable_to_non_nullable
+as int,favoriteCount: null == favoriteCount ? _self.favoriteCount : favoriteCount // ignore: cast_nullable_to_non_nullable
+as int,ratePerMinute: null == ratePerMinute ? _self.ratePerMinute : ratePerMinute // ignore: cast_nullable_to_non_nullable
+as double,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ListenerDetail].
+extension ListenerDetailPatterns on ListenerDetail {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ListenerDetail value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ListenerDetail() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ListenerDetail value)  $default,){
+final _that = this;
+switch (_that) {
+case _ListenerDetail():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ListenerDetail value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ListenerDetail() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String email, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'avatar_url')  String? avatarUrl, @JsonKey(name: 'is_active')  bool isActive, @JsonKey(name: 'is_online')  bool isOnline, @JsonKey(name: 'is_verified')  bool isVerified, @JsonKey(name: 'profile_status')  String profileStatus,  double rating, @JsonKey(name: 'rating_count')  int ratingCount, @JsonKey(name: 'session_count')  int sessionCount, @JsonKey(name: 'favorite_count')  int favoriteCount, @JsonKey(name: 'rate_per_minute')  double ratePerMinute, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ListenerDetail() when $default != null:
+return $default(_that.id,_that.email,_that.fullName,_that.avatarUrl,_that.isActive,_that.isOnline,_that.isVerified,_that.profileStatus,_that.rating,_that.ratingCount,_that.sessionCount,_that.favoriteCount,_that.ratePerMinute,_that.createdAt);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String email, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'avatar_url')  String? avatarUrl, @JsonKey(name: 'is_active')  bool isActive, @JsonKey(name: 'is_online')  bool isOnline, @JsonKey(name: 'is_verified')  bool isVerified, @JsonKey(name: 'profile_status')  String profileStatus,  double rating, @JsonKey(name: 'rating_count')  int ratingCount, @JsonKey(name: 'session_count')  int sessionCount, @JsonKey(name: 'favorite_count')  int favoriteCount, @JsonKey(name: 'rate_per_minute')  double ratePerMinute, @JsonKey(name: 'created_at')  DateTime createdAt)  $default,) {final _that = this;
+switch (_that) {
+case _ListenerDetail():
+return $default(_that.id,_that.email,_that.fullName,_that.avatarUrl,_that.isActive,_that.isOnline,_that.isVerified,_that.profileStatus,_that.rating,_that.ratingCount,_that.sessionCount,_that.favoriteCount,_that.ratePerMinute,_that.createdAt);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String email, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'avatar_url')  String? avatarUrl, @JsonKey(name: 'is_active')  bool isActive, @JsonKey(name: 'is_online')  bool isOnline, @JsonKey(name: 'is_verified')  bool isVerified, @JsonKey(name: 'profile_status')  String profileStatus,  double rating, @JsonKey(name: 'rating_count')  int ratingCount, @JsonKey(name: 'session_count')  int sessionCount, @JsonKey(name: 'favorite_count')  int favoriteCount, @JsonKey(name: 'rate_per_minute')  double ratePerMinute, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,) {final _that = this;
+switch (_that) {
+case _ListenerDetail() when $default != null:
+return $default(_that.id,_that.email,_that.fullName,_that.avatarUrl,_that.isActive,_that.isOnline,_that.isVerified,_that.profileStatus,_that.rating,_that.ratingCount,_that.sessionCount,_that.favoriteCount,_that.ratePerMinute,_that.createdAt);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _ListenerDetail extends ListenerDetail {
+  const _ListenerDetail({required this.id, required this.email, @JsonKey(name: 'full_name') required this.fullName, @JsonKey(name: 'avatar_url') this.avatarUrl, @JsonKey(name: 'is_active') required this.isActive, @JsonKey(name: 'is_online') this.isOnline = false, @JsonKey(name: 'is_verified') this.isVerified = false, @JsonKey(name: 'profile_status') required this.profileStatus, this.rating = 0, @JsonKey(name: 'rating_count') this.ratingCount = 0, @JsonKey(name: 'session_count') this.sessionCount = 0, @JsonKey(name: 'favorite_count') this.favoriteCount = 0, @JsonKey(name: 'rate_per_minute') this.ratePerMinute = 0, @JsonKey(name: 'created_at') required this.createdAt}): super._();
+  factory _ListenerDetail.fromJson(Map<String, dynamic> json) => _$ListenerDetailFromJson(json);
+
+@override final  String id;
+@override final  String email;
+@override@JsonKey(name: 'full_name') final  String fullName;
+@override@JsonKey(name: 'avatar_url') final  String? avatarUrl;
+@override@JsonKey(name: 'is_active') final  bool isActive;
+@override@JsonKey(name: 'is_online') final  bool isOnline;
+@override@JsonKey(name: 'is_verified') final  bool isVerified;
+@override@JsonKey(name: 'profile_status') final  String profileStatus;
+@override@JsonKey() final  double rating;
+@override@JsonKey(name: 'rating_count') final  int ratingCount;
+@override@JsonKey(name: 'session_count') final  int sessionCount;
+@override@JsonKey(name: 'favorite_count') final  int favoriteCount;
+@override@JsonKey(name: 'rate_per_minute') final  double ratePerMinute;
+@override@JsonKey(name: 'created_at') final  DateTime createdAt;
+
+/// Create a copy of ListenerDetail
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ListenerDetailCopyWith<_ListenerDetail> get copyWith => __$ListenerDetailCopyWithImpl<_ListenerDetail>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ListenerDetailToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListenerDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.email, email) || other.email == email)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.isOnline, isOnline) || other.isOnline == isOnline)&&(identical(other.isVerified, isVerified) || other.isVerified == isVerified)&&(identical(other.profileStatus, profileStatus) || other.profileStatus == profileStatus)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.ratingCount, ratingCount) || other.ratingCount == ratingCount)&&(identical(other.sessionCount, sessionCount) || other.sessionCount == sessionCount)&&(identical(other.favoriteCount, favoriteCount) || other.favoriteCount == favoriteCount)&&(identical(other.ratePerMinute, ratePerMinute) || other.ratePerMinute == ratePerMinute)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,email,fullName,avatarUrl,isActive,isOnline,isVerified,profileStatus,rating,ratingCount,sessionCount,favoriteCount,ratePerMinute,createdAt);
+
+@override
+String toString() {
+  return 'ListenerDetail(id: $id, email: $email, fullName: $fullName, avatarUrl: $avatarUrl, isActive: $isActive, isOnline: $isOnline, isVerified: $isVerified, profileStatus: $profileStatus, rating: $rating, ratingCount: $ratingCount, sessionCount: $sessionCount, favoriteCount: $favoriteCount, ratePerMinute: $ratePerMinute, createdAt: $createdAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ListenerDetailCopyWith<$Res> implements $ListenerDetailCopyWith<$Res> {
+  factory _$ListenerDetailCopyWith(_ListenerDetail value, $Res Function(_ListenerDetail) _then) = __$ListenerDetailCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String email,@JsonKey(name: 'full_name') String fullName,@JsonKey(name: 'avatar_url') String? avatarUrl,@JsonKey(name: 'is_active') bool isActive,@JsonKey(name: 'is_online') bool isOnline,@JsonKey(name: 'is_verified') bool isVerified,@JsonKey(name: 'profile_status') String profileStatus, double rating,@JsonKey(name: 'rating_count') int ratingCount,@JsonKey(name: 'session_count') int sessionCount,@JsonKey(name: 'favorite_count') int favoriteCount,@JsonKey(name: 'rate_per_minute') double ratePerMinute,@JsonKey(name: 'created_at') DateTime createdAt
+});
+
+
+
+
+}
+/// @nodoc
+class __$ListenerDetailCopyWithImpl<$Res>
+    implements _$ListenerDetailCopyWith<$Res> {
+  __$ListenerDetailCopyWithImpl(this._self, this._then);
+
+  final _ListenerDetail _self;
+  final $Res Function(_ListenerDetail) _then;
+
+/// Create a copy of ListenerDetail
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? email = null,Object? fullName = null,Object? avatarUrl = freezed,Object? isActive = null,Object? isOnline = null,Object? isVerified = null,Object? profileStatus = null,Object? rating = null,Object? ratingCount = null,Object? sessionCount = null,Object? favoriteCount = null,Object? ratePerMinute = null,Object? createdAt = null,}) {
+  return _then(_ListenerDetail(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String,fullName: null == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
+as String,avatarUrl: freezed == avatarUrl ? _self.avatarUrl : avatarUrl // ignore: cast_nullable_to_non_nullable
+as String?,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool,isOnline: null == isOnline ? _self.isOnline : isOnline // ignore: cast_nullable_to_non_nullable
+as bool,isVerified: null == isVerified ? _self.isVerified : isVerified // ignore: cast_nullable_to_non_nullable
+as bool,profileStatus: null == profileStatus ? _self.profileStatus : profileStatus // ignore: cast_nullable_to_non_nullable
+as String,rating: null == rating ? _self.rating : rating // ignore: cast_nullable_to_non_nullable
+as double,ratingCount: null == ratingCount ? _self.ratingCount : ratingCount // ignore: cast_nullable_to_non_nullable
+as int,sessionCount: null == sessionCount ? _self.sessionCount : sessionCount // ignore: cast_nullable_to_non_nullable
+as int,favoriteCount: null == favoriteCount ? _self.favoriteCount : favoriteCount // ignore: cast_nullable_to_non_nullable
+as int,ratePerMinute: null == ratePerMinute ? _self.ratePerMinute : ratePerMinute // ignore: cast_nullable_to_non_nullable
+as double,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,
   ));
 }

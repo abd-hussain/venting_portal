@@ -137,7 +137,7 @@ return clearMessages(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function()?  refreshRequested,TResult Function( int index)?  tabChanged,TResult Function( int page)?  offersPageChanged,TResult Function( int page)?  tradesPageChanged,TResult Function( String code,  RewardOfferKind kind,  int pointsCost,  int? percentOff,  int? freeMinutes,  EarningsTier? minTier,  EarningsTier? maxTier,  bool isWelcomeGift,  bool isActive)?  createOfferRequested,TResult Function( String offerId,  String code,  RewardOfferKind kind,  int pointsCost,  int? percentOff,  int? freeMinutes,  EarningsTier? minTier,  EarningsTier? maxTier,  bool isWelcomeGift,  bool isActive)?  updateOfferRequested,TResult Function()?  clearMessages,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function()?  refreshRequested,TResult Function( int index)?  tabChanged,TResult Function( int page)?  offersPageChanged,TResult Function( int page)?  tradesPageChanged,TResult Function( String code,  RewardOfferKind kind,  int pointsCost,  int? percentOff,  int? freeMinutes,  EarningsTier? minTier,  EarningsTier? maxTier,  bool isWelcomeGift,  bool isActive,  DateTime? expiresAt,  bool clearExpiresAt)?  createOfferRequested,TResult Function( String offerId,  String code,  RewardOfferKind kind,  int pointsCost,  int? percentOff,  int? freeMinutes,  EarningsTier? minTier,  EarningsTier? maxTier,  bool isWelcomeGift,  bool isActive,  DateTime? expiresAt,  bool clearExpiresAt)?  updateOfferRequested,TResult Function()?  clearMessages,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started();case _RefreshRequested() when refreshRequested != null:
@@ -145,8 +145,8 @@ return refreshRequested();case _TabChanged() when tabChanged != null:
 return tabChanged(_that.index);case _OffersPageChanged() when offersPageChanged != null:
 return offersPageChanged(_that.page);case _TradesPageChanged() when tradesPageChanged != null:
 return tradesPageChanged(_that.page);case _CreateOfferRequested() when createOfferRequested != null:
-return createOfferRequested(_that.code,_that.kind,_that.pointsCost,_that.percentOff,_that.freeMinutes,_that.minTier,_that.maxTier,_that.isWelcomeGift,_that.isActive);case _UpdateOfferRequested() when updateOfferRequested != null:
-return updateOfferRequested(_that.offerId,_that.code,_that.kind,_that.pointsCost,_that.percentOff,_that.freeMinutes,_that.minTier,_that.maxTier,_that.isWelcomeGift,_that.isActive);case _ClearMessages() when clearMessages != null:
+return createOfferRequested(_that.code,_that.kind,_that.pointsCost,_that.percentOff,_that.freeMinutes,_that.minTier,_that.maxTier,_that.isWelcomeGift,_that.isActive,_that.expiresAt,_that.clearExpiresAt);case _UpdateOfferRequested() when updateOfferRequested != null:
+return updateOfferRequested(_that.offerId,_that.code,_that.kind,_that.pointsCost,_that.percentOff,_that.freeMinutes,_that.minTier,_that.maxTier,_that.isWelcomeGift,_that.isActive,_that.expiresAt,_that.clearExpiresAt);case _ClearMessages() when clearMessages != null:
 return clearMessages();case _:
   return orElse();
 
@@ -165,7 +165,7 @@ return clearMessages();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function()  refreshRequested,required TResult Function( int index)  tabChanged,required TResult Function( int page)  offersPageChanged,required TResult Function( int page)  tradesPageChanged,required TResult Function( String code,  RewardOfferKind kind,  int pointsCost,  int? percentOff,  int? freeMinutes,  EarningsTier? minTier,  EarningsTier? maxTier,  bool isWelcomeGift,  bool isActive)  createOfferRequested,required TResult Function( String offerId,  String code,  RewardOfferKind kind,  int pointsCost,  int? percentOff,  int? freeMinutes,  EarningsTier? minTier,  EarningsTier? maxTier,  bool isWelcomeGift,  bool isActive)  updateOfferRequested,required TResult Function()  clearMessages,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function()  refreshRequested,required TResult Function( int index)  tabChanged,required TResult Function( int page)  offersPageChanged,required TResult Function( int page)  tradesPageChanged,required TResult Function( String code,  RewardOfferKind kind,  int pointsCost,  int? percentOff,  int? freeMinutes,  EarningsTier? minTier,  EarningsTier? maxTier,  bool isWelcomeGift,  bool isActive,  DateTime? expiresAt,  bool clearExpiresAt)  createOfferRequested,required TResult Function( String offerId,  String code,  RewardOfferKind kind,  int pointsCost,  int? percentOff,  int? freeMinutes,  EarningsTier? minTier,  EarningsTier? maxTier,  bool isWelcomeGift,  bool isActive,  DateTime? expiresAt,  bool clearExpiresAt)  updateOfferRequested,required TResult Function()  clearMessages,}) {final _that = this;
 switch (_that) {
 case _Started():
 return started();case _RefreshRequested():
@@ -173,8 +173,8 @@ return refreshRequested();case _TabChanged():
 return tabChanged(_that.index);case _OffersPageChanged():
 return offersPageChanged(_that.page);case _TradesPageChanged():
 return tradesPageChanged(_that.page);case _CreateOfferRequested():
-return createOfferRequested(_that.code,_that.kind,_that.pointsCost,_that.percentOff,_that.freeMinutes,_that.minTier,_that.maxTier,_that.isWelcomeGift,_that.isActive);case _UpdateOfferRequested():
-return updateOfferRequested(_that.offerId,_that.code,_that.kind,_that.pointsCost,_that.percentOff,_that.freeMinutes,_that.minTier,_that.maxTier,_that.isWelcomeGift,_that.isActive);case _ClearMessages():
+return createOfferRequested(_that.code,_that.kind,_that.pointsCost,_that.percentOff,_that.freeMinutes,_that.minTier,_that.maxTier,_that.isWelcomeGift,_that.isActive,_that.expiresAt,_that.clearExpiresAt);case _UpdateOfferRequested():
+return updateOfferRequested(_that.offerId,_that.code,_that.kind,_that.pointsCost,_that.percentOff,_that.freeMinutes,_that.minTier,_that.maxTier,_that.isWelcomeGift,_that.isActive,_that.expiresAt,_that.clearExpiresAt);case _ClearMessages():
 return clearMessages();}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -189,7 +189,7 @@ return clearMessages();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function()?  refreshRequested,TResult? Function( int index)?  tabChanged,TResult? Function( int page)?  offersPageChanged,TResult? Function( int page)?  tradesPageChanged,TResult? Function( String code,  RewardOfferKind kind,  int pointsCost,  int? percentOff,  int? freeMinutes,  EarningsTier? minTier,  EarningsTier? maxTier,  bool isWelcomeGift,  bool isActive)?  createOfferRequested,TResult? Function( String offerId,  String code,  RewardOfferKind kind,  int pointsCost,  int? percentOff,  int? freeMinutes,  EarningsTier? minTier,  EarningsTier? maxTier,  bool isWelcomeGift,  bool isActive)?  updateOfferRequested,TResult? Function()?  clearMessages,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function()?  refreshRequested,TResult? Function( int index)?  tabChanged,TResult? Function( int page)?  offersPageChanged,TResult? Function( int page)?  tradesPageChanged,TResult? Function( String code,  RewardOfferKind kind,  int pointsCost,  int? percentOff,  int? freeMinutes,  EarningsTier? minTier,  EarningsTier? maxTier,  bool isWelcomeGift,  bool isActive,  DateTime? expiresAt,  bool clearExpiresAt)?  createOfferRequested,TResult? Function( String offerId,  String code,  RewardOfferKind kind,  int pointsCost,  int? percentOff,  int? freeMinutes,  EarningsTier? minTier,  EarningsTier? maxTier,  bool isWelcomeGift,  bool isActive,  DateTime? expiresAt,  bool clearExpiresAt)?  updateOfferRequested,TResult? Function()?  clearMessages,}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started();case _RefreshRequested() when refreshRequested != null:
@@ -197,8 +197,8 @@ return refreshRequested();case _TabChanged() when tabChanged != null:
 return tabChanged(_that.index);case _OffersPageChanged() when offersPageChanged != null:
 return offersPageChanged(_that.page);case _TradesPageChanged() when tradesPageChanged != null:
 return tradesPageChanged(_that.page);case _CreateOfferRequested() when createOfferRequested != null:
-return createOfferRequested(_that.code,_that.kind,_that.pointsCost,_that.percentOff,_that.freeMinutes,_that.minTier,_that.maxTier,_that.isWelcomeGift,_that.isActive);case _UpdateOfferRequested() when updateOfferRequested != null:
-return updateOfferRequested(_that.offerId,_that.code,_that.kind,_that.pointsCost,_that.percentOff,_that.freeMinutes,_that.minTier,_that.maxTier,_that.isWelcomeGift,_that.isActive);case _ClearMessages() when clearMessages != null:
+return createOfferRequested(_that.code,_that.kind,_that.pointsCost,_that.percentOff,_that.freeMinutes,_that.minTier,_that.maxTier,_that.isWelcomeGift,_that.isActive,_that.expiresAt,_that.clearExpiresAt);case _UpdateOfferRequested() when updateOfferRequested != null:
+return updateOfferRequested(_that.offerId,_that.code,_that.kind,_that.pointsCost,_that.percentOff,_that.freeMinutes,_that.minTier,_that.maxTier,_that.isWelcomeGift,_that.isActive,_that.expiresAt,_that.clearExpiresAt);case _ClearMessages() when clearMessages != null:
 return clearMessages();case _:
   return null;
 
@@ -473,7 +473,7 @@ as int,
 
 
 class _CreateOfferRequested implements RewardsEvent {
-  const _CreateOfferRequested({required this.code, required this.kind, required this.pointsCost, this.percentOff, this.freeMinutes, this.minTier, this.maxTier, required this.isWelcomeGift, required this.isActive});
+  const _CreateOfferRequested({required this.code, required this.kind, required this.pointsCost, this.percentOff, this.freeMinutes, this.minTier, this.maxTier, required this.isWelcomeGift, required this.isActive, this.expiresAt, this.clearExpiresAt = false});
   
 
  final  String code;
@@ -485,6 +485,8 @@ class _CreateOfferRequested implements RewardsEvent {
  final  EarningsTier? maxTier;
  final  bool isWelcomeGift;
  final  bool isActive;
+ final  DateTime? expiresAt;
+@JsonKey() final  bool clearExpiresAt;
 
 /// Create a copy of RewardsEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -496,16 +498,16 @@ _$CreateOfferRequestedCopyWith<_CreateOfferRequested> get copyWith => __$CreateO
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateOfferRequested&&(identical(other.code, code) || other.code == code)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.pointsCost, pointsCost) || other.pointsCost == pointsCost)&&(identical(other.percentOff, percentOff) || other.percentOff == percentOff)&&(identical(other.freeMinutes, freeMinutes) || other.freeMinutes == freeMinutes)&&(identical(other.minTier, minTier) || other.minTier == minTier)&&(identical(other.maxTier, maxTier) || other.maxTier == maxTier)&&(identical(other.isWelcomeGift, isWelcomeGift) || other.isWelcomeGift == isWelcomeGift)&&(identical(other.isActive, isActive) || other.isActive == isActive));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateOfferRequested&&(identical(other.code, code) || other.code == code)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.pointsCost, pointsCost) || other.pointsCost == pointsCost)&&(identical(other.percentOff, percentOff) || other.percentOff == percentOff)&&(identical(other.freeMinutes, freeMinutes) || other.freeMinutes == freeMinutes)&&(identical(other.minTier, minTier) || other.minTier == minTier)&&(identical(other.maxTier, maxTier) || other.maxTier == maxTier)&&(identical(other.isWelcomeGift, isWelcomeGift) || other.isWelcomeGift == isWelcomeGift)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&(identical(other.clearExpiresAt, clearExpiresAt) || other.clearExpiresAt == clearExpiresAt));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,code,kind,pointsCost,percentOff,freeMinutes,minTier,maxTier,isWelcomeGift,isActive);
+int get hashCode => Object.hash(runtimeType,code,kind,pointsCost,percentOff,freeMinutes,minTier,maxTier,isWelcomeGift,isActive,expiresAt,clearExpiresAt);
 
 @override
 String toString() {
-  return 'RewardsEvent.createOfferRequested(code: $code, kind: $kind, pointsCost: $pointsCost, percentOff: $percentOff, freeMinutes: $freeMinutes, minTier: $minTier, maxTier: $maxTier, isWelcomeGift: $isWelcomeGift, isActive: $isActive)';
+  return 'RewardsEvent.createOfferRequested(code: $code, kind: $kind, pointsCost: $pointsCost, percentOff: $percentOff, freeMinutes: $freeMinutes, minTier: $minTier, maxTier: $maxTier, isWelcomeGift: $isWelcomeGift, isActive: $isActive, expiresAt: $expiresAt, clearExpiresAt: $clearExpiresAt)';
 }
 
 
@@ -516,7 +518,7 @@ abstract mixin class _$CreateOfferRequestedCopyWith<$Res> implements $RewardsEve
   factory _$CreateOfferRequestedCopyWith(_CreateOfferRequested value, $Res Function(_CreateOfferRequested) _then) = __$CreateOfferRequestedCopyWithImpl;
 @useResult
 $Res call({
- String code, RewardOfferKind kind, int pointsCost, int? percentOff, int? freeMinutes, EarningsTier? minTier, EarningsTier? maxTier, bool isWelcomeGift, bool isActive
+ String code, RewardOfferKind kind, int pointsCost, int? percentOff, int? freeMinutes, EarningsTier? minTier, EarningsTier? maxTier, bool isWelcomeGift, bool isActive, DateTime? expiresAt, bool clearExpiresAt
 });
 
 
@@ -533,7 +535,7 @@ class __$CreateOfferRequestedCopyWithImpl<$Res>
 
 /// Create a copy of RewardsEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? code = null,Object? kind = null,Object? pointsCost = null,Object? percentOff = freezed,Object? freeMinutes = freezed,Object? minTier = freezed,Object? maxTier = freezed,Object? isWelcomeGift = null,Object? isActive = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? code = null,Object? kind = null,Object? pointsCost = null,Object? percentOff = freezed,Object? freeMinutes = freezed,Object? minTier = freezed,Object? maxTier = freezed,Object? isWelcomeGift = null,Object? isActive = null,Object? expiresAt = freezed,Object? clearExpiresAt = null,}) {
   return _then(_CreateOfferRequested(
 code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
@@ -544,6 +546,8 @@ as int?,minTier: freezed == minTier ? _self.minTier : minTier // ignore: cast_nu
 as EarningsTier?,maxTier: freezed == maxTier ? _self.maxTier : maxTier // ignore: cast_nullable_to_non_nullable
 as EarningsTier?,isWelcomeGift: null == isWelcomeGift ? _self.isWelcomeGift : isWelcomeGift // ignore: cast_nullable_to_non_nullable
 as bool,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool,expiresAt: freezed == expiresAt ? _self.expiresAt : expiresAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,clearExpiresAt: null == clearExpiresAt ? _self.clearExpiresAt : clearExpiresAt // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -555,7 +559,7 @@ as bool,
 
 
 class _UpdateOfferRequested implements RewardsEvent {
-  const _UpdateOfferRequested({required this.offerId, required this.code, required this.kind, required this.pointsCost, this.percentOff, this.freeMinutes, this.minTier, this.maxTier, required this.isWelcomeGift, required this.isActive});
+  const _UpdateOfferRequested({required this.offerId, required this.code, required this.kind, required this.pointsCost, this.percentOff, this.freeMinutes, this.minTier, this.maxTier, required this.isWelcomeGift, required this.isActive, this.expiresAt, this.clearExpiresAt = false});
   
 
  final  String offerId;
@@ -568,6 +572,8 @@ class _UpdateOfferRequested implements RewardsEvent {
  final  EarningsTier? maxTier;
  final  bool isWelcomeGift;
  final  bool isActive;
+ final  DateTime? expiresAt;
+@JsonKey() final  bool clearExpiresAt;
 
 /// Create a copy of RewardsEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -579,16 +585,16 @@ _$UpdateOfferRequestedCopyWith<_UpdateOfferRequested> get copyWith => __$UpdateO
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpdateOfferRequested&&(identical(other.offerId, offerId) || other.offerId == offerId)&&(identical(other.code, code) || other.code == code)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.pointsCost, pointsCost) || other.pointsCost == pointsCost)&&(identical(other.percentOff, percentOff) || other.percentOff == percentOff)&&(identical(other.freeMinutes, freeMinutes) || other.freeMinutes == freeMinutes)&&(identical(other.minTier, minTier) || other.minTier == minTier)&&(identical(other.maxTier, maxTier) || other.maxTier == maxTier)&&(identical(other.isWelcomeGift, isWelcomeGift) || other.isWelcomeGift == isWelcomeGift)&&(identical(other.isActive, isActive) || other.isActive == isActive));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpdateOfferRequested&&(identical(other.offerId, offerId) || other.offerId == offerId)&&(identical(other.code, code) || other.code == code)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.pointsCost, pointsCost) || other.pointsCost == pointsCost)&&(identical(other.percentOff, percentOff) || other.percentOff == percentOff)&&(identical(other.freeMinutes, freeMinutes) || other.freeMinutes == freeMinutes)&&(identical(other.minTier, minTier) || other.minTier == minTier)&&(identical(other.maxTier, maxTier) || other.maxTier == maxTier)&&(identical(other.isWelcomeGift, isWelcomeGift) || other.isWelcomeGift == isWelcomeGift)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&(identical(other.clearExpiresAt, clearExpiresAt) || other.clearExpiresAt == clearExpiresAt));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,offerId,code,kind,pointsCost,percentOff,freeMinutes,minTier,maxTier,isWelcomeGift,isActive);
+int get hashCode => Object.hash(runtimeType,offerId,code,kind,pointsCost,percentOff,freeMinutes,minTier,maxTier,isWelcomeGift,isActive,expiresAt,clearExpiresAt);
 
 @override
 String toString() {
-  return 'RewardsEvent.updateOfferRequested(offerId: $offerId, code: $code, kind: $kind, pointsCost: $pointsCost, percentOff: $percentOff, freeMinutes: $freeMinutes, minTier: $minTier, maxTier: $maxTier, isWelcomeGift: $isWelcomeGift, isActive: $isActive)';
+  return 'RewardsEvent.updateOfferRequested(offerId: $offerId, code: $code, kind: $kind, pointsCost: $pointsCost, percentOff: $percentOff, freeMinutes: $freeMinutes, minTier: $minTier, maxTier: $maxTier, isWelcomeGift: $isWelcomeGift, isActive: $isActive, expiresAt: $expiresAt, clearExpiresAt: $clearExpiresAt)';
 }
 
 
@@ -599,7 +605,7 @@ abstract mixin class _$UpdateOfferRequestedCopyWith<$Res> implements $RewardsEve
   factory _$UpdateOfferRequestedCopyWith(_UpdateOfferRequested value, $Res Function(_UpdateOfferRequested) _then) = __$UpdateOfferRequestedCopyWithImpl;
 @useResult
 $Res call({
- String offerId, String code, RewardOfferKind kind, int pointsCost, int? percentOff, int? freeMinutes, EarningsTier? minTier, EarningsTier? maxTier, bool isWelcomeGift, bool isActive
+ String offerId, String code, RewardOfferKind kind, int pointsCost, int? percentOff, int? freeMinutes, EarningsTier? minTier, EarningsTier? maxTier, bool isWelcomeGift, bool isActive, DateTime? expiresAt, bool clearExpiresAt
 });
 
 
@@ -616,7 +622,7 @@ class __$UpdateOfferRequestedCopyWithImpl<$Res>
 
 /// Create a copy of RewardsEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? offerId = null,Object? code = null,Object? kind = null,Object? pointsCost = null,Object? percentOff = freezed,Object? freeMinutes = freezed,Object? minTier = freezed,Object? maxTier = freezed,Object? isWelcomeGift = null,Object? isActive = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? offerId = null,Object? code = null,Object? kind = null,Object? pointsCost = null,Object? percentOff = freezed,Object? freeMinutes = freezed,Object? minTier = freezed,Object? maxTier = freezed,Object? isWelcomeGift = null,Object? isActive = null,Object? expiresAt = freezed,Object? clearExpiresAt = null,}) {
   return _then(_UpdateOfferRequested(
 offerId: null == offerId ? _self.offerId : offerId // ignore: cast_nullable_to_non_nullable
 as String,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
@@ -628,6 +634,8 @@ as int?,minTier: freezed == minTier ? _self.minTier : minTier // ignore: cast_nu
 as EarningsTier?,maxTier: freezed == maxTier ? _self.maxTier : maxTier // ignore: cast_nullable_to_non_nullable
 as EarningsTier?,isWelcomeGift: null == isWelcomeGift ? _self.isWelcomeGift : isWelcomeGift // ignore: cast_nullable_to_non_nullable
 as bool,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool,expiresAt: freezed == expiresAt ? _self.expiresAt : expiresAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,clearExpiresAt: null == clearExpiresAt ? _self.clearExpiresAt : clearExpiresAt // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

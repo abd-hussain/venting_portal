@@ -36,6 +36,12 @@ sealed class UsersEvent with _$UsersEvent {
     ListenerProfileStatus? status,
   ) = _ListenerStatusFilterChanged;
 
+  const factory UsersEvent.listenerQueryChanged(String query) =
+      _ListenerQueryChanged;
+
+  const factory UsersEvent.applyListenerFiltersRequested() =
+      _ApplyListenerFiltersRequested;
+
   const factory UsersEvent.listenersPageChanged(int page) =
       _ListenersPageChanged;
 }

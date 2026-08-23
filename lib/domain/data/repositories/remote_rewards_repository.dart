@@ -42,6 +42,7 @@ class RemoteRewardsRepository implements RewardsRepository {
     EarningsTier? maxTier,
     bool isWelcomeGift = false,
     bool isActive = true,
+    DateTime? expiresAt,
   }) {
     return TaskEither.tryCatch(() async {
       final response = await _dio.post<dynamic>(
@@ -56,6 +57,7 @@ class RemoteRewardsRepository implements RewardsRepository {
           'max_tier': maxTier?.apiValue,
           'is_welcome_gift': isWelcomeGift,
           'is_active': isActive,
+          'expires_at': expiresAt?.toUtc().toIso8601String(),
         },
       );
       return RewardOffer.fromJson(ApiEnvelope.requireData(response));
@@ -78,6 +80,8 @@ class RemoteRewardsRepository implements RewardsRepository {
     bool clearMaxTier = false,
     bool? isWelcomeGift,
     bool? isActive,
+    DateTime? expiresAt,
+    bool clearExpiresAt = false,
   }) {
     return TaskEither.tryCatch(() async {
       final body = <String, dynamic>{};
@@ -115,6 +119,11 @@ class RemoteRewardsRepository implements RewardsRepository {
       }
       if (isActive != null) {
         body['is_active'] = isActive;
+      }
+      if (clearExpiresAt) {
+        body['expires_at'] = null;
+      } else if (expiresAt != null) {
+        body['expires_at'] = expiresAt.toUtc().toIso8601String();
       }
       if (body.isEmpty) {
         throw const PortalApiException(

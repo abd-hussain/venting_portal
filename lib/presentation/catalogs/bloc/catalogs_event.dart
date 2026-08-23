@@ -23,6 +23,8 @@ sealed class CatalogsEvent with _$CatalogsEvent {
     required String nameAr,
     required bool isActive,
     String? topicGroup,
+    List<int>? imageBytes,
+    String? imageFileName,
   }) = _UpsertRequested;
 
   const factory CatalogsEvent.clearMessages() = _ClearMessages;

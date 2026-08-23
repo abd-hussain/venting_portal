@@ -237,7 +237,12 @@ Future<void> configureDependencies(AppConfig config) async {
     ..registerFactory(() => CmsPagesBloc(diContainer<CmsPagesRepository>()))
     ..registerFactory(() => CmsBannersBloc(diContainer<CmsBannersRepository>()))
     ..registerFactory(() => PayoutsBloc(diContainer<PayoutsRepository>()))
-    ..registerFactory(() => SessionsBloc(diContainer<SessionsRepository>()))
+    ..registerFactory(
+      () => SessionsBloc(
+        diContainer<SessionsRepository>(),
+        diContainer<UsersRepository>(),
+      ),
+    )
     ..registerFactory(() => UsersBloc(diContainer<UsersRepository>()))
     ..registerFactory(() => UserDetailBloc(diContainer<UsersRepository>()))
     ..registerFactory(() => ReviewsBloc(diContainer<ReviewsRepository>()))

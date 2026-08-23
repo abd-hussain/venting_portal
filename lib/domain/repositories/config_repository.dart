@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:venting_portal/domain/entities/app_feature_flag.dart';
+import 'package:venting_portal/domain/entities/earnings_tier_config.dart';
 import 'package:venting_portal/domain/exceptions/portal_api_exception.dart';
 
 abstract interface class ConfigRepository {
@@ -20,9 +21,9 @@ abstract interface class ConfigRepository {
     required Object? value,
   });
 
-  TaskEither<PortalApiException, Map<String, dynamic>> getEarningsTiers();
+  TaskEither<PortalApiException, List<EarningsTierConfig>> listEarningsTiers();
 
-  TaskEither<PortalApiException, Map<String, dynamic>> updateEarningsTiers(
-    Map<String, dynamic> tiers,
+  TaskEither<PortalApiException, List<EarningsTierConfig>> saveEarningsTiers(
+    List<EarningsTierConfig> tiers,
   );
 }

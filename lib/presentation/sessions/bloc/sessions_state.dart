@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:venting_portal/domain/entities/booking_session.dart';
+import 'package:venting_portal/domain/entities/portal_user.dart';
 import 'package:venting_portal/domain/enums/process_status.dart';
 import 'package:venting_portal/domain/enums/session_enums.dart';
 
@@ -21,6 +22,9 @@ abstract class SessionsState with _$SessionsState {
     @Default(1) int page,
     @Default(20) int pageSize,
     BookingSession? selectedSession,
+    VentorDetail? sessionVentor,
+    ListenerDetail? sessionListener,
+    @Default(ProcessStatus.idle) ProcessStatus participantsStatus,
     SessionTimeline? timeline,
     BookingSessionRequestStatus? requestStatusFilter,
     @Default(<BookingSessionRequest>[]) List<BookingSessionRequest> requests,
