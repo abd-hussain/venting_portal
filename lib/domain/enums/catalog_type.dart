@@ -12,8 +12,10 @@ enum CatalogType {
   };
 
   String get description => switch (this) {
-    CatalogType.languages => 'Languages available during listener registration',
-    CatalogType.comfortAreas => 'Topics listeners can support',
+    CatalogType.languages =>
+      'Speaking languages used by ventors and listeners during registration and matching',
+    CatalogType.comfortAreas =>
+      'Interests / comfort topics for both ventor and listener onboarding',
     CatalogType.lifeExperiences => 'Life experience tags for listener profiles',
     CatalogType.boundaries => 'Boundaries listeners can declare',
   };

@@ -852,7 +852,7 @@ as DateTime,
 /// @nodoc
 mixin _$BookingSession {
 
- String get id;@JsonKey(name: 'request_id') String? get requestId;@JsonKey(name: 'ventor_id') String get ventorId;@JsonKey(name: 'listener_id') String get listenerId; String get status;@JsonKey(name: 'duration_minutes') int get durationMinutes;@JsonKey(name: 'actual_duration_seconds') int? get actualDurationSeconds;@JsonKey(name: 'scheduled_at') DateTime? get scheduledAt;@JsonKey(name: 'started_at') DateTime? get startedAt;@JsonKey(name: 'ended_at') DateTime? get endedAt;@JsonKey(name: 'created_at') DateTime get createdAt;@JsonKey(name: 'amount_paid') double? get amountPaid; String? get currency;@JsonKey(name: 'time_mode') String? get timeMode;@JsonKey(name: 'call_mode') String? get callMode;@JsonKey(name: 'speech_language') String? get speechLanguage;@JsonKey(name: 'voice_change_enabled') bool? get voiceChangeEnabled;@JsonKey(name: 'is_instant') bool? get isInstant; String? get message;@JsonKey(name: 'chosen_reason') String? get chosenReason; List<String>? get tags;@JsonKey(name: 'cancelled_at') DateTime? get cancelledAt;@JsonKey(name: 'cancel_reason') String? get cancelReason; SessionPaymentDetail? get payment; SessionRatingDetail? get rating;@JsonKey(name: 'listener_feedback') SessionListenerFeedbackDetail? get listenerFeedback;
+ String get id;@JsonKey(name: 'request_id') String? get requestId;@JsonKey(name: 'ventor_id') String get ventorId;@JsonKey(name: 'listener_id') String get listenerId; String get status;@JsonKey(name: 'duration_minutes') int get durationMinutes;@JsonKey(name: 'actual_duration_seconds') int? get actualDurationSeconds;@JsonKey(name: 'scheduled_at') DateTime? get scheduledAt;@JsonKey(name: 'started_at') DateTime? get startedAt;@JsonKey(name: 'ended_at') DateTime? get endedAt;@JsonKey(name: 'created_at') DateTime get createdAt;@JsonKey(name: 'amount_paid') double? get amountPaid; String? get currency;@JsonKey(name: 'time_mode') String? get timeMode;@JsonKey(name: 'call_mode') String? get callMode;@JsonKey(name: 'speech_language') String? get speechLanguage;@JsonKey(name: 'voice_change_enabled') bool? get voiceChangeEnabled;@JsonKey(name: 'ended_by') String? get endedBy;@JsonKey(name: 'call_channel_id') String? get callChannelId; String? get message;@JsonKey(name: 'chosen_reason') String? get chosenReason; List<String>? get tags;@JsonKey(name: 'cancelled_at') DateTime? get cancelledAt;@JsonKey(name: 'cancel_reason') String? get cancelReason; SessionPaymentDetail? get payment; SessionRatingDetail? get rating;@JsonKey(name: 'listener_feedback') SessionListenerFeedbackDetail? get listenerFeedback;
 /// Create a copy of BookingSession
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -865,16 +865,16 @@ $BookingSessionCopyWith<BookingSession> get copyWith => _$BookingSessionCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingSession&&(identical(other.id, id) || other.id == id)&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.ventorId, ventorId) || other.ventorId == ventorId)&&(identical(other.listenerId, listenerId) || other.listenerId == listenerId)&&(identical(other.status, status) || other.status == status)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.actualDurationSeconds, actualDurationSeconds) || other.actualDurationSeconds == actualDurationSeconds)&&(identical(other.scheduledAt, scheduledAt) || other.scheduledAt == scheduledAt)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&(identical(other.endedAt, endedAt) || other.endedAt == endedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.amountPaid, amountPaid) || other.amountPaid == amountPaid)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.timeMode, timeMode) || other.timeMode == timeMode)&&(identical(other.callMode, callMode) || other.callMode == callMode)&&(identical(other.speechLanguage, speechLanguage) || other.speechLanguage == speechLanguage)&&(identical(other.voiceChangeEnabled, voiceChangeEnabled) || other.voiceChangeEnabled == voiceChangeEnabled)&&(identical(other.isInstant, isInstant) || other.isInstant == isInstant)&&(identical(other.message, message) || other.message == message)&&(identical(other.chosenReason, chosenReason) || other.chosenReason == chosenReason)&&const DeepCollectionEquality().equals(other.tags, tags)&&(identical(other.cancelledAt, cancelledAt) || other.cancelledAt == cancelledAt)&&(identical(other.cancelReason, cancelReason) || other.cancelReason == cancelReason)&&(identical(other.payment, payment) || other.payment == payment)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.listenerFeedback, listenerFeedback) || other.listenerFeedback == listenerFeedback));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingSession&&(identical(other.id, id) || other.id == id)&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.ventorId, ventorId) || other.ventorId == ventorId)&&(identical(other.listenerId, listenerId) || other.listenerId == listenerId)&&(identical(other.status, status) || other.status == status)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.actualDurationSeconds, actualDurationSeconds) || other.actualDurationSeconds == actualDurationSeconds)&&(identical(other.scheduledAt, scheduledAt) || other.scheduledAt == scheduledAt)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&(identical(other.endedAt, endedAt) || other.endedAt == endedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.amountPaid, amountPaid) || other.amountPaid == amountPaid)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.timeMode, timeMode) || other.timeMode == timeMode)&&(identical(other.callMode, callMode) || other.callMode == callMode)&&(identical(other.speechLanguage, speechLanguage) || other.speechLanguage == speechLanguage)&&(identical(other.voiceChangeEnabled, voiceChangeEnabled) || other.voiceChangeEnabled == voiceChangeEnabled)&&(identical(other.endedBy, endedBy) || other.endedBy == endedBy)&&(identical(other.callChannelId, callChannelId) || other.callChannelId == callChannelId)&&(identical(other.message, message) || other.message == message)&&(identical(other.chosenReason, chosenReason) || other.chosenReason == chosenReason)&&const DeepCollectionEquality().equals(other.tags, tags)&&(identical(other.cancelledAt, cancelledAt) || other.cancelledAt == cancelledAt)&&(identical(other.cancelReason, cancelReason) || other.cancelReason == cancelReason)&&(identical(other.payment, payment) || other.payment == payment)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.listenerFeedback, listenerFeedback) || other.listenerFeedback == listenerFeedback));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,requestId,ventorId,listenerId,status,durationMinutes,actualDurationSeconds,scheduledAt,startedAt,endedAt,createdAt,amountPaid,currency,timeMode,callMode,speechLanguage,voiceChangeEnabled,isInstant,message,chosenReason,const DeepCollectionEquality().hash(tags),cancelledAt,cancelReason,payment,rating,listenerFeedback]);
+int get hashCode => Object.hashAll([runtimeType,id,requestId,ventorId,listenerId,status,durationMinutes,actualDurationSeconds,scheduledAt,startedAt,endedAt,createdAt,amountPaid,currency,timeMode,callMode,speechLanguage,voiceChangeEnabled,endedBy,callChannelId,message,chosenReason,const DeepCollectionEquality().hash(tags),cancelledAt,cancelReason,payment,rating,listenerFeedback]);
 
 @override
 String toString() {
-  return 'BookingSession(id: $id, requestId: $requestId, ventorId: $ventorId, listenerId: $listenerId, status: $status, durationMinutes: $durationMinutes, actualDurationSeconds: $actualDurationSeconds, scheduledAt: $scheduledAt, startedAt: $startedAt, endedAt: $endedAt, createdAt: $createdAt, amountPaid: $amountPaid, currency: $currency, timeMode: $timeMode, callMode: $callMode, speechLanguage: $speechLanguage, voiceChangeEnabled: $voiceChangeEnabled, isInstant: $isInstant, message: $message, chosenReason: $chosenReason, tags: $tags, cancelledAt: $cancelledAt, cancelReason: $cancelReason, payment: $payment, rating: $rating, listenerFeedback: $listenerFeedback)';
+  return 'BookingSession(id: $id, requestId: $requestId, ventorId: $ventorId, listenerId: $listenerId, status: $status, durationMinutes: $durationMinutes, actualDurationSeconds: $actualDurationSeconds, scheduledAt: $scheduledAt, startedAt: $startedAt, endedAt: $endedAt, createdAt: $createdAt, amountPaid: $amountPaid, currency: $currency, timeMode: $timeMode, callMode: $callMode, speechLanguage: $speechLanguage, voiceChangeEnabled: $voiceChangeEnabled, endedBy: $endedBy, callChannelId: $callChannelId, message: $message, chosenReason: $chosenReason, tags: $tags, cancelledAt: $cancelledAt, cancelReason: $cancelReason, payment: $payment, rating: $rating, listenerFeedback: $listenerFeedback)';
 }
 
 
@@ -885,7 +885,7 @@ abstract mixin class $BookingSessionCopyWith<$Res>  {
   factory $BookingSessionCopyWith(BookingSession value, $Res Function(BookingSession) _then) = _$BookingSessionCopyWithImpl;
 @useResult
 $Res call({
- String id,@JsonKey(name: 'request_id') String? requestId,@JsonKey(name: 'ventor_id') String ventorId,@JsonKey(name: 'listener_id') String listenerId, String status,@JsonKey(name: 'duration_minutes') int durationMinutes,@JsonKey(name: 'actual_duration_seconds') int? actualDurationSeconds,@JsonKey(name: 'scheduled_at') DateTime? scheduledAt,@JsonKey(name: 'started_at') DateTime? startedAt,@JsonKey(name: 'ended_at') DateTime? endedAt,@JsonKey(name: 'created_at') DateTime createdAt,@JsonKey(name: 'amount_paid') double? amountPaid, String? currency,@JsonKey(name: 'time_mode') String? timeMode,@JsonKey(name: 'call_mode') String? callMode,@JsonKey(name: 'speech_language') String? speechLanguage,@JsonKey(name: 'voice_change_enabled') bool? voiceChangeEnabled,@JsonKey(name: 'is_instant') bool? isInstant, String? message,@JsonKey(name: 'chosen_reason') String? chosenReason, List<String>? tags,@JsonKey(name: 'cancelled_at') DateTime? cancelledAt,@JsonKey(name: 'cancel_reason') String? cancelReason, SessionPaymentDetail? payment, SessionRatingDetail? rating,@JsonKey(name: 'listener_feedback') SessionListenerFeedbackDetail? listenerFeedback
+ String id,@JsonKey(name: 'request_id') String? requestId,@JsonKey(name: 'ventor_id') String ventorId,@JsonKey(name: 'listener_id') String listenerId, String status,@JsonKey(name: 'duration_minutes') int durationMinutes,@JsonKey(name: 'actual_duration_seconds') int? actualDurationSeconds,@JsonKey(name: 'scheduled_at') DateTime? scheduledAt,@JsonKey(name: 'started_at') DateTime? startedAt,@JsonKey(name: 'ended_at') DateTime? endedAt,@JsonKey(name: 'created_at') DateTime createdAt,@JsonKey(name: 'amount_paid') double? amountPaid, String? currency,@JsonKey(name: 'time_mode') String? timeMode,@JsonKey(name: 'call_mode') String? callMode,@JsonKey(name: 'speech_language') String? speechLanguage,@JsonKey(name: 'voice_change_enabled') bool? voiceChangeEnabled,@JsonKey(name: 'ended_by') String? endedBy,@JsonKey(name: 'call_channel_id') String? callChannelId, String? message,@JsonKey(name: 'chosen_reason') String? chosenReason, List<String>? tags,@JsonKey(name: 'cancelled_at') DateTime? cancelledAt,@JsonKey(name: 'cancel_reason') String? cancelReason, SessionPaymentDetail? payment, SessionRatingDetail? rating,@JsonKey(name: 'listener_feedback') SessionListenerFeedbackDetail? listenerFeedback
 });
 
 
@@ -902,7 +902,7 @@ class _$BookingSessionCopyWithImpl<$Res>
 
 /// Create a copy of BookingSession
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? requestId = freezed,Object? ventorId = null,Object? listenerId = null,Object? status = null,Object? durationMinutes = null,Object? actualDurationSeconds = freezed,Object? scheduledAt = freezed,Object? startedAt = freezed,Object? endedAt = freezed,Object? createdAt = null,Object? amountPaid = freezed,Object? currency = freezed,Object? timeMode = freezed,Object? callMode = freezed,Object? speechLanguage = freezed,Object? voiceChangeEnabled = freezed,Object? isInstant = freezed,Object? message = freezed,Object? chosenReason = freezed,Object? tags = freezed,Object? cancelledAt = freezed,Object? cancelReason = freezed,Object? payment = freezed,Object? rating = freezed,Object? listenerFeedback = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? requestId = freezed,Object? ventorId = null,Object? listenerId = null,Object? status = null,Object? durationMinutes = null,Object? actualDurationSeconds = freezed,Object? scheduledAt = freezed,Object? startedAt = freezed,Object? endedAt = freezed,Object? createdAt = null,Object? amountPaid = freezed,Object? currency = freezed,Object? timeMode = freezed,Object? callMode = freezed,Object? speechLanguage = freezed,Object? voiceChangeEnabled = freezed,Object? endedBy = freezed,Object? callChannelId = freezed,Object? message = freezed,Object? chosenReason = freezed,Object? tags = freezed,Object? cancelledAt = freezed,Object? cancelReason = freezed,Object? payment = freezed,Object? rating = freezed,Object? listenerFeedback = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,requestId: freezed == requestId ? _self.requestId : requestId // ignore: cast_nullable_to_non_nullable
@@ -921,8 +921,9 @@ as String?,timeMode: freezed == timeMode ? _self.timeMode : timeMode // ignore: 
 as String?,callMode: freezed == callMode ? _self.callMode : callMode // ignore: cast_nullable_to_non_nullable
 as String?,speechLanguage: freezed == speechLanguage ? _self.speechLanguage : speechLanguage // ignore: cast_nullable_to_non_nullable
 as String?,voiceChangeEnabled: freezed == voiceChangeEnabled ? _self.voiceChangeEnabled : voiceChangeEnabled // ignore: cast_nullable_to_non_nullable
-as bool?,isInstant: freezed == isInstant ? _self.isInstant : isInstant // ignore: cast_nullable_to_non_nullable
-as bool?,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as bool?,endedBy: freezed == endedBy ? _self.endedBy : endedBy // ignore: cast_nullable_to_non_nullable
+as String?,callChannelId: freezed == callChannelId ? _self.callChannelId : callChannelId // ignore: cast_nullable_to_non_nullable
+as String?,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String?,chosenReason: freezed == chosenReason ? _self.chosenReason : chosenReason // ignore: cast_nullable_to_non_nullable
 as String?,tags: freezed == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
 as List<String>?,cancelledAt: freezed == cancelledAt ? _self.cancelledAt : cancelledAt // ignore: cast_nullable_to_non_nullable
@@ -1051,10 +1052,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'request_id')  String? requestId, @JsonKey(name: 'ventor_id')  String ventorId, @JsonKey(name: 'listener_id')  String listenerId,  String status, @JsonKey(name: 'duration_minutes')  int durationMinutes, @JsonKey(name: 'actual_duration_seconds')  int? actualDurationSeconds, @JsonKey(name: 'scheduled_at')  DateTime? scheduledAt, @JsonKey(name: 'started_at')  DateTime? startedAt, @JsonKey(name: 'ended_at')  DateTime? endedAt, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'amount_paid')  double? amountPaid,  String? currency, @JsonKey(name: 'time_mode')  String? timeMode, @JsonKey(name: 'call_mode')  String? callMode, @JsonKey(name: 'speech_language')  String? speechLanguage, @JsonKey(name: 'voice_change_enabled')  bool? voiceChangeEnabled, @JsonKey(name: 'is_instant')  bool? isInstant,  String? message, @JsonKey(name: 'chosen_reason')  String? chosenReason,  List<String>? tags, @JsonKey(name: 'cancelled_at')  DateTime? cancelledAt, @JsonKey(name: 'cancel_reason')  String? cancelReason,  SessionPaymentDetail? payment,  SessionRatingDetail? rating, @JsonKey(name: 'listener_feedback')  SessionListenerFeedbackDetail? listenerFeedback)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'request_id')  String? requestId, @JsonKey(name: 'ventor_id')  String ventorId, @JsonKey(name: 'listener_id')  String listenerId,  String status, @JsonKey(name: 'duration_minutes')  int durationMinutes, @JsonKey(name: 'actual_duration_seconds')  int? actualDurationSeconds, @JsonKey(name: 'scheduled_at')  DateTime? scheduledAt, @JsonKey(name: 'started_at')  DateTime? startedAt, @JsonKey(name: 'ended_at')  DateTime? endedAt, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'amount_paid')  double? amountPaid,  String? currency, @JsonKey(name: 'time_mode')  String? timeMode, @JsonKey(name: 'call_mode')  String? callMode, @JsonKey(name: 'speech_language')  String? speechLanguage, @JsonKey(name: 'voice_change_enabled')  bool? voiceChangeEnabled, @JsonKey(name: 'ended_by')  String? endedBy, @JsonKey(name: 'call_channel_id')  String? callChannelId,  String? message, @JsonKey(name: 'chosen_reason')  String? chosenReason,  List<String>? tags, @JsonKey(name: 'cancelled_at')  DateTime? cancelledAt, @JsonKey(name: 'cancel_reason')  String? cancelReason,  SessionPaymentDetail? payment,  SessionRatingDetail? rating, @JsonKey(name: 'listener_feedback')  SessionListenerFeedbackDetail? listenerFeedback)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BookingSession() when $default != null:
-return $default(_that.id,_that.requestId,_that.ventorId,_that.listenerId,_that.status,_that.durationMinutes,_that.actualDurationSeconds,_that.scheduledAt,_that.startedAt,_that.endedAt,_that.createdAt,_that.amountPaid,_that.currency,_that.timeMode,_that.callMode,_that.speechLanguage,_that.voiceChangeEnabled,_that.isInstant,_that.message,_that.chosenReason,_that.tags,_that.cancelledAt,_that.cancelReason,_that.payment,_that.rating,_that.listenerFeedback);case _:
+return $default(_that.id,_that.requestId,_that.ventorId,_that.listenerId,_that.status,_that.durationMinutes,_that.actualDurationSeconds,_that.scheduledAt,_that.startedAt,_that.endedAt,_that.createdAt,_that.amountPaid,_that.currency,_that.timeMode,_that.callMode,_that.speechLanguage,_that.voiceChangeEnabled,_that.endedBy,_that.callChannelId,_that.message,_that.chosenReason,_that.tags,_that.cancelledAt,_that.cancelReason,_that.payment,_that.rating,_that.listenerFeedback);case _:
   return orElse();
 
 }
@@ -1072,10 +1073,10 @@ return $default(_that.id,_that.requestId,_that.ventorId,_that.listenerId,_that.s
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'request_id')  String? requestId, @JsonKey(name: 'ventor_id')  String ventorId, @JsonKey(name: 'listener_id')  String listenerId,  String status, @JsonKey(name: 'duration_minutes')  int durationMinutes, @JsonKey(name: 'actual_duration_seconds')  int? actualDurationSeconds, @JsonKey(name: 'scheduled_at')  DateTime? scheduledAt, @JsonKey(name: 'started_at')  DateTime? startedAt, @JsonKey(name: 'ended_at')  DateTime? endedAt, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'amount_paid')  double? amountPaid,  String? currency, @JsonKey(name: 'time_mode')  String? timeMode, @JsonKey(name: 'call_mode')  String? callMode, @JsonKey(name: 'speech_language')  String? speechLanguage, @JsonKey(name: 'voice_change_enabled')  bool? voiceChangeEnabled, @JsonKey(name: 'is_instant')  bool? isInstant,  String? message, @JsonKey(name: 'chosen_reason')  String? chosenReason,  List<String>? tags, @JsonKey(name: 'cancelled_at')  DateTime? cancelledAt, @JsonKey(name: 'cancel_reason')  String? cancelReason,  SessionPaymentDetail? payment,  SessionRatingDetail? rating, @JsonKey(name: 'listener_feedback')  SessionListenerFeedbackDetail? listenerFeedback)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'request_id')  String? requestId, @JsonKey(name: 'ventor_id')  String ventorId, @JsonKey(name: 'listener_id')  String listenerId,  String status, @JsonKey(name: 'duration_minutes')  int durationMinutes, @JsonKey(name: 'actual_duration_seconds')  int? actualDurationSeconds, @JsonKey(name: 'scheduled_at')  DateTime? scheduledAt, @JsonKey(name: 'started_at')  DateTime? startedAt, @JsonKey(name: 'ended_at')  DateTime? endedAt, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'amount_paid')  double? amountPaid,  String? currency, @JsonKey(name: 'time_mode')  String? timeMode, @JsonKey(name: 'call_mode')  String? callMode, @JsonKey(name: 'speech_language')  String? speechLanguage, @JsonKey(name: 'voice_change_enabled')  bool? voiceChangeEnabled, @JsonKey(name: 'ended_by')  String? endedBy, @JsonKey(name: 'call_channel_id')  String? callChannelId,  String? message, @JsonKey(name: 'chosen_reason')  String? chosenReason,  List<String>? tags, @JsonKey(name: 'cancelled_at')  DateTime? cancelledAt, @JsonKey(name: 'cancel_reason')  String? cancelReason,  SessionPaymentDetail? payment,  SessionRatingDetail? rating, @JsonKey(name: 'listener_feedback')  SessionListenerFeedbackDetail? listenerFeedback)  $default,) {final _that = this;
 switch (_that) {
 case _BookingSession():
-return $default(_that.id,_that.requestId,_that.ventorId,_that.listenerId,_that.status,_that.durationMinutes,_that.actualDurationSeconds,_that.scheduledAt,_that.startedAt,_that.endedAt,_that.createdAt,_that.amountPaid,_that.currency,_that.timeMode,_that.callMode,_that.speechLanguage,_that.voiceChangeEnabled,_that.isInstant,_that.message,_that.chosenReason,_that.tags,_that.cancelledAt,_that.cancelReason,_that.payment,_that.rating,_that.listenerFeedback);case _:
+return $default(_that.id,_that.requestId,_that.ventorId,_that.listenerId,_that.status,_that.durationMinutes,_that.actualDurationSeconds,_that.scheduledAt,_that.startedAt,_that.endedAt,_that.createdAt,_that.amountPaid,_that.currency,_that.timeMode,_that.callMode,_that.speechLanguage,_that.voiceChangeEnabled,_that.endedBy,_that.callChannelId,_that.message,_that.chosenReason,_that.tags,_that.cancelledAt,_that.cancelReason,_that.payment,_that.rating,_that.listenerFeedback);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1092,10 +1093,10 @@ return $default(_that.id,_that.requestId,_that.ventorId,_that.listenerId,_that.s
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'request_id')  String? requestId, @JsonKey(name: 'ventor_id')  String ventorId, @JsonKey(name: 'listener_id')  String listenerId,  String status, @JsonKey(name: 'duration_minutes')  int durationMinutes, @JsonKey(name: 'actual_duration_seconds')  int? actualDurationSeconds, @JsonKey(name: 'scheduled_at')  DateTime? scheduledAt, @JsonKey(name: 'started_at')  DateTime? startedAt, @JsonKey(name: 'ended_at')  DateTime? endedAt, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'amount_paid')  double? amountPaid,  String? currency, @JsonKey(name: 'time_mode')  String? timeMode, @JsonKey(name: 'call_mode')  String? callMode, @JsonKey(name: 'speech_language')  String? speechLanguage, @JsonKey(name: 'voice_change_enabled')  bool? voiceChangeEnabled, @JsonKey(name: 'is_instant')  bool? isInstant,  String? message, @JsonKey(name: 'chosen_reason')  String? chosenReason,  List<String>? tags, @JsonKey(name: 'cancelled_at')  DateTime? cancelledAt, @JsonKey(name: 'cancel_reason')  String? cancelReason,  SessionPaymentDetail? payment,  SessionRatingDetail? rating, @JsonKey(name: 'listener_feedback')  SessionListenerFeedbackDetail? listenerFeedback)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'request_id')  String? requestId, @JsonKey(name: 'ventor_id')  String ventorId, @JsonKey(name: 'listener_id')  String listenerId,  String status, @JsonKey(name: 'duration_minutes')  int durationMinutes, @JsonKey(name: 'actual_duration_seconds')  int? actualDurationSeconds, @JsonKey(name: 'scheduled_at')  DateTime? scheduledAt, @JsonKey(name: 'started_at')  DateTime? startedAt, @JsonKey(name: 'ended_at')  DateTime? endedAt, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'amount_paid')  double? amountPaid,  String? currency, @JsonKey(name: 'time_mode')  String? timeMode, @JsonKey(name: 'call_mode')  String? callMode, @JsonKey(name: 'speech_language')  String? speechLanguage, @JsonKey(name: 'voice_change_enabled')  bool? voiceChangeEnabled, @JsonKey(name: 'ended_by')  String? endedBy, @JsonKey(name: 'call_channel_id')  String? callChannelId,  String? message, @JsonKey(name: 'chosen_reason')  String? chosenReason,  List<String>? tags, @JsonKey(name: 'cancelled_at')  DateTime? cancelledAt, @JsonKey(name: 'cancel_reason')  String? cancelReason,  SessionPaymentDetail? payment,  SessionRatingDetail? rating, @JsonKey(name: 'listener_feedback')  SessionListenerFeedbackDetail? listenerFeedback)?  $default,) {final _that = this;
 switch (_that) {
 case _BookingSession() when $default != null:
-return $default(_that.id,_that.requestId,_that.ventorId,_that.listenerId,_that.status,_that.durationMinutes,_that.actualDurationSeconds,_that.scheduledAt,_that.startedAt,_that.endedAt,_that.createdAt,_that.amountPaid,_that.currency,_that.timeMode,_that.callMode,_that.speechLanguage,_that.voiceChangeEnabled,_that.isInstant,_that.message,_that.chosenReason,_that.tags,_that.cancelledAt,_that.cancelReason,_that.payment,_that.rating,_that.listenerFeedback);case _:
+return $default(_that.id,_that.requestId,_that.ventorId,_that.listenerId,_that.status,_that.durationMinutes,_that.actualDurationSeconds,_that.scheduledAt,_that.startedAt,_that.endedAt,_that.createdAt,_that.amountPaid,_that.currency,_that.timeMode,_that.callMode,_that.speechLanguage,_that.voiceChangeEnabled,_that.endedBy,_that.callChannelId,_that.message,_that.chosenReason,_that.tags,_that.cancelledAt,_that.cancelReason,_that.payment,_that.rating,_that.listenerFeedback);case _:
   return null;
 
 }
@@ -1107,7 +1108,7 @@ return $default(_that.id,_that.requestId,_that.ventorId,_that.listenerId,_that.s
 @JsonSerializable()
 
 class _BookingSession extends BookingSession {
-  const _BookingSession({required this.id, @JsonKey(name: 'request_id') this.requestId, @JsonKey(name: 'ventor_id') required this.ventorId, @JsonKey(name: 'listener_id') required this.listenerId, required this.status, @JsonKey(name: 'duration_minutes') required this.durationMinutes, @JsonKey(name: 'actual_duration_seconds') this.actualDurationSeconds, @JsonKey(name: 'scheduled_at') this.scheduledAt, @JsonKey(name: 'started_at') this.startedAt, @JsonKey(name: 'ended_at') this.endedAt, @JsonKey(name: 'created_at') required this.createdAt, @JsonKey(name: 'amount_paid') this.amountPaid, this.currency, @JsonKey(name: 'time_mode') this.timeMode, @JsonKey(name: 'call_mode') this.callMode, @JsonKey(name: 'speech_language') this.speechLanguage, @JsonKey(name: 'voice_change_enabled') this.voiceChangeEnabled, @JsonKey(name: 'is_instant') this.isInstant, this.message, @JsonKey(name: 'chosen_reason') this.chosenReason, final  List<String>? tags, @JsonKey(name: 'cancelled_at') this.cancelledAt, @JsonKey(name: 'cancel_reason') this.cancelReason, this.payment, this.rating, @JsonKey(name: 'listener_feedback') this.listenerFeedback}): _tags = tags,super._();
+  const _BookingSession({required this.id, @JsonKey(name: 'request_id') this.requestId, @JsonKey(name: 'ventor_id') required this.ventorId, @JsonKey(name: 'listener_id') required this.listenerId, required this.status, @JsonKey(name: 'duration_minutes') required this.durationMinutes, @JsonKey(name: 'actual_duration_seconds') this.actualDurationSeconds, @JsonKey(name: 'scheduled_at') this.scheduledAt, @JsonKey(name: 'started_at') this.startedAt, @JsonKey(name: 'ended_at') this.endedAt, @JsonKey(name: 'created_at') required this.createdAt, @JsonKey(name: 'amount_paid') this.amountPaid, this.currency, @JsonKey(name: 'time_mode') this.timeMode, @JsonKey(name: 'call_mode') this.callMode, @JsonKey(name: 'speech_language') this.speechLanguage, @JsonKey(name: 'voice_change_enabled') this.voiceChangeEnabled, @JsonKey(name: 'ended_by') this.endedBy, @JsonKey(name: 'call_channel_id') this.callChannelId, this.message, @JsonKey(name: 'chosen_reason') this.chosenReason, final  List<String>? tags, @JsonKey(name: 'cancelled_at') this.cancelledAt, @JsonKey(name: 'cancel_reason') this.cancelReason, this.payment, this.rating, @JsonKey(name: 'listener_feedback') this.listenerFeedback}): _tags = tags,super._();
   factory _BookingSession.fromJson(Map<String, dynamic> json) => _$BookingSessionFromJson(json);
 
 @override final  String id;
@@ -1127,7 +1128,8 @@ class _BookingSession extends BookingSession {
 @override@JsonKey(name: 'call_mode') final  String? callMode;
 @override@JsonKey(name: 'speech_language') final  String? speechLanguage;
 @override@JsonKey(name: 'voice_change_enabled') final  bool? voiceChangeEnabled;
-@override@JsonKey(name: 'is_instant') final  bool? isInstant;
+@override@JsonKey(name: 'ended_by') final  String? endedBy;
+@override@JsonKey(name: 'call_channel_id') final  String? callChannelId;
 @override final  String? message;
 @override@JsonKey(name: 'chosen_reason') final  String? chosenReason;
  final  List<String>? _tags;
@@ -1158,16 +1160,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingSession&&(identical(other.id, id) || other.id == id)&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.ventorId, ventorId) || other.ventorId == ventorId)&&(identical(other.listenerId, listenerId) || other.listenerId == listenerId)&&(identical(other.status, status) || other.status == status)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.actualDurationSeconds, actualDurationSeconds) || other.actualDurationSeconds == actualDurationSeconds)&&(identical(other.scheduledAt, scheduledAt) || other.scheduledAt == scheduledAt)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&(identical(other.endedAt, endedAt) || other.endedAt == endedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.amountPaid, amountPaid) || other.amountPaid == amountPaid)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.timeMode, timeMode) || other.timeMode == timeMode)&&(identical(other.callMode, callMode) || other.callMode == callMode)&&(identical(other.speechLanguage, speechLanguage) || other.speechLanguage == speechLanguage)&&(identical(other.voiceChangeEnabled, voiceChangeEnabled) || other.voiceChangeEnabled == voiceChangeEnabled)&&(identical(other.isInstant, isInstant) || other.isInstant == isInstant)&&(identical(other.message, message) || other.message == message)&&(identical(other.chosenReason, chosenReason) || other.chosenReason == chosenReason)&&const DeepCollectionEquality().equals(other._tags, _tags)&&(identical(other.cancelledAt, cancelledAt) || other.cancelledAt == cancelledAt)&&(identical(other.cancelReason, cancelReason) || other.cancelReason == cancelReason)&&(identical(other.payment, payment) || other.payment == payment)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.listenerFeedback, listenerFeedback) || other.listenerFeedback == listenerFeedback));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingSession&&(identical(other.id, id) || other.id == id)&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.ventorId, ventorId) || other.ventorId == ventorId)&&(identical(other.listenerId, listenerId) || other.listenerId == listenerId)&&(identical(other.status, status) || other.status == status)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.actualDurationSeconds, actualDurationSeconds) || other.actualDurationSeconds == actualDurationSeconds)&&(identical(other.scheduledAt, scheduledAt) || other.scheduledAt == scheduledAt)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&(identical(other.endedAt, endedAt) || other.endedAt == endedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.amountPaid, amountPaid) || other.amountPaid == amountPaid)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.timeMode, timeMode) || other.timeMode == timeMode)&&(identical(other.callMode, callMode) || other.callMode == callMode)&&(identical(other.speechLanguage, speechLanguage) || other.speechLanguage == speechLanguage)&&(identical(other.voiceChangeEnabled, voiceChangeEnabled) || other.voiceChangeEnabled == voiceChangeEnabled)&&(identical(other.endedBy, endedBy) || other.endedBy == endedBy)&&(identical(other.callChannelId, callChannelId) || other.callChannelId == callChannelId)&&(identical(other.message, message) || other.message == message)&&(identical(other.chosenReason, chosenReason) || other.chosenReason == chosenReason)&&const DeepCollectionEquality().equals(other._tags, _tags)&&(identical(other.cancelledAt, cancelledAt) || other.cancelledAt == cancelledAt)&&(identical(other.cancelReason, cancelReason) || other.cancelReason == cancelReason)&&(identical(other.payment, payment) || other.payment == payment)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.listenerFeedback, listenerFeedback) || other.listenerFeedback == listenerFeedback));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,requestId,ventorId,listenerId,status,durationMinutes,actualDurationSeconds,scheduledAt,startedAt,endedAt,createdAt,amountPaid,currency,timeMode,callMode,speechLanguage,voiceChangeEnabled,isInstant,message,chosenReason,const DeepCollectionEquality().hash(_tags),cancelledAt,cancelReason,payment,rating,listenerFeedback]);
+int get hashCode => Object.hashAll([runtimeType,id,requestId,ventorId,listenerId,status,durationMinutes,actualDurationSeconds,scheduledAt,startedAt,endedAt,createdAt,amountPaid,currency,timeMode,callMode,speechLanguage,voiceChangeEnabled,endedBy,callChannelId,message,chosenReason,const DeepCollectionEquality().hash(_tags),cancelledAt,cancelReason,payment,rating,listenerFeedback]);
 
 @override
 String toString() {
-  return 'BookingSession(id: $id, requestId: $requestId, ventorId: $ventorId, listenerId: $listenerId, status: $status, durationMinutes: $durationMinutes, actualDurationSeconds: $actualDurationSeconds, scheduledAt: $scheduledAt, startedAt: $startedAt, endedAt: $endedAt, createdAt: $createdAt, amountPaid: $amountPaid, currency: $currency, timeMode: $timeMode, callMode: $callMode, speechLanguage: $speechLanguage, voiceChangeEnabled: $voiceChangeEnabled, isInstant: $isInstant, message: $message, chosenReason: $chosenReason, tags: $tags, cancelledAt: $cancelledAt, cancelReason: $cancelReason, payment: $payment, rating: $rating, listenerFeedback: $listenerFeedback)';
+  return 'BookingSession(id: $id, requestId: $requestId, ventorId: $ventorId, listenerId: $listenerId, status: $status, durationMinutes: $durationMinutes, actualDurationSeconds: $actualDurationSeconds, scheduledAt: $scheduledAt, startedAt: $startedAt, endedAt: $endedAt, createdAt: $createdAt, amountPaid: $amountPaid, currency: $currency, timeMode: $timeMode, callMode: $callMode, speechLanguage: $speechLanguage, voiceChangeEnabled: $voiceChangeEnabled, endedBy: $endedBy, callChannelId: $callChannelId, message: $message, chosenReason: $chosenReason, tags: $tags, cancelledAt: $cancelledAt, cancelReason: $cancelReason, payment: $payment, rating: $rating, listenerFeedback: $listenerFeedback)';
 }
 
 
@@ -1178,7 +1180,7 @@ abstract mixin class _$BookingSessionCopyWith<$Res> implements $BookingSessionCo
   factory _$BookingSessionCopyWith(_BookingSession value, $Res Function(_BookingSession) _then) = __$BookingSessionCopyWithImpl;
 @override @useResult
 $Res call({
- String id,@JsonKey(name: 'request_id') String? requestId,@JsonKey(name: 'ventor_id') String ventorId,@JsonKey(name: 'listener_id') String listenerId, String status,@JsonKey(name: 'duration_minutes') int durationMinutes,@JsonKey(name: 'actual_duration_seconds') int? actualDurationSeconds,@JsonKey(name: 'scheduled_at') DateTime? scheduledAt,@JsonKey(name: 'started_at') DateTime? startedAt,@JsonKey(name: 'ended_at') DateTime? endedAt,@JsonKey(name: 'created_at') DateTime createdAt,@JsonKey(name: 'amount_paid') double? amountPaid, String? currency,@JsonKey(name: 'time_mode') String? timeMode,@JsonKey(name: 'call_mode') String? callMode,@JsonKey(name: 'speech_language') String? speechLanguage,@JsonKey(name: 'voice_change_enabled') bool? voiceChangeEnabled,@JsonKey(name: 'is_instant') bool? isInstant, String? message,@JsonKey(name: 'chosen_reason') String? chosenReason, List<String>? tags,@JsonKey(name: 'cancelled_at') DateTime? cancelledAt,@JsonKey(name: 'cancel_reason') String? cancelReason, SessionPaymentDetail? payment, SessionRatingDetail? rating,@JsonKey(name: 'listener_feedback') SessionListenerFeedbackDetail? listenerFeedback
+ String id,@JsonKey(name: 'request_id') String? requestId,@JsonKey(name: 'ventor_id') String ventorId,@JsonKey(name: 'listener_id') String listenerId, String status,@JsonKey(name: 'duration_minutes') int durationMinutes,@JsonKey(name: 'actual_duration_seconds') int? actualDurationSeconds,@JsonKey(name: 'scheduled_at') DateTime? scheduledAt,@JsonKey(name: 'started_at') DateTime? startedAt,@JsonKey(name: 'ended_at') DateTime? endedAt,@JsonKey(name: 'created_at') DateTime createdAt,@JsonKey(name: 'amount_paid') double? amountPaid, String? currency,@JsonKey(name: 'time_mode') String? timeMode,@JsonKey(name: 'call_mode') String? callMode,@JsonKey(name: 'speech_language') String? speechLanguage,@JsonKey(name: 'voice_change_enabled') bool? voiceChangeEnabled,@JsonKey(name: 'ended_by') String? endedBy,@JsonKey(name: 'call_channel_id') String? callChannelId, String? message,@JsonKey(name: 'chosen_reason') String? chosenReason, List<String>? tags,@JsonKey(name: 'cancelled_at') DateTime? cancelledAt,@JsonKey(name: 'cancel_reason') String? cancelReason, SessionPaymentDetail? payment, SessionRatingDetail? rating,@JsonKey(name: 'listener_feedback') SessionListenerFeedbackDetail? listenerFeedback
 });
 
 
@@ -1195,7 +1197,7 @@ class __$BookingSessionCopyWithImpl<$Res>
 
 /// Create a copy of BookingSession
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? requestId = freezed,Object? ventorId = null,Object? listenerId = null,Object? status = null,Object? durationMinutes = null,Object? actualDurationSeconds = freezed,Object? scheduledAt = freezed,Object? startedAt = freezed,Object? endedAt = freezed,Object? createdAt = null,Object? amountPaid = freezed,Object? currency = freezed,Object? timeMode = freezed,Object? callMode = freezed,Object? speechLanguage = freezed,Object? voiceChangeEnabled = freezed,Object? isInstant = freezed,Object? message = freezed,Object? chosenReason = freezed,Object? tags = freezed,Object? cancelledAt = freezed,Object? cancelReason = freezed,Object? payment = freezed,Object? rating = freezed,Object? listenerFeedback = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? requestId = freezed,Object? ventorId = null,Object? listenerId = null,Object? status = null,Object? durationMinutes = null,Object? actualDurationSeconds = freezed,Object? scheduledAt = freezed,Object? startedAt = freezed,Object? endedAt = freezed,Object? createdAt = null,Object? amountPaid = freezed,Object? currency = freezed,Object? timeMode = freezed,Object? callMode = freezed,Object? speechLanguage = freezed,Object? voiceChangeEnabled = freezed,Object? endedBy = freezed,Object? callChannelId = freezed,Object? message = freezed,Object? chosenReason = freezed,Object? tags = freezed,Object? cancelledAt = freezed,Object? cancelReason = freezed,Object? payment = freezed,Object? rating = freezed,Object? listenerFeedback = freezed,}) {
   return _then(_BookingSession(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,requestId: freezed == requestId ? _self.requestId : requestId // ignore: cast_nullable_to_non_nullable
@@ -1214,8 +1216,9 @@ as String?,timeMode: freezed == timeMode ? _self.timeMode : timeMode // ignore: 
 as String?,callMode: freezed == callMode ? _self.callMode : callMode // ignore: cast_nullable_to_non_nullable
 as String?,speechLanguage: freezed == speechLanguage ? _self.speechLanguage : speechLanguage // ignore: cast_nullable_to_non_nullable
 as String?,voiceChangeEnabled: freezed == voiceChangeEnabled ? _self.voiceChangeEnabled : voiceChangeEnabled // ignore: cast_nullable_to_non_nullable
-as bool?,isInstant: freezed == isInstant ? _self.isInstant : isInstant // ignore: cast_nullable_to_non_nullable
-as bool?,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as bool?,endedBy: freezed == endedBy ? _self.endedBy : endedBy // ignore: cast_nullable_to_non_nullable
+as String?,callChannelId: freezed == callChannelId ? _self.callChannelId : callChannelId // ignore: cast_nullable_to_non_nullable
+as String?,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String?,chosenReason: freezed == chosenReason ? _self.chosenReason : chosenReason // ignore: cast_nullable_to_non_nullable
 as String?,tags: freezed == tags ? _self._tags : tags // ignore: cast_nullable_to_non_nullable
 as List<String>?,cancelledAt: freezed == cancelledAt ? _self.cancelledAt : cancelledAt // ignore: cast_nullable_to_non_nullable
@@ -2077,7 +2080,7 @@ as List<SessionTimelineEvent>,
 /// @nodoc
 mixin _$BookingSessionRequest {
 
- String get id;@JsonKey(name: 'ventor_id') String get ventorId;@JsonKey(name: 'listener_id') String? get listenerId;@JsonKey(name: 'session_id') String? get sessionId; String get status;@JsonKey(name: 'duration_minutes') int get durationMinutes;@JsonKey(name: 'scheduled_at') DateTime? get scheduledAt;@JsonKey(name: 'is_instant') bool get isInstant;@JsonKey(name: 'quoted_amount') double get quotedAmount;@JsonKey(name: 'expires_at') DateTime? get expiresAt;@JsonKey(name: 'created_at') DateTime get createdAt;
+ String get id;@JsonKey(name: 'ventor_id') String get ventorId;@JsonKey(name: 'listener_id') String? get listenerId;@JsonKey(name: 'session_id') String? get sessionId; String get status;@JsonKey(name: 'duration_minutes') int get durationMinutes;@JsonKey(name: 'scheduled_at') DateTime? get scheduledAt;@JsonKey(name: 'time_mode') String? get timeMode;@JsonKey(name: 'quoted_amount') double get quotedAmount;@JsonKey(name: 'expires_at') DateTime? get expiresAt;@JsonKey(name: 'created_at') DateTime get createdAt;
 /// Create a copy of BookingSessionRequest
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2090,16 +2093,16 @@ $BookingSessionRequestCopyWith<BookingSessionRequest> get copyWith => _$BookingS
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingSessionRequest&&(identical(other.id, id) || other.id == id)&&(identical(other.ventorId, ventorId) || other.ventorId == ventorId)&&(identical(other.listenerId, listenerId) || other.listenerId == listenerId)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.status, status) || other.status == status)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.scheduledAt, scheduledAt) || other.scheduledAt == scheduledAt)&&(identical(other.isInstant, isInstant) || other.isInstant == isInstant)&&(identical(other.quotedAmount, quotedAmount) || other.quotedAmount == quotedAmount)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingSessionRequest&&(identical(other.id, id) || other.id == id)&&(identical(other.ventorId, ventorId) || other.ventorId == ventorId)&&(identical(other.listenerId, listenerId) || other.listenerId == listenerId)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.status, status) || other.status == status)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.scheduledAt, scheduledAt) || other.scheduledAt == scheduledAt)&&(identical(other.timeMode, timeMode) || other.timeMode == timeMode)&&(identical(other.quotedAmount, quotedAmount) || other.quotedAmount == quotedAmount)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,ventorId,listenerId,sessionId,status,durationMinutes,scheduledAt,isInstant,quotedAmount,expiresAt,createdAt);
+int get hashCode => Object.hash(runtimeType,id,ventorId,listenerId,sessionId,status,durationMinutes,scheduledAt,timeMode,quotedAmount,expiresAt,createdAt);
 
 @override
 String toString() {
-  return 'BookingSessionRequest(id: $id, ventorId: $ventorId, listenerId: $listenerId, sessionId: $sessionId, status: $status, durationMinutes: $durationMinutes, scheduledAt: $scheduledAt, isInstant: $isInstant, quotedAmount: $quotedAmount, expiresAt: $expiresAt, createdAt: $createdAt)';
+  return 'BookingSessionRequest(id: $id, ventorId: $ventorId, listenerId: $listenerId, sessionId: $sessionId, status: $status, durationMinutes: $durationMinutes, scheduledAt: $scheduledAt, timeMode: $timeMode, quotedAmount: $quotedAmount, expiresAt: $expiresAt, createdAt: $createdAt)';
 }
 
 
@@ -2110,7 +2113,7 @@ abstract mixin class $BookingSessionRequestCopyWith<$Res>  {
   factory $BookingSessionRequestCopyWith(BookingSessionRequest value, $Res Function(BookingSessionRequest) _then) = _$BookingSessionRequestCopyWithImpl;
 @useResult
 $Res call({
- String id,@JsonKey(name: 'ventor_id') String ventorId,@JsonKey(name: 'listener_id') String? listenerId,@JsonKey(name: 'session_id') String? sessionId, String status,@JsonKey(name: 'duration_minutes') int durationMinutes,@JsonKey(name: 'scheduled_at') DateTime? scheduledAt,@JsonKey(name: 'is_instant') bool isInstant,@JsonKey(name: 'quoted_amount') double quotedAmount,@JsonKey(name: 'expires_at') DateTime? expiresAt,@JsonKey(name: 'created_at') DateTime createdAt
+ String id,@JsonKey(name: 'ventor_id') String ventorId,@JsonKey(name: 'listener_id') String? listenerId,@JsonKey(name: 'session_id') String? sessionId, String status,@JsonKey(name: 'duration_minutes') int durationMinutes,@JsonKey(name: 'scheduled_at') DateTime? scheduledAt,@JsonKey(name: 'time_mode') String? timeMode,@JsonKey(name: 'quoted_amount') double quotedAmount,@JsonKey(name: 'expires_at') DateTime? expiresAt,@JsonKey(name: 'created_at') DateTime createdAt
 });
 
 
@@ -2127,7 +2130,7 @@ class _$BookingSessionRequestCopyWithImpl<$Res>
 
 /// Create a copy of BookingSessionRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? ventorId = null,Object? listenerId = freezed,Object? sessionId = freezed,Object? status = null,Object? durationMinutes = null,Object? scheduledAt = freezed,Object? isInstant = null,Object? quotedAmount = null,Object? expiresAt = freezed,Object? createdAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? ventorId = null,Object? listenerId = freezed,Object? sessionId = freezed,Object? status = null,Object? durationMinutes = null,Object? scheduledAt = freezed,Object? timeMode = freezed,Object? quotedAmount = null,Object? expiresAt = freezed,Object? createdAt = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,ventorId: null == ventorId ? _self.ventorId : ventorId // ignore: cast_nullable_to_non_nullable
@@ -2136,8 +2139,8 @@ as String?,sessionId: freezed == sessionId ? _self.sessionId : sessionId // igno
 as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,durationMinutes: null == durationMinutes ? _self.durationMinutes : durationMinutes // ignore: cast_nullable_to_non_nullable
 as int,scheduledAt: freezed == scheduledAt ? _self.scheduledAt : scheduledAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,isInstant: null == isInstant ? _self.isInstant : isInstant // ignore: cast_nullable_to_non_nullable
-as bool,quotedAmount: null == quotedAmount ? _self.quotedAmount : quotedAmount // ignore: cast_nullable_to_non_nullable
+as DateTime?,timeMode: freezed == timeMode ? _self.timeMode : timeMode // ignore: cast_nullable_to_non_nullable
+as String?,quotedAmount: null == quotedAmount ? _self.quotedAmount : quotedAmount // ignore: cast_nullable_to_non_nullable
 as double,expiresAt: freezed == expiresAt ? _self.expiresAt : expiresAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,
@@ -2225,10 +2228,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'ventor_id')  String ventorId, @JsonKey(name: 'listener_id')  String? listenerId, @JsonKey(name: 'session_id')  String? sessionId,  String status, @JsonKey(name: 'duration_minutes')  int durationMinutes, @JsonKey(name: 'scheduled_at')  DateTime? scheduledAt, @JsonKey(name: 'is_instant')  bool isInstant, @JsonKey(name: 'quoted_amount')  double quotedAmount, @JsonKey(name: 'expires_at')  DateTime? expiresAt, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'ventor_id')  String ventorId, @JsonKey(name: 'listener_id')  String? listenerId, @JsonKey(name: 'session_id')  String? sessionId,  String status, @JsonKey(name: 'duration_minutes')  int durationMinutes, @JsonKey(name: 'scheduled_at')  DateTime? scheduledAt, @JsonKey(name: 'time_mode')  String? timeMode, @JsonKey(name: 'quoted_amount')  double quotedAmount, @JsonKey(name: 'expires_at')  DateTime? expiresAt, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BookingSessionRequest() when $default != null:
-return $default(_that.id,_that.ventorId,_that.listenerId,_that.sessionId,_that.status,_that.durationMinutes,_that.scheduledAt,_that.isInstant,_that.quotedAmount,_that.expiresAt,_that.createdAt);case _:
+return $default(_that.id,_that.ventorId,_that.listenerId,_that.sessionId,_that.status,_that.durationMinutes,_that.scheduledAt,_that.timeMode,_that.quotedAmount,_that.expiresAt,_that.createdAt);case _:
   return orElse();
 
 }
@@ -2246,10 +2249,10 @@ return $default(_that.id,_that.ventorId,_that.listenerId,_that.sessionId,_that.s
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'ventor_id')  String ventorId, @JsonKey(name: 'listener_id')  String? listenerId, @JsonKey(name: 'session_id')  String? sessionId,  String status, @JsonKey(name: 'duration_minutes')  int durationMinutes, @JsonKey(name: 'scheduled_at')  DateTime? scheduledAt, @JsonKey(name: 'is_instant')  bool isInstant, @JsonKey(name: 'quoted_amount')  double quotedAmount, @JsonKey(name: 'expires_at')  DateTime? expiresAt, @JsonKey(name: 'created_at')  DateTime createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'ventor_id')  String ventorId, @JsonKey(name: 'listener_id')  String? listenerId, @JsonKey(name: 'session_id')  String? sessionId,  String status, @JsonKey(name: 'duration_minutes')  int durationMinutes, @JsonKey(name: 'scheduled_at')  DateTime? scheduledAt, @JsonKey(name: 'time_mode')  String? timeMode, @JsonKey(name: 'quoted_amount')  double quotedAmount, @JsonKey(name: 'expires_at')  DateTime? expiresAt, @JsonKey(name: 'created_at')  DateTime createdAt)  $default,) {final _that = this;
 switch (_that) {
 case _BookingSessionRequest():
-return $default(_that.id,_that.ventorId,_that.listenerId,_that.sessionId,_that.status,_that.durationMinutes,_that.scheduledAt,_that.isInstant,_that.quotedAmount,_that.expiresAt,_that.createdAt);case _:
+return $default(_that.id,_that.ventorId,_that.listenerId,_that.sessionId,_that.status,_that.durationMinutes,_that.scheduledAt,_that.timeMode,_that.quotedAmount,_that.expiresAt,_that.createdAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -2266,10 +2269,10 @@ return $default(_that.id,_that.ventorId,_that.listenerId,_that.sessionId,_that.s
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'ventor_id')  String ventorId, @JsonKey(name: 'listener_id')  String? listenerId, @JsonKey(name: 'session_id')  String? sessionId,  String status, @JsonKey(name: 'duration_minutes')  int durationMinutes, @JsonKey(name: 'scheduled_at')  DateTime? scheduledAt, @JsonKey(name: 'is_instant')  bool isInstant, @JsonKey(name: 'quoted_amount')  double quotedAmount, @JsonKey(name: 'expires_at')  DateTime? expiresAt, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'ventor_id')  String ventorId, @JsonKey(name: 'listener_id')  String? listenerId, @JsonKey(name: 'session_id')  String? sessionId,  String status, @JsonKey(name: 'duration_minutes')  int durationMinutes, @JsonKey(name: 'scheduled_at')  DateTime? scheduledAt, @JsonKey(name: 'time_mode')  String? timeMode, @JsonKey(name: 'quoted_amount')  double quotedAmount, @JsonKey(name: 'expires_at')  DateTime? expiresAt, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,) {final _that = this;
 switch (_that) {
 case _BookingSessionRequest() when $default != null:
-return $default(_that.id,_that.ventorId,_that.listenerId,_that.sessionId,_that.status,_that.durationMinutes,_that.scheduledAt,_that.isInstant,_that.quotedAmount,_that.expiresAt,_that.createdAt);case _:
+return $default(_that.id,_that.ventorId,_that.listenerId,_that.sessionId,_that.status,_that.durationMinutes,_that.scheduledAt,_that.timeMode,_that.quotedAmount,_that.expiresAt,_that.createdAt);case _:
   return null;
 
 }
@@ -2281,7 +2284,7 @@ return $default(_that.id,_that.ventorId,_that.listenerId,_that.sessionId,_that.s
 @JsonSerializable()
 
 class _BookingSessionRequest extends BookingSessionRequest {
-  const _BookingSessionRequest({required this.id, @JsonKey(name: 'ventor_id') required this.ventorId, @JsonKey(name: 'listener_id') this.listenerId, @JsonKey(name: 'session_id') this.sessionId, required this.status, @JsonKey(name: 'duration_minutes') required this.durationMinutes, @JsonKey(name: 'scheduled_at') this.scheduledAt, @JsonKey(name: 'is_instant') this.isInstant = false, @JsonKey(name: 'quoted_amount') this.quotedAmount = 0, @JsonKey(name: 'expires_at') this.expiresAt, @JsonKey(name: 'created_at') required this.createdAt}): super._();
+  const _BookingSessionRequest({required this.id, @JsonKey(name: 'ventor_id') required this.ventorId, @JsonKey(name: 'listener_id') this.listenerId, @JsonKey(name: 'session_id') this.sessionId, required this.status, @JsonKey(name: 'duration_minutes') required this.durationMinutes, @JsonKey(name: 'scheduled_at') this.scheduledAt, @JsonKey(name: 'time_mode') this.timeMode, @JsonKey(name: 'quoted_amount') this.quotedAmount = 0, @JsonKey(name: 'expires_at') this.expiresAt, @JsonKey(name: 'created_at') required this.createdAt}): super._();
   factory _BookingSessionRequest.fromJson(Map<String, dynamic> json) => _$BookingSessionRequestFromJson(json);
 
 @override final  String id;
@@ -2291,7 +2294,7 @@ class _BookingSessionRequest extends BookingSessionRequest {
 @override final  String status;
 @override@JsonKey(name: 'duration_minutes') final  int durationMinutes;
 @override@JsonKey(name: 'scheduled_at') final  DateTime? scheduledAt;
-@override@JsonKey(name: 'is_instant') final  bool isInstant;
+@override@JsonKey(name: 'time_mode') final  String? timeMode;
 @override@JsonKey(name: 'quoted_amount') final  double quotedAmount;
 @override@JsonKey(name: 'expires_at') final  DateTime? expiresAt;
 @override@JsonKey(name: 'created_at') final  DateTime createdAt;
@@ -2309,16 +2312,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingSessionRequest&&(identical(other.id, id) || other.id == id)&&(identical(other.ventorId, ventorId) || other.ventorId == ventorId)&&(identical(other.listenerId, listenerId) || other.listenerId == listenerId)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.status, status) || other.status == status)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.scheduledAt, scheduledAt) || other.scheduledAt == scheduledAt)&&(identical(other.isInstant, isInstant) || other.isInstant == isInstant)&&(identical(other.quotedAmount, quotedAmount) || other.quotedAmount == quotedAmount)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingSessionRequest&&(identical(other.id, id) || other.id == id)&&(identical(other.ventorId, ventorId) || other.ventorId == ventorId)&&(identical(other.listenerId, listenerId) || other.listenerId == listenerId)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.status, status) || other.status == status)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.scheduledAt, scheduledAt) || other.scheduledAt == scheduledAt)&&(identical(other.timeMode, timeMode) || other.timeMode == timeMode)&&(identical(other.quotedAmount, quotedAmount) || other.quotedAmount == quotedAmount)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,ventorId,listenerId,sessionId,status,durationMinutes,scheduledAt,isInstant,quotedAmount,expiresAt,createdAt);
+int get hashCode => Object.hash(runtimeType,id,ventorId,listenerId,sessionId,status,durationMinutes,scheduledAt,timeMode,quotedAmount,expiresAt,createdAt);
 
 @override
 String toString() {
-  return 'BookingSessionRequest(id: $id, ventorId: $ventorId, listenerId: $listenerId, sessionId: $sessionId, status: $status, durationMinutes: $durationMinutes, scheduledAt: $scheduledAt, isInstant: $isInstant, quotedAmount: $quotedAmount, expiresAt: $expiresAt, createdAt: $createdAt)';
+  return 'BookingSessionRequest(id: $id, ventorId: $ventorId, listenerId: $listenerId, sessionId: $sessionId, status: $status, durationMinutes: $durationMinutes, scheduledAt: $scheduledAt, timeMode: $timeMode, quotedAmount: $quotedAmount, expiresAt: $expiresAt, createdAt: $createdAt)';
 }
 
 
@@ -2329,7 +2332,7 @@ abstract mixin class _$BookingSessionRequestCopyWith<$Res> implements $BookingSe
   factory _$BookingSessionRequestCopyWith(_BookingSessionRequest value, $Res Function(_BookingSessionRequest) _then) = __$BookingSessionRequestCopyWithImpl;
 @override @useResult
 $Res call({
- String id,@JsonKey(name: 'ventor_id') String ventorId,@JsonKey(name: 'listener_id') String? listenerId,@JsonKey(name: 'session_id') String? sessionId, String status,@JsonKey(name: 'duration_minutes') int durationMinutes,@JsonKey(name: 'scheduled_at') DateTime? scheduledAt,@JsonKey(name: 'is_instant') bool isInstant,@JsonKey(name: 'quoted_amount') double quotedAmount,@JsonKey(name: 'expires_at') DateTime? expiresAt,@JsonKey(name: 'created_at') DateTime createdAt
+ String id,@JsonKey(name: 'ventor_id') String ventorId,@JsonKey(name: 'listener_id') String? listenerId,@JsonKey(name: 'session_id') String? sessionId, String status,@JsonKey(name: 'duration_minutes') int durationMinutes,@JsonKey(name: 'scheduled_at') DateTime? scheduledAt,@JsonKey(name: 'time_mode') String? timeMode,@JsonKey(name: 'quoted_amount') double quotedAmount,@JsonKey(name: 'expires_at') DateTime? expiresAt,@JsonKey(name: 'created_at') DateTime createdAt
 });
 
 
@@ -2346,7 +2349,7 @@ class __$BookingSessionRequestCopyWithImpl<$Res>
 
 /// Create a copy of BookingSessionRequest
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? ventorId = null,Object? listenerId = freezed,Object? sessionId = freezed,Object? status = null,Object? durationMinutes = null,Object? scheduledAt = freezed,Object? isInstant = null,Object? quotedAmount = null,Object? expiresAt = freezed,Object? createdAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? ventorId = null,Object? listenerId = freezed,Object? sessionId = freezed,Object? status = null,Object? durationMinutes = null,Object? scheduledAt = freezed,Object? timeMode = freezed,Object? quotedAmount = null,Object? expiresAt = freezed,Object? createdAt = null,}) {
   return _then(_BookingSessionRequest(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,ventorId: null == ventorId ? _self.ventorId : ventorId // ignore: cast_nullable_to_non_nullable
@@ -2355,8 +2358,8 @@ as String?,sessionId: freezed == sessionId ? _self.sessionId : sessionId // igno
 as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,durationMinutes: null == durationMinutes ? _self.durationMinutes : durationMinutes // ignore: cast_nullable_to_non_nullable
 as int,scheduledAt: freezed == scheduledAt ? _self.scheduledAt : scheduledAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,isInstant: null == isInstant ? _self.isInstant : isInstant // ignore: cast_nullable_to_non_nullable
-as bool,quotedAmount: null == quotedAmount ? _self.quotedAmount : quotedAmount // ignore: cast_nullable_to_non_nullable
+as DateTime?,timeMode: freezed == timeMode ? _self.timeMode : timeMode // ignore: cast_nullable_to_non_nullable
+as String?,quotedAmount: null == quotedAmount ? _self.quotedAmount : quotedAmount // ignore: cast_nullable_to_non_nullable
 as double,expiresAt: freezed == expiresAt ? _self.expiresAt : expiresAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,

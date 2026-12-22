@@ -52,6 +52,11 @@ _ListenerReviewDetail _$ListenerReviewDetailFromJson(
   ratingCount: (json['rating_count'] as num?)?.toInt() ?? 0,
   sessionCount: (json['session_count'] as num?)?.toInt() ?? 0,
   rejectionReason: json['rejection_reason'] as String?,
+  stepsToRefill:
+      (json['steps_to_refill'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const <String>[],
   reviewedAt: json['reviewed_at'] == null
       ? null
       : DateTime.parse(json['reviewed_at'] as String),
@@ -97,6 +102,7 @@ Map<String, dynamic> _$ListenerReviewDetailToJson(
   'rating_count': instance.ratingCount,
   'session_count': instance.sessionCount,
   'rejection_reason': instance.rejectionReason,
+  'steps_to_refill': instance.stepsToRefill,
   'reviewed_at': instance.reviewedAt?.toIso8601String(),
   'languages': instance.languages,
   'comfort_areas': instance.comfortAreas,
@@ -109,7 +115,8 @@ _IdentityVerification _$IdentityVerificationFromJson(
 ) => _IdentityVerification(
   id: json['id'] as String,
   listenerId: json['listener_id'] as String,
-  documentFrontUrl: json['document_front_url'] as String,
+  identityDocumentUrl: json['identity_document_url'] as String?,
+  documentFrontUrl: json['document_front_url'] as String?,
   documentBackUrl: json['document_back_url'] as String?,
   selfieUrl: json['selfie_url'] as String,
   status: json['status'] as String,
@@ -126,6 +133,7 @@ Map<String, dynamic> _$IdentityVerificationToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'listener_id': instance.listenerId,
+  'identity_document_url': instance.identityDocumentUrl,
   'document_front_url': instance.documentFrontUrl,
   'document_back_url': instance.documentBackUrl,
   'selfie_url': instance.selfieUrl,

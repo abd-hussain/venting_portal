@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:venting_portal/domain/entities/paginated_result.dart';
+import 'package:venting_portal/domain/entities/point_package.dart';
 import 'package:venting_portal/domain/entities/reward_offer.dart';
 import 'package:venting_portal/domain/entities/reward_trade.dart';
 import 'package:venting_portal/domain/enums/reward_enums.dart';
@@ -46,5 +47,37 @@ abstract interface class RewardsRepository {
   TaskEither<PortalApiException, PaginatedResult<RewardTrade>> listTrades({
     int page = 1,
     int pageSize = 20,
+  });
+
+  TaskEither<PortalApiException, PaginatedResult<PointPackage>> listPackages({
+    int page = 1,
+    int pageSize = 20,
+  });
+
+  TaskEither<PortalApiException, PointPackage> createPackage({
+    required String code,
+    required int points,
+    required double priceUsd,
+    int? bonusPercent,
+    int sortOrder = 0,
+    bool isActive = true,
+  });
+
+  TaskEither<PortalApiException, PointPackage> updatePackage({
+    required String packageId,
+    int? points,
+    double? priceUsd,
+    int? bonusPercent,
+    bool clearBonusPercent = false,
+    int? sortOrder,
+    bool? isActive,
+  });
+
+  TaskEither<PortalApiException, PaginatedResult<PointPurchase>> listPurchases({
+    int page = 1,
+    int pageSize = 20,
+    String? ventorId,
+    DateTime? from,
+    DateTime? to,
   });
 }

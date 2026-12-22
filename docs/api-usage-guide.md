@@ -135,7 +135,7 @@ Use these for **both** ventor and listener unless a screen is role-specific.
 
 | # | Endpoint | Screen / place | When |
 |---|----------|----------------|------|
-| **32** | `GET /v1/listeners/me/dashboard` | **Listener dashboard tab** | On open / refresh — aggregate: setup, impact, next session, online flag, reminder |
+| **32** | `GET /v1/listeners/me/dashboard` | **Listener dashboard tab** | On open / refresh — aggregate: setup, next session, online flag, reminder |
 | 29 | `GET /v1/listeners/me/setup-progress` | Dashboard setup checklist (if not enough from #32) | Show step statuses |
 | 30 | `POST /v1/listeners/me/setup/first-session-tutorial` | First-session tutorial | User acknowledges tutorial |
 | 31 | `PATCH /v1/listeners/me/online-status` | Dashboard online/available toggle | User goes online/offline |
@@ -290,7 +290,7 @@ Module ids: `art_of_listening`, `empathy`, `boundaries`, `difficult_situations`,
 | Prefer | Avoid |
 |--------|--------|
 | `#11` ventor home | Many separate calls for streak + upcoming + recent on first paint |
-| `#32` listener dashboard | Separate setup + impact + next session calls for first paint |
+| `#32` listener dashboard | Separate setup + next session calls for first paint |
 | `#40` with query filters | One endpoint per filter chip |
 | `#25` / `#10` PATCH partial | Re-uploading the whole profile for one field |
 | Multipart only for files | JSON for avatars/voice/ID when binary is required |

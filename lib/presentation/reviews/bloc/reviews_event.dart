@@ -22,7 +22,7 @@ sealed class ReviewsEvent with _$ReviewsEvent {
   const factory ReviewsEvent.rejectRequested({
     required String listenerId,
     required String reason,
-    @Default(false) bool needsMoreInfo,
+    required List<String> stepsToRefill,
   }) = _RejectRequested;
 
   const factory ReviewsEvent.identityDecideRequested({

@@ -25,7 +25,7 @@ abstract interface class ReviewsRepository {
   TaskEither<PortalApiException, ListenerReviewActionResult> reject({
     required String listenerId,
     required String reason,
-    bool needsMoreInfo = false,
+    required List<String> stepsToRefill,
   });
 
   TaskEither<PortalApiException, IdentityVerification> decideIdentity({

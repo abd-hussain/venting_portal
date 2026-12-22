@@ -43,6 +43,7 @@ abstract class CatalogsState with _$CatalogsState {
       return item.id.toLowerCase().contains(query) ||
           item.nameEn.toLowerCase().contains(query) ||
           item.nameAr.toLowerCase().contains(query) ||
+          (item.nameNative?.toLowerCase().contains(query) ?? false) ||
           (item.topicGroup?.toLowerCase().contains(query) ?? false);
     }).toList();
   }

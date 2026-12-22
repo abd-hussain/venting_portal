@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:venting_portal/domain/entities/point_package.dart';
 import 'package:venting_portal/domain/entities/reward_offer.dart';
 import 'package:venting_portal/domain/entities/reward_trade.dart';
 import 'package:venting_portal/domain/enums/process_status.dart';
@@ -19,6 +20,17 @@ abstract class RewardsState with _$RewardsState {
     @Default(0) int tradesTotal,
     @Default(1) int tradesPage,
     @Default(20) int tradesPageSize,
+    @Default(<PointPackage>[]) List<PointPackage> packages,
+    @Default(0) int packagesTotal,
+    @Default(1) int packagesPage,
+    @Default(20) int packagesPageSize,
+    @Default(<PointPurchase>[]) List<PointPurchase> purchases,
+    @Default(0) int purchasesTotal,
+    @Default(1) int purchasesPage,
+    @Default(20) int purchasesPageSize,
+    String? purchasesVentorId,
+    DateTime? purchasesFrom,
+    DateTime? purchasesTo,
     String? errorMessage,
     String? actionErrorMessage,
     String? successMessage,

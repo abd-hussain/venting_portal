@@ -35,7 +35,7 @@ class ReviewsBloc extends Bloc<ReviewsEvent, ReviewsState> {
           emit,
           listenerId: e.listenerId,
           reason: e.reason,
-          needsMoreInfo: e.needsMoreInfo,
+          stepsToRefill: e.stepsToRefill,
         ),
         identityDecideRequested: (e) => _decideIdentity(
           emit,
@@ -207,7 +207,7 @@ class ReviewsBloc extends Bloc<ReviewsEvent, ReviewsState> {
     Emitter<ReviewsState> emit, {
     required String listenerId,
     required String reason,
-    required bool needsMoreInfo,
+    required List<String> stepsToRefill,
   }) async {
     emit(
       state.copyWith(
@@ -221,7 +221,7 @@ class ReviewsBloc extends Bloc<ReviewsEvent, ReviewsState> {
         .reject(
           listenerId: listenerId,
           reason: reason,
-          needsMoreInfo: needsMoreInfo,
+          stepsToRefill: stepsToRefill,
         )
         .run();
 
@@ -239,9 +239,7 @@ class ReviewsBloc extends Bloc<ReviewsEvent, ReviewsState> {
         emit(
           state.copyWith(
             actionStatus: ProcessStatus.success,
-            successMessage: needsMoreInfo
-                ? 'Marked as needing more info.'
-                : 'Listener rejected.',
+            successMessage: 'Listener profile rejected.',
             selectedListener: null,
             identity: null,
           ),

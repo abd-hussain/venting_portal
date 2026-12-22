@@ -4,6 +4,53 @@ part 'dashboard_stats.freezed.dart';
 part 'dashboard_stats.g.dart';
 
 @freezed
+abstract class LifecycleCount with _$LifecycleCount {
+  const factory LifecycleCount({
+    @JsonKey(name: 'all_time') @Default(0) int allTime,
+    @JsonKey(name: 'this_month') @Default(0) int thisMonth,
+  }) = _LifecycleCount;
+
+  factory LifecycleCount.fromJson(Map<String, dynamic> json) =>
+      _$LifecycleCountFromJson(json);
+}
+
+@freezed
+abstract class LifecycleByRole with _$LifecycleByRole {
+  const factory LifecycleByRole({
+    LifecycleCount? ventor,
+    LifecycleCount? listener,
+  }) = _LifecycleByRole;
+
+  factory LifecycleByRole.fromJson(Map<String, dynamic> json) =>
+      _$LifecycleByRoleFromJson(json);
+}
+
+@freezed
+abstract class LifecycleMetric with _$LifecycleMetric {
+  const factory LifecycleMetric({
+    @JsonKey(name: 'all_time') @Default(0) int allTime,
+    @JsonKey(name: 'this_month') @Default(0) int thisMonth,
+    @JsonKey(name: 'by_role') LifecycleByRole? byRole,
+  }) = _LifecycleMetric;
+
+  factory LifecycleMetric.fromJson(Map<String, dynamic> json) =>
+      _$LifecycleMetricFromJson(json);
+}
+
+@freezed
+abstract class UserLifecycleStats with _$UserLifecycleStats {
+  const factory UserLifecycleStats({
+    required LifecycleMetric registrations,
+    @JsonKey(name: 'account_deletions')
+    required LifecycleMetric accountDeletions,
+    @JsonKey(name: 'net_this_month') @Default(0) int netThisMonth,
+  }) = _UserLifecycleStats;
+
+  factory UserLifecycleStats.fromJson(Map<String, dynamic> json) =>
+      _$UserLifecycleStatsFromJson(json);
+}
+
+@freezed
 abstract class OverviewStats with _$OverviewStats {
   const factory OverviewStats({
     @Default(0) int users,
@@ -11,6 +58,7 @@ abstract class OverviewStats with _$OverviewStats {
     @Default(0) double gmv,
     @JsonKey(name: 'pending_reviews') @Default(0) int pendingReviews,
     @JsonKey(name: 'open_reports') @Default(0) int openReports,
+    @JsonKey(name: 'user_lifecycle') UserLifecycleStats? userLifecycle,
   }) = _OverviewStats;
 
   factory OverviewStats.fromJson(Map<String, dynamic> json) =>

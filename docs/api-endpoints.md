@@ -438,7 +438,7 @@ Password rules (UI): min 8, 1 uppercase, 1 number.
 |--|--|
 | **Auth** | Bearer |
 | **Screen** | Listener dashboard (aggregate) |
-| **Response** | `{ display_name, setup_progress, impact: { sessions_today, minutes_today, chart: [{ label, value }] }, next_upcoming_session?, is_online, reminder? }` |
+| **Response** | `{ display_name, setup_progress, next_upcoming_session?, is_online, reminder? }` |
 
 ---
 

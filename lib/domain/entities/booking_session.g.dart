@@ -99,7 +99,8 @@ _BookingSession _$BookingSessionFromJson(
   callMode: json['call_mode'] as String?,
   speechLanguage: json['speech_language'] as String?,
   voiceChangeEnabled: json['voice_change_enabled'] as bool?,
-  isInstant: json['is_instant'] as bool?,
+  endedBy: json['ended_by'] as String?,
+  callChannelId: json['call_channel_id'] as String?,
   message: json['message'] as String?,
   chosenReason: json['chosen_reason'] as String?,
   tags: (json['tags'] as List<dynamic>?)?.map((e) => e as String).toList(),
@@ -139,7 +140,8 @@ Map<String, dynamic> _$BookingSessionToJson(_BookingSession instance) =>
       'call_mode': instance.callMode,
       'speech_language': instance.speechLanguage,
       'voice_change_enabled': instance.voiceChangeEnabled,
-      'is_instant': instance.isInstant,
+      'ended_by': instance.endedBy,
+      'call_channel_id': instance.callChannelId,
       'message': instance.message,
       'chosen_reason': instance.chosenReason,
       'tags': instance.tags,
@@ -209,7 +211,7 @@ _BookingSessionRequest _$BookingSessionRequestFromJson(
   scheduledAt: json['scheduled_at'] == null
       ? null
       : DateTime.parse(json['scheduled_at'] as String),
-  isInstant: json['is_instant'] as bool? ?? false,
+  timeMode: json['time_mode'] as String?,
   quotedAmount: (json['quoted_amount'] as num?)?.toDouble() ?? 0,
   expiresAt: json['expires_at'] == null
       ? null
@@ -227,7 +229,7 @@ Map<String, dynamic> _$BookingSessionRequestToJson(
   'status': instance.status,
   'duration_minutes': instance.durationMinutes,
   'scheduled_at': instance.scheduledAt?.toIso8601String(),
-  'is_instant': instance.isInstant,
+  'time_mode': instance.timeMode,
   'quoted_amount': instance.quotedAmount,
   'expires_at': instance.expiresAt?.toIso8601String(),
   'created_at': instance.createdAt.toIso8601String(),

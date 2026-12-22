@@ -64,6 +64,9 @@ abstract class ListenerReviewDetail with _$ListenerReviewDetail {
     @JsonKey(name: 'rating_count') @Default(0) int ratingCount,
     @JsonKey(name: 'session_count') @Default(0) int sessionCount,
     @JsonKey(name: 'rejection_reason') String? rejectionReason,
+    @JsonKey(name: 'steps_to_refill')
+    @Default(<String>[])
+    List<String> stepsToRefill,
     @JsonKey(name: 'reviewed_at') DateTime? reviewedAt,
     @Default(<String>[]) List<String> languages,
     @JsonKey(name: 'comfort_areas')
@@ -84,10 +87,13 @@ abstract class ListenerReviewDetail with _$ListenerReviewDetail {
 
 @freezed
 abstract class IdentityVerification with _$IdentityVerification {
+  const IdentityVerification._();
+
   const factory IdentityVerification({
     required String id,
     @JsonKey(name: 'listener_id') required String listenerId,
-    @JsonKey(name: 'document_front_url') required String documentFrontUrl,
+    @JsonKey(name: 'identity_document_url') String? identityDocumentUrl,
+    @JsonKey(name: 'document_front_url') String? documentFrontUrl,
     @JsonKey(name: 'document_back_url') String? documentBackUrl,
     @JsonKey(name: 'selfie_url') required String selfieUrl,
     required String status,
@@ -96,6 +102,12 @@ abstract class IdentityVerification with _$IdentityVerification {
     @JsonKey(name: 'reviewed_at') DateTime? reviewedAt,
     @JsonKey(name: 'created_at') required DateTime createdAt,
   }) = _IdentityVerification;
+
+  /// Prefer single ID photo; fall back to deprecated front URL.
+  String? get documentUrl =>
+      (identityDocumentUrl != null && identityDocumentUrl!.isNotEmpty)
+      ? identityDocumentUrl
+      : documentFrontUrl;
 
   factory IdentityVerification.fromJson(Map<String, dynamic> json) =>
       _$IdentityVerificationFromJson(json);

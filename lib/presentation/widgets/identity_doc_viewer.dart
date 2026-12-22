@@ -26,7 +26,7 @@ class IdentityDocViewer extends StatefulWidget {
   static Future<void> show({
     required BuildContext context,
     required String selfieUrl,
-    required String documentFrontUrl,
+    required String documentUrl,
     String? documentBackUrl,
     VoidCallback? onApprove,
     VoidCallback? onReject,
@@ -41,7 +41,7 @@ class IdentityDocViewer extends StatefulWidget {
           height: math.min(MediaQuery.sizeOf(context).height - 48, 720),
           child: IdentityDocViewer(
             selfieUrl: selfieUrl,
-            documentFrontUrl: documentFrontUrl,
+            documentFrontUrl: documentUrl,
             documentBackUrl: documentBackUrl,
             onApprove: onApprove == null
                 ? null

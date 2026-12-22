@@ -72,12 +72,12 @@ class RemoteReviewsRepository implements ReviewsRepository {
   TaskEither<PortalApiException, ListenerReviewActionResult> reject({
     required String listenerId,
     required String reason,
-    bool needsMoreInfo = false,
+    required List<String> stepsToRefill,
   }) {
     return TaskEither.tryCatch(() async {
       final response = await _dio.post<dynamic>(
         AdminApiEndpoints.listenerReject(listenerId),
-        data: {'reason': reason, 'needs_more_info': needsMoreInfo},
+        data: {'reason': reason, 'steps_to_refill': stepsToRefill},
       );
       return ListenerReviewActionResult.fromJson(
         ApiEnvelope.requireData(response),

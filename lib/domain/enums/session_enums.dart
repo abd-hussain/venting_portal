@@ -23,6 +23,50 @@ enum BookingSessionStatus {
   }
 }
 
+enum SessionTimeMode {
+  nearest('nearest', 'Nearest'),
+  scheduled('scheduled', 'Scheduled');
+
+  const SessionTimeMode(this.apiValue, this.label);
+
+  final String apiValue;
+  final String label;
+
+  static SessionTimeMode? fromApi(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+    for (final mode in SessionTimeMode.values) {
+      if (mode.apiValue == value) {
+        return mode;
+      }
+    }
+    return null;
+  }
+}
+
+enum SessionCallMode {
+  voice('voice', 'Voice'),
+  video('video', 'Video');
+
+  const SessionCallMode(this.apiValue, this.label);
+
+  final String apiValue;
+  final String label;
+
+  static SessionCallMode? fromApi(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+    for (final mode in SessionCallMode.values) {
+      if (mode.apiValue == value) {
+        return mode;
+      }
+    }
+    return null;
+  }
+}
+
 enum BookingSessionRequestStatus {
   pending('pending', 'Pending'),
   accepted('accepted', 'Accepted'),

@@ -140,7 +140,7 @@ return clearMessages(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function()?  refreshRequested,TResult Function( int page)?  pageChanged,TResult Function( String listenerId)?  openListenerRequested,TResult Function()?  clearSelectedListener,TResult Function( String listenerId)?  approveRequested,TResult Function( String listenerId,  String reason,  bool needsMoreInfo)?  rejectRequested,TResult Function( String verificationId,  IdentityDecision decision,  String? note)?  identityDecideRequested,TResult Function()?  clearMessages,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function()?  refreshRequested,TResult Function( int page)?  pageChanged,TResult Function( String listenerId)?  openListenerRequested,TResult Function()?  clearSelectedListener,TResult Function( String listenerId)?  approveRequested,TResult Function( String listenerId,  String reason,  List<String> stepsToRefill)?  rejectRequested,TResult Function( String verificationId,  IdentityDecision decision,  String? note)?  identityDecideRequested,TResult Function()?  clearMessages,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started();case _RefreshRequested() when refreshRequested != null:
@@ -149,7 +149,7 @@ return pageChanged(_that.page);case _OpenListenerRequested() when openListenerRe
 return openListenerRequested(_that.listenerId);case _ClearSelectedListener() when clearSelectedListener != null:
 return clearSelectedListener();case _ApproveRequested() when approveRequested != null:
 return approveRequested(_that.listenerId);case _RejectRequested() when rejectRequested != null:
-return rejectRequested(_that.listenerId,_that.reason,_that.needsMoreInfo);case _IdentityDecideRequested() when identityDecideRequested != null:
+return rejectRequested(_that.listenerId,_that.reason,_that.stepsToRefill);case _IdentityDecideRequested() when identityDecideRequested != null:
 return identityDecideRequested(_that.verificationId,_that.decision,_that.note);case _ClearMessages() when clearMessages != null:
 return clearMessages();case _:
   return orElse();
@@ -169,7 +169,7 @@ return clearMessages();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function()  refreshRequested,required TResult Function( int page)  pageChanged,required TResult Function( String listenerId)  openListenerRequested,required TResult Function()  clearSelectedListener,required TResult Function( String listenerId)  approveRequested,required TResult Function( String listenerId,  String reason,  bool needsMoreInfo)  rejectRequested,required TResult Function( String verificationId,  IdentityDecision decision,  String? note)  identityDecideRequested,required TResult Function()  clearMessages,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function()  refreshRequested,required TResult Function( int page)  pageChanged,required TResult Function( String listenerId)  openListenerRequested,required TResult Function()  clearSelectedListener,required TResult Function( String listenerId)  approveRequested,required TResult Function( String listenerId,  String reason,  List<String> stepsToRefill)  rejectRequested,required TResult Function( String verificationId,  IdentityDecision decision,  String? note)  identityDecideRequested,required TResult Function()  clearMessages,}) {final _that = this;
 switch (_that) {
 case _Started():
 return started();case _RefreshRequested():
@@ -178,7 +178,7 @@ return pageChanged(_that.page);case _OpenListenerRequested():
 return openListenerRequested(_that.listenerId);case _ClearSelectedListener():
 return clearSelectedListener();case _ApproveRequested():
 return approveRequested(_that.listenerId);case _RejectRequested():
-return rejectRequested(_that.listenerId,_that.reason,_that.needsMoreInfo);case _IdentityDecideRequested():
+return rejectRequested(_that.listenerId,_that.reason,_that.stepsToRefill);case _IdentityDecideRequested():
 return identityDecideRequested(_that.verificationId,_that.decision,_that.note);case _ClearMessages():
 return clearMessages();}
 }
@@ -194,7 +194,7 @@ return clearMessages();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function()?  refreshRequested,TResult? Function( int page)?  pageChanged,TResult? Function( String listenerId)?  openListenerRequested,TResult? Function()?  clearSelectedListener,TResult? Function( String listenerId)?  approveRequested,TResult? Function( String listenerId,  String reason,  bool needsMoreInfo)?  rejectRequested,TResult? Function( String verificationId,  IdentityDecision decision,  String? note)?  identityDecideRequested,TResult? Function()?  clearMessages,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function()?  refreshRequested,TResult? Function( int page)?  pageChanged,TResult? Function( String listenerId)?  openListenerRequested,TResult? Function()?  clearSelectedListener,TResult? Function( String listenerId)?  approveRequested,TResult? Function( String listenerId,  String reason,  List<String> stepsToRefill)?  rejectRequested,TResult? Function( String verificationId,  IdentityDecision decision,  String? note)?  identityDecideRequested,TResult? Function()?  clearMessages,}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started();case _RefreshRequested() when refreshRequested != null:
@@ -203,7 +203,7 @@ return pageChanged(_that.page);case _OpenListenerRequested() when openListenerRe
 return openListenerRequested(_that.listenerId);case _ClearSelectedListener() when clearSelectedListener != null:
 return clearSelectedListener();case _ApproveRequested() when approveRequested != null:
 return approveRequested(_that.listenerId);case _RejectRequested() when rejectRequested != null:
-return rejectRequested(_that.listenerId,_that.reason,_that.needsMoreInfo);case _IdentityDecideRequested() when identityDecideRequested != null:
+return rejectRequested(_that.listenerId,_that.reason,_that.stepsToRefill);case _IdentityDecideRequested() when identityDecideRequested != null:
 return identityDecideRequested(_that.verificationId,_that.decision,_that.note);case _ClearMessages() when clearMessages != null:
 return clearMessages();case _:
   return null;
@@ -511,12 +511,18 @@ as String,
 
 
 class _RejectRequested implements ReviewsEvent {
-  const _RejectRequested({required this.listenerId, required this.reason, this.needsMoreInfo = false});
+  const _RejectRequested({required this.listenerId, required this.reason, required final  List<String> stepsToRefill}): _stepsToRefill = stepsToRefill;
   
 
  final  String listenerId;
  final  String reason;
-@JsonKey() final  bool needsMoreInfo;
+ final  List<String> _stepsToRefill;
+ List<String> get stepsToRefill {
+  if (_stepsToRefill is EqualUnmodifiableListView) return _stepsToRefill;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_stepsToRefill);
+}
+
 
 /// Create a copy of ReviewsEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -528,16 +534,16 @@ _$RejectRequestedCopyWith<_RejectRequested> get copyWith => __$RejectRequestedCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RejectRequested&&(identical(other.listenerId, listenerId) || other.listenerId == listenerId)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.needsMoreInfo, needsMoreInfo) || other.needsMoreInfo == needsMoreInfo));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RejectRequested&&(identical(other.listenerId, listenerId) || other.listenerId == listenerId)&&(identical(other.reason, reason) || other.reason == reason)&&const DeepCollectionEquality().equals(other._stepsToRefill, _stepsToRefill));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,listenerId,reason,needsMoreInfo);
+int get hashCode => Object.hash(runtimeType,listenerId,reason,const DeepCollectionEquality().hash(_stepsToRefill));
 
 @override
 String toString() {
-  return 'ReviewsEvent.rejectRequested(listenerId: $listenerId, reason: $reason, needsMoreInfo: $needsMoreInfo)';
+  return 'ReviewsEvent.rejectRequested(listenerId: $listenerId, reason: $reason, stepsToRefill: $stepsToRefill)';
 }
 
 
@@ -548,7 +554,7 @@ abstract mixin class _$RejectRequestedCopyWith<$Res> implements $ReviewsEventCop
   factory _$RejectRequestedCopyWith(_RejectRequested value, $Res Function(_RejectRequested) _then) = __$RejectRequestedCopyWithImpl;
 @useResult
 $Res call({
- String listenerId, String reason, bool needsMoreInfo
+ String listenerId, String reason, List<String> stepsToRefill
 });
 
 
@@ -565,12 +571,12 @@ class __$RejectRequestedCopyWithImpl<$Res>
 
 /// Create a copy of ReviewsEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? listenerId = null,Object? reason = null,Object? needsMoreInfo = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? listenerId = null,Object? reason = null,Object? stepsToRefill = null,}) {
   return _then(_RejectRequested(
 listenerId: null == listenerId ? _self.listenerId : listenerId // ignore: cast_nullable_to_non_nullable
 as String,reason: null == reason ? _self.reason : reason // ignore: cast_nullable_to_non_nullable
-as String,needsMoreInfo: null == needsMoreInfo ? _self.needsMoreInfo : needsMoreInfo // ignore: cast_nullable_to_non_nullable
-as bool,
+as String,stepsToRefill: null == stepsToRefill ? _self._stepsToRefill : stepsToRefill // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 

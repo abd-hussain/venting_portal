@@ -40,6 +40,10 @@ abstract final class AdminApiEndpoints {
   static String rewardOfferById(String id) => '/v1/admin/reward-offers/$id';
   static const rewardTrades = '/v1/admin/reward-trades';
 
+  static const pointPackages = '/v1/admin/point-packages';
+  static String pointPackageById(String id) => '/v1/admin/point-packages/$id';
+  static const pointPurchases = '/v1/admin/point-purchases';
+
   static const promoCodes = '/v1/admin/promo-codes';
   static String promoCodeById(String id) => '/v1/admin/promo-codes/$id';
   static String promoCodeRedemptions(String id) =>

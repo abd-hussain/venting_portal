@@ -593,9 +593,9 @@ class _RequestsQueue extends StatelessWidget {
                         DataCell(Text(_money(request.quotedAmount))),
                         DataCell(
                           Text(
-                            request.isInstant
-                                ? 'Instant · ${request.durationMinutes}m'
-                                : 'Scheduled · ${request.durationMinutes}m',
+                            request.timeMode == null
+                                ? '${request.durationMinutes}m'
+                                : '${SessionTimeMode.fromApi(request.timeMode)?.label ?? request.timeMode} · ${request.durationMinutes}m',
                           ),
                         ),
                         DataCell(
@@ -757,6 +757,18 @@ class _SessionDetailSheet extends StatelessWidget {
                                   label: 'Cancelled',
                                   value: _formatDateTime(session.cancelledAt!),
                                 ),
+                              if (session.endedBy != null)
+                                _DetailRow(
+                                  label: 'Ended by',
+                                  value: session.endedBy!,
+                                ),
+                              if (session.callChannelId != null)
+                                _DetailRow(
+                                  label: 'Call channel',
+                                  value: session.callChannelId!,
+                                  mono: true,
+                                  copyable: true,
+                                ),
                               if (session.cancelReason != null &&
                                   session.cancelReason!.isNotEmpty)
                                 _DetailRow(
@@ -802,22 +814,25 @@ class _SessionDetailSheet extends StatelessWidget {
                               if (session.timeMode != null)
                                 _DetailRow(
                                   label: 'Time mode',
-                                  value: session.timeMode!,
+                                  value:
+                                      SessionTimeMode.fromApi(
+                                        session.timeMode,
+                                      )?.label ??
+                                      session.timeMode!,
                                 ),
                               if (session.callMode != null)
                                 _DetailRow(
                                   label: 'Call mode',
-                                  value: session.callMode!,
+                                  value:
+                                      SessionCallMode.fromApi(
+                                        session.callMode,
+                                      )?.label ??
+                                      session.callMode!,
                                 ),
                               if (session.speechLanguage != null)
                                 _DetailRow(
                                   label: 'Language',
                                   value: session.speechLanguage!,
-                                ),
-                              if (session.isInstant != null)
-                                _DetailRow(
-                                  label: 'Instant',
-                                  value: session.isInstant! ? 'Yes' : 'No',
                                 ),
                               if (session.voiceChangeEnabled != null)
                                 _DetailRow(
@@ -1126,11 +1141,10 @@ class _SessionOverviewHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final modeParts = <String>[
-      if (session.isInstant == true)
-        'Instant'
-      else if (session.isInstant == false)
-        'Scheduled',
-      if (session.callMode != null) session.callMode!,
+      if (session.timeMode != null)
+        SessionTimeMode.fromApi(session.timeMode)?.label ?? session.timeMode!,
+      if (session.callMode != null)
+        SessionCallMode.fromApi(session.callMode)?.label ?? session.callMode!,
       '${session.durationMinutes} min',
     ];
 

@@ -23,7 +23,15 @@ class CatalogsBloc extends Bloc<CatalogsEvent, CatalogsState> {
           nameEn: e.nameEn,
           nameAr: e.nameAr,
           isActive: e.isActive,
+          sortOrder: e.sortOrder,
           topicGroup: e.topicGroup,
+          nameNative: e.nameNative,
+          flagEmoji: e.flagEmoji,
+          flagUrl: e.flagUrl,
+          iconEmoji: e.iconEmoji,
+          iconUrl: e.iconUrl,
+          allowsCustomText: e.allowsCustomText,
+          audience: e.audience,
           imageBytes: e.imageBytes,
           imageFileName: e.imageFileName,
         ),
@@ -67,10 +75,10 @@ class CatalogsBloc extends Bloc<CatalogsEvent, CatalogsState> {
     emit(
       state.copyWith(
         status: ProcessStatus.success,
-        languages: languages.getOrElse((_) => const []),
-        comfortAreas: comfort.getOrElse((_) => const []),
-        lifeExperiences: experiences.getOrElse((_) => const []),
-        boundaries: boundaries.getOrElse((_) => const []),
+        languages: _sorted(languages.getOrElse((_) => const [])),
+        comfortAreas: _sorted(comfort.getOrElse((_) => const [])),
+        lifeExperiences: _sorted(experiences.getOrElse((_) => const [])),
+        boundaries: _sorted(boundaries.getOrElse((_) => const [])),
         errorMessage: null,
       ),
     );
@@ -83,7 +91,15 @@ class CatalogsBloc extends Bloc<CatalogsEvent, CatalogsState> {
     required String nameEn,
     required String nameAr,
     required bool isActive,
+    required int sortOrder,
     String? topicGroup,
+    String? nameNative,
+    String? flagEmoji,
+    String? flagUrl,
+    String? iconEmoji,
+    String? iconUrl,
+    bool? allowsCustomText,
+    String? audience,
     List<int>? imageBytes,
     String? imageFileName,
   }) async {
@@ -102,7 +118,15 @@ class CatalogsBloc extends Bloc<CatalogsEvent, CatalogsState> {
           nameEn: nameEn,
           nameAr: nameAr,
           isActive: isActive,
+          sortOrder: sortOrder,
           topicGroup: topicGroup,
+          nameNative: nameNative,
+          flagEmoji: flagEmoji,
+          flagUrl: flagUrl,
+          iconEmoji: iconEmoji,
+          iconUrl: iconUrl,
+          allowsCustomText: allowsCustomText,
+          audience: audience,
           imageBytes: imageBytes,
           imageFileName: imageFileName,
         )
@@ -162,9 +186,19 @@ class CatalogsBloc extends Bloc<CatalogsEvent, CatalogsState> {
       return current;
     }
     final exists = current.any((row) => row.id == item.id);
-    if (!exists) {
-      return [...current, item]..sort((a, b) => a.id.compareTo(b.id));
-    }
-    return current.map((row) => row.id == item.id ? item : row).toList();
+    final next = exists
+        ? current.map((row) => row.id == item.id ? item : row).toList()
+        : [...current, item];
+    return _sorted(next);
+  }
+
+  List<CatalogItem> _sorted(List<CatalogItem> items) {
+    return [...items]..sort((a, b) {
+      final byOrder = a.sortOrder.compareTo(b.sortOrder);
+      if (byOrder != 0) {
+        return byOrder;
+      }
+      return a.id.compareTo(b.id);
+    });
   }
 }

@@ -409,6 +409,11 @@ class _ReviewDetailSheet extends StatelessWidget {
                             label: 'Rejection reason',
                             value: listener.rejectionReason!,
                           ),
+                        if (listener.stepsToRefill.isNotEmpty)
+                          _DetailRow(
+                            label: 'Steps to refill',
+                            value: listener.stepsToRefill.join(', '),
+                          ),
                         if (listener.voiceIntroUrl != null) ...[
                           const SizedBox(height: 8),
                           Text(
@@ -463,13 +468,14 @@ class _ReviewDetailSheet extends StatelessWidget {
                             spacing: 12,
                             runSpacing: 12,
                             children: [
-                              _DocPreview(
-                                label: 'Document front',
-                                url: state.identity!.documentFrontUrl,
-                              ),
+                              if (state.identity!.documentUrl != null)
+                                _DocPreview(
+                                  label: 'ID document',
+                                  url: state.identity!.documentUrl!,
+                                ),
                               if (state.identity!.documentBackUrl != null)
                                 _DocPreview(
-                                  label: 'Document back',
+                                  label: 'Document back (legacy)',
                                   url: state.identity!.documentBackUrl!,
                                 ),
                               _DocPreview(
@@ -482,13 +488,13 @@ class _ReviewDetailSheet extends StatelessWidget {
                           Align(
                             alignment: Alignment.centerLeft,
                             child: FilledButton.tonalIcon(
-                              onPressed: isBusy
+                              onPressed:
+                                  isBusy || state.identity!.documentUrl == null
                                   ? null
                                   : () => IdentityDocViewer.show(
                                       context: context,
                                       selfieUrl: state.identity!.selfieUrl,
-                                      documentFrontUrl:
-                                          state.identity!.documentFrontUrl,
+                                      documentUrl: state.identity!.documentUrl!,
                                       documentBackUrl:
                                           state.identity!.documentBackUrl,
                                       onApprove: () =>
@@ -568,7 +574,7 @@ class _ReviewDetailSheet extends StatelessWidget {
       ReviewsEvent.rejectRequested(
         listenerId: listenerId,
         reason: result.reason,
-        needsMoreInfo: result.needsMoreInfo,
+        stepsToRefill: result.stepsToRefill,
       ),
     );
   }

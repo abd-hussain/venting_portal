@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CatalogItem {
 
- String get id;@JsonKey(name: 'name_en') String get nameEn;@JsonKey(name: 'name_ar') String get nameAr;@JsonKey(name: 'is_active') bool get isActive;@JsonKey(name: 'topic_group') String? get topicGroup;@JsonKey(name: 'image_url') String? get imageUrl;
+ String get id;@JsonKey(name: 'name_en') String get nameEn;@JsonKey(name: 'name_ar') String get nameAr;@JsonKey(name: 'is_active') bool get isActive;@JsonKey(name: 'topic_group') String? get topicGroup;@JsonKey(name: 'image_url') String? get imageUrl;@JsonKey(name: 'name_native') String? get nameNative;@JsonKey(name: 'flag_url') String? get flagUrl;@JsonKey(name: 'flag_emoji') String? get flagEmoji;@JsonKey(name: 'icon_emoji') String? get iconEmoji;@JsonKey(name: 'icon_url') String? get iconUrl;@JsonKey(name: 'sort_order') int get sortOrder;@JsonKey(name: 'allows_custom_text') bool get allowsCustomText; String? get audience;
 /// Create a copy of CatalogItem
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $CatalogItemCopyWith<CatalogItem> get copyWith => _$CatalogItemCopyWithImpl<Cata
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CatalogItem&&(identical(other.id, id) || other.id == id)&&(identical(other.nameEn, nameEn) || other.nameEn == nameEn)&&(identical(other.nameAr, nameAr) || other.nameAr == nameAr)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.topicGroup, topicGroup) || other.topicGroup == topicGroup)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CatalogItem&&(identical(other.id, id) || other.id == id)&&(identical(other.nameEn, nameEn) || other.nameEn == nameEn)&&(identical(other.nameAr, nameAr) || other.nameAr == nameAr)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.topicGroup, topicGroup) || other.topicGroup == topicGroup)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.nameNative, nameNative) || other.nameNative == nameNative)&&(identical(other.flagUrl, flagUrl) || other.flagUrl == flagUrl)&&(identical(other.flagEmoji, flagEmoji) || other.flagEmoji == flagEmoji)&&(identical(other.iconEmoji, iconEmoji) || other.iconEmoji == iconEmoji)&&(identical(other.iconUrl, iconUrl) || other.iconUrl == iconUrl)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&(identical(other.allowsCustomText, allowsCustomText) || other.allowsCustomText == allowsCustomText)&&(identical(other.audience, audience) || other.audience == audience));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,nameEn,nameAr,isActive,topicGroup,imageUrl);
+int get hashCode => Object.hash(runtimeType,id,nameEn,nameAr,isActive,topicGroup,imageUrl,nameNative,flagUrl,flagEmoji,iconEmoji,iconUrl,sortOrder,allowsCustomText,audience);
 
 @override
 String toString() {
-  return 'CatalogItem(id: $id, nameEn: $nameEn, nameAr: $nameAr, isActive: $isActive, topicGroup: $topicGroup, imageUrl: $imageUrl)';
+  return 'CatalogItem(id: $id, nameEn: $nameEn, nameAr: $nameAr, isActive: $isActive, topicGroup: $topicGroup, imageUrl: $imageUrl, nameNative: $nameNative, flagUrl: $flagUrl, flagEmoji: $flagEmoji, iconEmoji: $iconEmoji, iconUrl: $iconUrl, sortOrder: $sortOrder, allowsCustomText: $allowsCustomText, audience: $audience)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $CatalogItemCopyWith<$Res>  {
   factory $CatalogItemCopyWith(CatalogItem value, $Res Function(CatalogItem) _then) = _$CatalogItemCopyWithImpl;
 @useResult
 $Res call({
- String id,@JsonKey(name: 'name_en') String nameEn,@JsonKey(name: 'name_ar') String nameAr,@JsonKey(name: 'is_active') bool isActive,@JsonKey(name: 'topic_group') String? topicGroup,@JsonKey(name: 'image_url') String? imageUrl
+ String id,@JsonKey(name: 'name_en') String nameEn,@JsonKey(name: 'name_ar') String nameAr,@JsonKey(name: 'is_active') bool isActive,@JsonKey(name: 'topic_group') String? topicGroup,@JsonKey(name: 'image_url') String? imageUrl,@JsonKey(name: 'name_native') String? nameNative,@JsonKey(name: 'flag_url') String? flagUrl,@JsonKey(name: 'flag_emoji') String? flagEmoji,@JsonKey(name: 'icon_emoji') String? iconEmoji,@JsonKey(name: 'icon_url') String? iconUrl,@JsonKey(name: 'sort_order') int sortOrder,@JsonKey(name: 'allows_custom_text') bool allowsCustomText, String? audience
 });
 
 
@@ -65,7 +65,7 @@ class _$CatalogItemCopyWithImpl<$Res>
 
 /// Create a copy of CatalogItem
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? nameEn = null,Object? nameAr = null,Object? isActive = null,Object? topicGroup = freezed,Object? imageUrl = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? nameEn = null,Object? nameAr = null,Object? isActive = null,Object? topicGroup = freezed,Object? imageUrl = freezed,Object? nameNative = freezed,Object? flagUrl = freezed,Object? flagEmoji = freezed,Object? iconEmoji = freezed,Object? iconUrl = freezed,Object? sortOrder = null,Object? allowsCustomText = null,Object? audience = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,nameEn: null == nameEn ? _self.nameEn : nameEn // ignore: cast_nullable_to_non_nullable
@@ -73,6 +73,14 @@ as String,nameAr: null == nameAr ? _self.nameAr : nameAr // ignore: cast_nullabl
 as String,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
 as bool,topicGroup: freezed == topicGroup ? _self.topicGroup : topicGroup // ignore: cast_nullable_to_non_nullable
 as String?,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
+as String?,nameNative: freezed == nameNative ? _self.nameNative : nameNative // ignore: cast_nullable_to_non_nullable
+as String?,flagUrl: freezed == flagUrl ? _self.flagUrl : flagUrl // ignore: cast_nullable_to_non_nullable
+as String?,flagEmoji: freezed == flagEmoji ? _self.flagEmoji : flagEmoji // ignore: cast_nullable_to_non_nullable
+as String?,iconEmoji: freezed == iconEmoji ? _self.iconEmoji : iconEmoji // ignore: cast_nullable_to_non_nullable
+as String?,iconUrl: freezed == iconUrl ? _self.iconUrl : iconUrl // ignore: cast_nullable_to_non_nullable
+as String?,sortOrder: null == sortOrder ? _self.sortOrder : sortOrder // ignore: cast_nullable_to_non_nullable
+as int,allowsCustomText: null == allowsCustomText ? _self.allowsCustomText : allowsCustomText // ignore: cast_nullable_to_non_nullable
+as bool,audience: freezed == audience ? _self.audience : audience // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -158,10 +166,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'name_en')  String nameEn, @JsonKey(name: 'name_ar')  String nameAr, @JsonKey(name: 'is_active')  bool isActive, @JsonKey(name: 'topic_group')  String? topicGroup, @JsonKey(name: 'image_url')  String? imageUrl)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'name_en')  String nameEn, @JsonKey(name: 'name_ar')  String nameAr, @JsonKey(name: 'is_active')  bool isActive, @JsonKey(name: 'topic_group')  String? topicGroup, @JsonKey(name: 'image_url')  String? imageUrl, @JsonKey(name: 'name_native')  String? nameNative, @JsonKey(name: 'flag_url')  String? flagUrl, @JsonKey(name: 'flag_emoji')  String? flagEmoji, @JsonKey(name: 'icon_emoji')  String? iconEmoji, @JsonKey(name: 'icon_url')  String? iconUrl, @JsonKey(name: 'sort_order')  int sortOrder, @JsonKey(name: 'allows_custom_text')  bool allowsCustomText,  String? audience)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CatalogItem() when $default != null:
-return $default(_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGroup,_that.imageUrl);case _:
+return $default(_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGroup,_that.imageUrl,_that.nameNative,_that.flagUrl,_that.flagEmoji,_that.iconEmoji,_that.iconUrl,_that.sortOrder,_that.allowsCustomText,_that.audience);case _:
   return orElse();
 
 }
@@ -179,10 +187,10 @@ return $default(_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGro
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'name_en')  String nameEn, @JsonKey(name: 'name_ar')  String nameAr, @JsonKey(name: 'is_active')  bool isActive, @JsonKey(name: 'topic_group')  String? topicGroup, @JsonKey(name: 'image_url')  String? imageUrl)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'name_en')  String nameEn, @JsonKey(name: 'name_ar')  String nameAr, @JsonKey(name: 'is_active')  bool isActive, @JsonKey(name: 'topic_group')  String? topicGroup, @JsonKey(name: 'image_url')  String? imageUrl, @JsonKey(name: 'name_native')  String? nameNative, @JsonKey(name: 'flag_url')  String? flagUrl, @JsonKey(name: 'flag_emoji')  String? flagEmoji, @JsonKey(name: 'icon_emoji')  String? iconEmoji, @JsonKey(name: 'icon_url')  String? iconUrl, @JsonKey(name: 'sort_order')  int sortOrder, @JsonKey(name: 'allows_custom_text')  bool allowsCustomText,  String? audience)  $default,) {final _that = this;
 switch (_that) {
 case _CatalogItem():
-return $default(_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGroup,_that.imageUrl);case _:
+return $default(_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGroup,_that.imageUrl,_that.nameNative,_that.flagUrl,_that.flagEmoji,_that.iconEmoji,_that.iconUrl,_that.sortOrder,_that.allowsCustomText,_that.audience);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -199,10 +207,10 @@ return $default(_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGro
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'name_en')  String nameEn, @JsonKey(name: 'name_ar')  String nameAr, @JsonKey(name: 'is_active')  bool isActive, @JsonKey(name: 'topic_group')  String? topicGroup, @JsonKey(name: 'image_url')  String? imageUrl)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'name_en')  String nameEn, @JsonKey(name: 'name_ar')  String nameAr, @JsonKey(name: 'is_active')  bool isActive, @JsonKey(name: 'topic_group')  String? topicGroup, @JsonKey(name: 'image_url')  String? imageUrl, @JsonKey(name: 'name_native')  String? nameNative, @JsonKey(name: 'flag_url')  String? flagUrl, @JsonKey(name: 'flag_emoji')  String? flagEmoji, @JsonKey(name: 'icon_emoji')  String? iconEmoji, @JsonKey(name: 'icon_url')  String? iconUrl, @JsonKey(name: 'sort_order')  int sortOrder, @JsonKey(name: 'allows_custom_text')  bool allowsCustomText,  String? audience)?  $default,) {final _that = this;
 switch (_that) {
 case _CatalogItem() when $default != null:
-return $default(_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGroup,_that.imageUrl);case _:
+return $default(_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGroup,_that.imageUrl,_that.nameNative,_that.flagUrl,_that.flagEmoji,_that.iconEmoji,_that.iconUrl,_that.sortOrder,_that.allowsCustomText,_that.audience);case _:
   return null;
 
 }
@@ -214,7 +222,7 @@ return $default(_that.id,_that.nameEn,_that.nameAr,_that.isActive,_that.topicGro
 @JsonSerializable()
 
 class _CatalogItem extends CatalogItem {
-  const _CatalogItem({required this.id, @JsonKey(name: 'name_en') required this.nameEn, @JsonKey(name: 'name_ar') required this.nameAr, @JsonKey(name: 'is_active') this.isActive = true, @JsonKey(name: 'topic_group') this.topicGroup, @JsonKey(name: 'image_url') this.imageUrl}): super._();
+  const _CatalogItem({required this.id, @JsonKey(name: 'name_en') required this.nameEn, @JsonKey(name: 'name_ar') required this.nameAr, @JsonKey(name: 'is_active') this.isActive = true, @JsonKey(name: 'topic_group') this.topicGroup, @JsonKey(name: 'image_url') this.imageUrl, @JsonKey(name: 'name_native') this.nameNative, @JsonKey(name: 'flag_url') this.flagUrl, @JsonKey(name: 'flag_emoji') this.flagEmoji, @JsonKey(name: 'icon_emoji') this.iconEmoji, @JsonKey(name: 'icon_url') this.iconUrl, @JsonKey(name: 'sort_order') this.sortOrder = 0, @JsonKey(name: 'allows_custom_text') this.allowsCustomText = false, this.audience}): super._();
   factory _CatalogItem.fromJson(Map<String, dynamic> json) => _$CatalogItemFromJson(json);
 
 @override final  String id;
@@ -223,6 +231,14 @@ class _CatalogItem extends CatalogItem {
 @override@JsonKey(name: 'is_active') final  bool isActive;
 @override@JsonKey(name: 'topic_group') final  String? topicGroup;
 @override@JsonKey(name: 'image_url') final  String? imageUrl;
+@override@JsonKey(name: 'name_native') final  String? nameNative;
+@override@JsonKey(name: 'flag_url') final  String? flagUrl;
+@override@JsonKey(name: 'flag_emoji') final  String? flagEmoji;
+@override@JsonKey(name: 'icon_emoji') final  String? iconEmoji;
+@override@JsonKey(name: 'icon_url') final  String? iconUrl;
+@override@JsonKey(name: 'sort_order') final  int sortOrder;
+@override@JsonKey(name: 'allows_custom_text') final  bool allowsCustomText;
+@override final  String? audience;
 
 /// Create a copy of CatalogItem
 /// with the given fields replaced by the non-null parameter values.
@@ -237,16 +253,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CatalogItem&&(identical(other.id, id) || other.id == id)&&(identical(other.nameEn, nameEn) || other.nameEn == nameEn)&&(identical(other.nameAr, nameAr) || other.nameAr == nameAr)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.topicGroup, topicGroup) || other.topicGroup == topicGroup)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CatalogItem&&(identical(other.id, id) || other.id == id)&&(identical(other.nameEn, nameEn) || other.nameEn == nameEn)&&(identical(other.nameAr, nameAr) || other.nameAr == nameAr)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.topicGroup, topicGroup) || other.topicGroup == topicGroup)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.nameNative, nameNative) || other.nameNative == nameNative)&&(identical(other.flagUrl, flagUrl) || other.flagUrl == flagUrl)&&(identical(other.flagEmoji, flagEmoji) || other.flagEmoji == flagEmoji)&&(identical(other.iconEmoji, iconEmoji) || other.iconEmoji == iconEmoji)&&(identical(other.iconUrl, iconUrl) || other.iconUrl == iconUrl)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&(identical(other.allowsCustomText, allowsCustomText) || other.allowsCustomText == allowsCustomText)&&(identical(other.audience, audience) || other.audience == audience));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,nameEn,nameAr,isActive,topicGroup,imageUrl);
+int get hashCode => Object.hash(runtimeType,id,nameEn,nameAr,isActive,topicGroup,imageUrl,nameNative,flagUrl,flagEmoji,iconEmoji,iconUrl,sortOrder,allowsCustomText,audience);
 
 @override
 String toString() {
-  return 'CatalogItem(id: $id, nameEn: $nameEn, nameAr: $nameAr, isActive: $isActive, topicGroup: $topicGroup, imageUrl: $imageUrl)';
+  return 'CatalogItem(id: $id, nameEn: $nameEn, nameAr: $nameAr, isActive: $isActive, topicGroup: $topicGroup, imageUrl: $imageUrl, nameNative: $nameNative, flagUrl: $flagUrl, flagEmoji: $flagEmoji, iconEmoji: $iconEmoji, iconUrl: $iconUrl, sortOrder: $sortOrder, allowsCustomText: $allowsCustomText, audience: $audience)';
 }
 
 
@@ -257,7 +273,7 @@ abstract mixin class _$CatalogItemCopyWith<$Res> implements $CatalogItemCopyWith
   factory _$CatalogItemCopyWith(_CatalogItem value, $Res Function(_CatalogItem) _then) = __$CatalogItemCopyWithImpl;
 @override @useResult
 $Res call({
- String id,@JsonKey(name: 'name_en') String nameEn,@JsonKey(name: 'name_ar') String nameAr,@JsonKey(name: 'is_active') bool isActive,@JsonKey(name: 'topic_group') String? topicGroup,@JsonKey(name: 'image_url') String? imageUrl
+ String id,@JsonKey(name: 'name_en') String nameEn,@JsonKey(name: 'name_ar') String nameAr,@JsonKey(name: 'is_active') bool isActive,@JsonKey(name: 'topic_group') String? topicGroup,@JsonKey(name: 'image_url') String? imageUrl,@JsonKey(name: 'name_native') String? nameNative,@JsonKey(name: 'flag_url') String? flagUrl,@JsonKey(name: 'flag_emoji') String? flagEmoji,@JsonKey(name: 'icon_emoji') String? iconEmoji,@JsonKey(name: 'icon_url') String? iconUrl,@JsonKey(name: 'sort_order') int sortOrder,@JsonKey(name: 'allows_custom_text') bool allowsCustomText, String? audience
 });
 
 
@@ -274,7 +290,7 @@ class __$CatalogItemCopyWithImpl<$Res>
 
 /// Create a copy of CatalogItem
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? nameEn = null,Object? nameAr = null,Object? isActive = null,Object? topicGroup = freezed,Object? imageUrl = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? nameEn = null,Object? nameAr = null,Object? isActive = null,Object? topicGroup = freezed,Object? imageUrl = freezed,Object? nameNative = freezed,Object? flagUrl = freezed,Object? flagEmoji = freezed,Object? iconEmoji = freezed,Object? iconUrl = freezed,Object? sortOrder = null,Object? allowsCustomText = null,Object? audience = freezed,}) {
   return _then(_CatalogItem(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,nameEn: null == nameEn ? _self.nameEn : nameEn // ignore: cast_nullable_to_non_nullable
@@ -282,6 +298,14 @@ as String,nameAr: null == nameAr ? _self.nameAr : nameAr // ignore: cast_nullabl
 as String,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
 as bool,topicGroup: freezed == topicGroup ? _self.topicGroup : topicGroup // ignore: cast_nullable_to_non_nullable
 as String?,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
+as String?,nameNative: freezed == nameNative ? _self.nameNative : nameNative // ignore: cast_nullable_to_non_nullable
+as String?,flagUrl: freezed == flagUrl ? _self.flagUrl : flagUrl // ignore: cast_nullable_to_non_nullable
+as String?,flagEmoji: freezed == flagEmoji ? _self.flagEmoji : flagEmoji // ignore: cast_nullable_to_non_nullable
+as String?,iconEmoji: freezed == iconEmoji ? _self.iconEmoji : iconEmoji // ignore: cast_nullable_to_non_nullable
+as String?,iconUrl: freezed == iconUrl ? _self.iconUrl : iconUrl // ignore: cast_nullable_to_non_nullable
+as String?,sortOrder: null == sortOrder ? _self.sortOrder : sortOrder // ignore: cast_nullable_to_non_nullable
+as int,allowsCustomText: null == allowsCustomText ? _self.allowsCustomText : allowsCustomText // ignore: cast_nullable_to_non_nullable
+as bool,audience: freezed == audience ? _self.audience : audience // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

@@ -50,7 +50,7 @@ abstract final class PortalNavItems {
       selectedIcon: Icons.dashboard,
       group: PortalNavGroup.operations,
       anyOfPermissions: [AdminPermissions.analyticsRead],
-      subtitle: 'KPIs, charts, and alerts queue',
+      subtitle: 'KPIs including registrations vs account deletions',
     ),
     PortalNavItem(
       route: AppRoutes.reviews,
@@ -59,7 +59,7 @@ abstract final class PortalNavItems {
       selectedIcon: Icons.how_to_reg,
       group: PortalNavGroup.operations,
       anyOfPermissions: [AdminPermissions.listenersApprove],
-      subtitle: 'Approve or reject listener profiles & identity docs',
+      subtitle: 'Approve or reject whole listener profiles',
     ),
     PortalNavItem(
       route: AppRoutes.users,
@@ -80,7 +80,7 @@ abstract final class PortalNavItems {
         AdminPermissions.sessionsWrite,
         AdminPermissions.usersRead,
       ],
-      subtitle: 'Inspect bookings, cancel, and refund edge cases',
+      subtitle: 'Nearest / scheduled bookings, cancel, and refund',
     ),
     PortalNavItem(
       route: AppRoutes.reports,
@@ -113,7 +113,8 @@ abstract final class PortalNavItems {
         AdminPermissions.catalogsWrite,
         AdminPermissions.usersRead,
       ],
-      subtitle: 'Languages, comfort areas, experiences, boundaries',
+      subtitle:
+          'Languages (flags), comfort/interests (icons), experiences, boundaries',
     ),
     PortalNavItem(
       route: AppRoutes.rewards,
@@ -125,7 +126,7 @@ abstract final class PortalNavItems {
         AdminPermissions.rewardsWrite,
         AdminPermissions.usersRead,
       ],
-      subtitle: 'Reward offers for the mobile rewards tab',
+      subtitle: 'Reward offers, point packages, and purchase audit',
     ),
     PortalNavItem(
       route: AppRoutes.promos,
@@ -152,25 +153,13 @@ abstract final class PortalNavItems {
       subtitle: 'Listener training modules and progress',
     ),
     PortalNavItem(
-      route: AppRoutes.achievements,
-      label: 'Achievements',
-      icon: Icons.emoji_events_outlined,
-      selectedIcon: Icons.emoji_events,
-      group: PortalNavGroup.content,
-      anyOfPermissions: [
-        AdminPermissions.catalogsWrite,
-        AdminPermissions.usersRead,
-      ],
-      subtitle: 'Ventor achievement catalog',
-    ),
-    PortalNavItem(
       route: AppRoutes.cmsPages,
       label: 'CMS pages',
       icon: Icons.article_outlined,
       selectedIcon: Icons.article,
       group: PortalNavGroup.content,
       anyOfPermissions: [AdminPermissions.cmsWrite, AdminPermissions.usersRead],
-      subtitle: 'Help, legal, and marketing content',
+      subtitle: 'Optional CMS content (legal/help are static HTML)',
     ),
     PortalNavItem(
       route: AppRoutes.cmsBanners,

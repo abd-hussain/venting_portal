@@ -219,7 +219,17 @@ class _CatalogsView extends StatelessWidget {
       );
     }
 
-    final showTopic = state.selectedType == CatalogType.comfortAreas;
+    final type = state.selectedType;
+    final showImage = type != CatalogType.lifeExperiences;
+    final showNative = type == CatalogType.languages;
+    final showEmoji =
+        type == CatalogType.languages ||
+        type == CatalogType.comfortAreas ||
+        type == CatalogType.boundaries;
+    final showTopic = type == CatalogType.comfortAreas;
+    final showAudience = type == CatalogType.comfortAreas;
+    final showCustomText =
+        type == CatalogType.comfortAreas || type == CatalogType.boundaries;
 
     return Card(
       margin: EdgeInsets.zero,
@@ -234,11 +244,16 @@ class _CatalogsView extends StatelessWidget {
                   AppColors.primarySoft.withValues(alpha: 0.4),
                 ),
                 columns: [
-                  const DataColumn(label: Text('Image')),
+                  if (showImage) const DataColumn(label: Text('Image')),
+                  if (showEmoji) const DataColumn(label: Text('Emoji')),
                   const DataColumn(label: Text('ID')),
                   const DataColumn(label: Text('English')),
+                  if (showNative) const DataColumn(label: Text('Native')),
                   const DataColumn(label: Text('Arabic')),
                   if (showTopic) const DataColumn(label: Text('Topic group')),
+                  if (showAudience) const DataColumn(label: Text('Audience')),
+                  if (showCustomText) const DataColumn(label: Text('Custom')),
+                  const DataColumn(label: Text('Sort')),
                   const DataColumn(label: Text('Status')),
                   if (canWrite) const DataColumn(label: Text('Actions')),
                 ],
@@ -246,7 +261,14 @@ class _CatalogsView extends StatelessWidget {
                   for (final item in items)
                     DataRow(
                       cells: [
-                        DataCell(_CatalogImageCell(item: item)),
+                        if (showImage) DataCell(_CatalogImageCell(item: item)),
+                        if (showEmoji)
+                          DataCell(
+                            Text(
+                              item.displayEmoji ?? '—',
+                              style: const TextStyle(fontSize: 18),
+                            ),
+                          ),
                         DataCell(
                           SelectableText(
                             item.id,
@@ -254,10 +276,15 @@ class _CatalogsView extends StatelessWidget {
                           ),
                         ),
                         DataCell(Text(item.nameEn)),
+                        if (showNative) DataCell(Text(item.nameNative ?? '—')),
                         DataCell(
                           Text(item.nameAr, textDirection: TextDirection.rtl),
                         ),
                         if (showTopic) DataCell(Text(item.topicGroup ?? '—')),
+                        if (showAudience) DataCell(Text(item.audience ?? '—')),
+                        if (showCustomText)
+                          DataCell(Text(item.allowsCustomText ? 'Yes' : 'No')),
+                        DataCell(Text('${item.sortOrder}')),
                         DataCell(_StatusChip(active: item.isActive)),
                         if (canWrite)
                           DataCell(
@@ -312,7 +339,15 @@ class _CatalogsView extends StatelessWidget {
         nameEn: result.nameEn,
         nameAr: result.nameAr,
         isActive: result.isActive,
+        sortOrder: result.sortOrder,
         topicGroup: result.topicGroup,
+        nameNative: result.nameNative,
+        flagEmoji: result.flagEmoji,
+        flagUrl: result.flagUrl,
+        iconEmoji: result.iconEmoji,
+        iconUrl: result.iconUrl,
+        allowsCustomText: result.allowsCustomText,
+        audience: result.audience,
         imageBytes: result.imageBytes,
         imageFileName: result.imageFileName,
       ),
@@ -327,40 +362,53 @@ class _CatalogImageCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!item.hasImage) {
-      return Tooltip(
-        message: 'Missing image',
-        child: Container(
+    final url = item.displayImageUrl;
+    if (url != null && url.trim().isNotEmpty) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(6),
+        child: Image.network(
+          url,
           width: 40,
           height: 40,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: AppColors.error.withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(6),
-            border: Border.all(color: AppColors.error.withValues(alpha: 0.4)),
-          ),
-          child: const Icon(
-            Icons.warning_amber,
-            size: 18,
-            color: AppColors.error,
-          ),
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) =>
+              _emojiOrMissing(item.displayEmoji),
         ),
       );
     }
 
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(6),
-      child: Image.network(
-        item.imageUrl!,
+    return _emojiOrMissing(item.displayEmoji);
+  }
+
+  Widget _emojiOrMissing(String? emoji) {
+    if (emoji != null && emoji.trim().isNotEmpty) {
+      return Container(
         width: 40,
         height: 40,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) => Container(
-          width: 40,
-          height: 40,
-          alignment: Alignment.center,
-          color: AppColors.border,
-          child: const Icon(Icons.broken_image_outlined, size: 18),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: AppColors.border.withValues(alpha: 0.35),
+          borderRadius: BorderRadius.circular(6),
+        ),
+        child: Text(emoji, style: const TextStyle(fontSize: 20)),
+      );
+    }
+
+    return Tooltip(
+      message: 'Missing image',
+      child: Container(
+        width: 40,
+        height: 40,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: AppColors.error.withValues(alpha: 0.12),
+          borderRadius: BorderRadius.circular(6),
+          border: Border.all(color: AppColors.error.withValues(alpha: 0.4)),
+        ),
+        child: const Icon(
+          Icons.warning_amber,
+          size: 18,
+          color: AppColors.error,
         ),
       ),
     );

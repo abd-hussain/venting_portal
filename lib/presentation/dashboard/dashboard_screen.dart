@@ -333,7 +333,34 @@ class _KpiGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lifecycle = overview.userLifecycle;
     final cards = [
+      if (lifecycle != null) ...[
+        _KpiCard(
+          label: 'Registrations',
+          value: '${lifecycle.registrations.allTime}',
+          subtitle: 'This month: ${lifecycle.registrations.thisMonth}',
+          icon: Icons.person_add_alt_1_outlined,
+        ),
+        _KpiCard(
+          label: 'Account deletions',
+          value: '${lifecycle.accountDeletions.allTime}',
+          subtitle: 'This month: ${lifecycle.accountDeletions.thisMonth}',
+          icon: Icons.person_off_outlined,
+          accent: lifecycle.accountDeletions.thisMonth > 0
+              ? AppColors.error
+              : null,
+        ),
+        _KpiCard(
+          label: 'Net growth (month)',
+          value: '${lifecycle.netThisMonth}',
+          subtitle: 'Registrations − deletions',
+          icon: Icons.trending_up,
+          accent: lifecycle.netThisMonth >= 0
+              ? AppColors.success
+              : AppColors.error,
+        ),
+      ],
       _KpiCard(
         label: 'Users',
         value: '${overview.users}',
@@ -367,7 +394,7 @@ class _KpiGrid extends StatelessWidget {
       builder: (context, constraints) {
         final width = constraints.maxWidth;
         final crossAxisCount = width >= 1100
-            ? 5
+            ? 4
             : width >= 800
             ? 3
             : width >= 520
@@ -379,7 +406,7 @@ class _KpiGrid extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           mainAxisSpacing: 12,
           crossAxisSpacing: 12,
-          childAspectRatio: 2.2,
+          childAspectRatio: lifecycle != null ? 2.0 : 2.2,
           children: cards,
         );
       },
@@ -392,12 +419,14 @@ class _KpiCard extends StatelessWidget {
     required this.label,
     required this.value,
     required this.icon,
+    this.subtitle,
     this.accent,
   });
 
   final String label;
   final String value;
   final IconData icon;
+  final String? subtitle;
   final Color? accent;
 
   @override
@@ -436,6 +465,13 @@ class _KpiCard extends StatelessWidget {
                       fontWeight: FontWeight.w700,
                     ),
                   ),
+                  if (subtitle != null)
+                    Text(
+                      subtitle!,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
                 ],
               ),
             ),

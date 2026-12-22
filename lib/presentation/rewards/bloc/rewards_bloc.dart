@@ -23,6 +23,25 @@ class RewardsBloc extends Bloc<RewardsEvent, RewardsState> {
           emit(state.copyWith(tradesPage: e.page));
           await _loadTrades(emit);
         },
+        packagesPageChanged: (e) async {
+          emit(state.copyWith(packagesPage: e.page));
+          await _loadPackages(emit);
+        },
+        purchasesPageChanged: (e) async {
+          emit(state.copyWith(purchasesPage: e.page));
+          await _loadPurchases(emit);
+        },
+        purchasesFilterChanged: (e) async {
+          emit(
+            state.copyWith(
+              purchasesVentorId: e.ventorId,
+              purchasesFrom: e.from,
+              purchasesTo: e.to,
+              purchasesPage: 1,
+            ),
+          );
+          await _loadPurchases(emit);
+        },
         createOfferRequested: (e) => _createOffer(
           emit,
           code: e.code,
@@ -51,6 +70,25 @@ class RewardsBloc extends Bloc<RewardsEvent, RewardsState> {
           expiresAt: e.expiresAt,
           clearExpiresAt: e.clearExpiresAt,
         ),
+        createPackageRequested: (e) => _createPackage(
+          emit,
+          code: e.code,
+          points: e.points,
+          priceUsd: e.priceUsd,
+          bonusPercent: e.bonusPercent,
+          sortOrder: e.sortOrder,
+          isActive: e.isActive,
+        ),
+        updatePackageRequested: (e) => _updatePackage(
+          emit,
+          packageId: e.packageId,
+          points: e.points,
+          priceUsd: e.priceUsd,
+          bonusPercent: e.bonusPercent,
+          clearBonusPercent: e.clearBonusPercent,
+          sortOrder: e.sortOrder,
+          isActive: e.isActive,
+        ),
         clearMessages: (_) async => emit(
           state.copyWith(successMessage: null, actionErrorMessage: null),
         ),
@@ -61,10 +99,15 @@ class RewardsBloc extends Bloc<RewardsEvent, RewardsState> {
   final RewardsRepository _repository;
 
   Future<void> _loadCurrentTab(Emitter<RewardsState> emit) async {
-    if (state.tabIndex == 0) {
-      await _loadOffers(emit);
-    } else {
-      await _loadTrades(emit);
+    switch (state.tabIndex) {
+      case 1:
+        await _loadPackages(emit);
+      case 2:
+        await _loadTrades(emit);
+      case 3:
+        await _loadPurchases(emit);
+      default:
+        await _loadOffers(emit);
     }
   }
 
@@ -147,6 +190,91 @@ class RewardsBloc extends Bloc<RewardsEvent, RewardsState> {
             tradesTotal: page.total,
             tradesPage: page.page,
             tradesPageSize: page.pageSize,
+            errorMessage: null,
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _loadPackages(Emitter<RewardsState> emit) async {
+    emit(
+      state.copyWith(
+        status: ProcessStatus.loading,
+        errorMessage: null,
+        successMessage: null,
+        actionErrorMessage: null,
+      ),
+    );
+
+    final result = await _repository
+        .listPackages(
+          page: state.packagesPage,
+          pageSize: state.packagesPageSize,
+        )
+        .run();
+
+    result.fold(
+      (error) {
+        emit(
+          state.copyWith(
+            status: ProcessStatus.error,
+            errorMessage: error.message,
+          ),
+        );
+      },
+      (page) {
+        emit(
+          state.copyWith(
+            status: ProcessStatus.success,
+            packages: page.items,
+            packagesTotal: page.total,
+            packagesPage: page.page,
+            packagesPageSize: page.pageSize,
+            errorMessage: null,
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _loadPurchases(Emitter<RewardsState> emit) async {
+    emit(
+      state.copyWith(
+        status: ProcessStatus.loading,
+        errorMessage: null,
+        successMessage: null,
+        actionErrorMessage: null,
+      ),
+    );
+
+    final result = await _repository
+        .listPurchases(
+          page: state.purchasesPage,
+          pageSize: state.purchasesPageSize,
+          ventorId: state.purchasesVentorId,
+          from: state.purchasesFrom,
+          to: state.purchasesTo,
+        )
+        .run();
+
+    result.fold(
+      (error) {
+        emit(
+          state.copyWith(
+            status: ProcessStatus.error,
+            errorMessage: error.message,
+          ),
+        );
+      },
+      (page) {
+        emit(
+          state.copyWith(
+            status: ProcessStatus.success,
+            purchases: page.items,
+            purchasesTotal: page.total,
+            purchasesPage: page.page,
+            purchasesPageSize: page.pageSize,
             errorMessage: null,
           ),
         );
@@ -273,6 +401,107 @@ class RewardsBloc extends Bloc<RewardsEvent, RewardsState> {
           ),
         );
         await _loadOffers(emit);
+      },
+    );
+  }
+
+  Future<void> _createPackage(
+    Emitter<RewardsState> emit, {
+    required String code,
+    required int points,
+    required double priceUsd,
+    int? bonusPercent,
+    required int sortOrder,
+    required bool isActive,
+  }) async {
+    emit(
+      state.copyWith(
+        actionStatus: ProcessStatus.loading,
+        actionErrorMessage: null,
+        successMessage: null,
+      ),
+    );
+
+    final result = await _repository
+        .createPackage(
+          code: code,
+          points: points,
+          priceUsd: priceUsd,
+          bonusPercent: bonusPercent,
+          sortOrder: sortOrder,
+          isActive: isActive,
+        )
+        .run();
+
+    await result.fold(
+      (error) async {
+        emit(
+          state.copyWith(
+            actionStatus: ProcessStatus.error,
+            actionErrorMessage: error.message,
+          ),
+        );
+      },
+      (_) async {
+        emit(
+          state.copyWith(
+            actionStatus: ProcessStatus.success,
+            successMessage: 'Point package created.',
+            packagesPage: 1,
+          ),
+        );
+        await _loadPackages(emit);
+      },
+    );
+  }
+
+  Future<void> _updatePackage(
+    Emitter<RewardsState> emit, {
+    required String packageId,
+    required int points,
+    required double priceUsd,
+    int? bonusPercent,
+    bool clearBonusPercent = false,
+    required int sortOrder,
+    required bool isActive,
+  }) async {
+    emit(
+      state.copyWith(
+        actionStatus: ProcessStatus.loading,
+        actionErrorMessage: null,
+        successMessage: null,
+      ),
+    );
+
+    final result = await _repository
+        .updatePackage(
+          packageId: packageId,
+          points: points,
+          priceUsd: priceUsd,
+          bonusPercent: bonusPercent,
+          clearBonusPercent: clearBonusPercent,
+          sortOrder: sortOrder,
+          isActive: isActive,
+        )
+        .run();
+
+    await result.fold(
+      (error) async {
+        emit(
+          state.copyWith(
+            actionStatus: ProcessStatus.error,
+            actionErrorMessage: error.message,
+          ),
+        );
+      },
+      (_) async {
+        emit(
+          state.copyWith(
+            actionStatus: ProcessStatus.success,
+            successMessage: 'Point package updated.',
+          ),
+        );
+        await _loadPackages(emit);
       },
     );
   }

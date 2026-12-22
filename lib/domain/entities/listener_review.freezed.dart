@@ -296,7 +296,7 @@ as DateTime,
 /// @nodoc
 mixin _$ListenerReviewDetail {
 
- String get id; String get email;@JsonKey(name: 'full_name') String get fullName;@JsonKey(name: 'avatar_url') String? get avatarUrl; String? get country;@JsonKey(name: 'profile_status') String get profileStatus;@JsonKey(name: 'submitted_at') DateTime get submittedAt;@JsonKey(name: 'phone_e164') String? get phoneE164;@JsonKey(name: 'date_of_birth') String? get dateOfBirth; String? get city; String? get gender;@JsonKey(name: 'about_me') String? get aboutMe; String? get bio;@JsonKey(name: 'voice_intro_url') String? get voiceIntroUrl;@JsonKey(name: 'voice_intro_seconds') int? get voiceIntroSeconds;@JsonKey(name: 'is_verified') bool get isVerified;@JsonKey(name: 'rate_per_minute') double get ratePerMinute; double get rating;@JsonKey(name: 'rating_count') int get ratingCount;@JsonKey(name: 'session_count') int get sessionCount;@JsonKey(name: 'rejection_reason') String? get rejectionReason;@JsonKey(name: 'reviewed_at') DateTime? get reviewedAt; List<String> get languages;@JsonKey(name: 'comfort_areas') List<String> get comfortAreas;@JsonKey(name: 'life_experiences', fromJson: _lifeExperiencesFromJson) List<Map<String, dynamic>> get lifeExperiences; List<String> get boundaries;
+ String get id; String get email;@JsonKey(name: 'full_name') String get fullName;@JsonKey(name: 'avatar_url') String? get avatarUrl; String? get country;@JsonKey(name: 'profile_status') String get profileStatus;@JsonKey(name: 'submitted_at') DateTime get submittedAt;@JsonKey(name: 'phone_e164') String? get phoneE164;@JsonKey(name: 'date_of_birth') String? get dateOfBirth; String? get city; String? get gender;@JsonKey(name: 'about_me') String? get aboutMe; String? get bio;@JsonKey(name: 'voice_intro_url') String? get voiceIntroUrl;@JsonKey(name: 'voice_intro_seconds') int? get voiceIntroSeconds;@JsonKey(name: 'is_verified') bool get isVerified;@JsonKey(name: 'rate_per_minute') double get ratePerMinute; double get rating;@JsonKey(name: 'rating_count') int get ratingCount;@JsonKey(name: 'session_count') int get sessionCount;@JsonKey(name: 'rejection_reason') String? get rejectionReason;@JsonKey(name: 'steps_to_refill') List<String> get stepsToRefill;@JsonKey(name: 'reviewed_at') DateTime? get reviewedAt; List<String> get languages;@JsonKey(name: 'comfort_areas') List<String> get comfortAreas;@JsonKey(name: 'life_experiences', fromJson: _lifeExperiencesFromJson) List<Map<String, dynamic>> get lifeExperiences; List<String> get boundaries;
 /// Create a copy of ListenerReviewDetail
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -309,16 +309,16 @@ $ListenerReviewDetailCopyWith<ListenerReviewDetail> get copyWith => _$ListenerRe
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListenerReviewDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.email, email) || other.email == email)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.country, country) || other.country == country)&&(identical(other.profileStatus, profileStatus) || other.profileStatus == profileStatus)&&(identical(other.submittedAt, submittedAt) || other.submittedAt == submittedAt)&&(identical(other.phoneE164, phoneE164) || other.phoneE164 == phoneE164)&&(identical(other.dateOfBirth, dateOfBirth) || other.dateOfBirth == dateOfBirth)&&(identical(other.city, city) || other.city == city)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.aboutMe, aboutMe) || other.aboutMe == aboutMe)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.voiceIntroUrl, voiceIntroUrl) || other.voiceIntroUrl == voiceIntroUrl)&&(identical(other.voiceIntroSeconds, voiceIntroSeconds) || other.voiceIntroSeconds == voiceIntroSeconds)&&(identical(other.isVerified, isVerified) || other.isVerified == isVerified)&&(identical(other.ratePerMinute, ratePerMinute) || other.ratePerMinute == ratePerMinute)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.ratingCount, ratingCount) || other.ratingCount == ratingCount)&&(identical(other.sessionCount, sessionCount) || other.sessionCount == sessionCount)&&(identical(other.rejectionReason, rejectionReason) || other.rejectionReason == rejectionReason)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&const DeepCollectionEquality().equals(other.languages, languages)&&const DeepCollectionEquality().equals(other.comfortAreas, comfortAreas)&&const DeepCollectionEquality().equals(other.lifeExperiences, lifeExperiences)&&const DeepCollectionEquality().equals(other.boundaries, boundaries));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListenerReviewDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.email, email) || other.email == email)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.country, country) || other.country == country)&&(identical(other.profileStatus, profileStatus) || other.profileStatus == profileStatus)&&(identical(other.submittedAt, submittedAt) || other.submittedAt == submittedAt)&&(identical(other.phoneE164, phoneE164) || other.phoneE164 == phoneE164)&&(identical(other.dateOfBirth, dateOfBirth) || other.dateOfBirth == dateOfBirth)&&(identical(other.city, city) || other.city == city)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.aboutMe, aboutMe) || other.aboutMe == aboutMe)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.voiceIntroUrl, voiceIntroUrl) || other.voiceIntroUrl == voiceIntroUrl)&&(identical(other.voiceIntroSeconds, voiceIntroSeconds) || other.voiceIntroSeconds == voiceIntroSeconds)&&(identical(other.isVerified, isVerified) || other.isVerified == isVerified)&&(identical(other.ratePerMinute, ratePerMinute) || other.ratePerMinute == ratePerMinute)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.ratingCount, ratingCount) || other.ratingCount == ratingCount)&&(identical(other.sessionCount, sessionCount) || other.sessionCount == sessionCount)&&(identical(other.rejectionReason, rejectionReason) || other.rejectionReason == rejectionReason)&&const DeepCollectionEquality().equals(other.stepsToRefill, stepsToRefill)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&const DeepCollectionEquality().equals(other.languages, languages)&&const DeepCollectionEquality().equals(other.comfortAreas, comfortAreas)&&const DeepCollectionEquality().equals(other.lifeExperiences, lifeExperiences)&&const DeepCollectionEquality().equals(other.boundaries, boundaries));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,email,fullName,avatarUrl,country,profileStatus,submittedAt,phoneE164,dateOfBirth,city,gender,aboutMe,bio,voiceIntroUrl,voiceIntroSeconds,isVerified,ratePerMinute,rating,ratingCount,sessionCount,rejectionReason,reviewedAt,const DeepCollectionEquality().hash(languages),const DeepCollectionEquality().hash(comfortAreas),const DeepCollectionEquality().hash(lifeExperiences),const DeepCollectionEquality().hash(boundaries)]);
+int get hashCode => Object.hashAll([runtimeType,id,email,fullName,avatarUrl,country,profileStatus,submittedAt,phoneE164,dateOfBirth,city,gender,aboutMe,bio,voiceIntroUrl,voiceIntroSeconds,isVerified,ratePerMinute,rating,ratingCount,sessionCount,rejectionReason,const DeepCollectionEquality().hash(stepsToRefill),reviewedAt,const DeepCollectionEquality().hash(languages),const DeepCollectionEquality().hash(comfortAreas),const DeepCollectionEquality().hash(lifeExperiences),const DeepCollectionEquality().hash(boundaries)]);
 
 @override
 String toString() {
-  return 'ListenerReviewDetail(id: $id, email: $email, fullName: $fullName, avatarUrl: $avatarUrl, country: $country, profileStatus: $profileStatus, submittedAt: $submittedAt, phoneE164: $phoneE164, dateOfBirth: $dateOfBirth, city: $city, gender: $gender, aboutMe: $aboutMe, bio: $bio, voiceIntroUrl: $voiceIntroUrl, voiceIntroSeconds: $voiceIntroSeconds, isVerified: $isVerified, ratePerMinute: $ratePerMinute, rating: $rating, ratingCount: $ratingCount, sessionCount: $sessionCount, rejectionReason: $rejectionReason, reviewedAt: $reviewedAt, languages: $languages, comfortAreas: $comfortAreas, lifeExperiences: $lifeExperiences, boundaries: $boundaries)';
+  return 'ListenerReviewDetail(id: $id, email: $email, fullName: $fullName, avatarUrl: $avatarUrl, country: $country, profileStatus: $profileStatus, submittedAt: $submittedAt, phoneE164: $phoneE164, dateOfBirth: $dateOfBirth, city: $city, gender: $gender, aboutMe: $aboutMe, bio: $bio, voiceIntroUrl: $voiceIntroUrl, voiceIntroSeconds: $voiceIntroSeconds, isVerified: $isVerified, ratePerMinute: $ratePerMinute, rating: $rating, ratingCount: $ratingCount, sessionCount: $sessionCount, rejectionReason: $rejectionReason, stepsToRefill: $stepsToRefill, reviewedAt: $reviewedAt, languages: $languages, comfortAreas: $comfortAreas, lifeExperiences: $lifeExperiences, boundaries: $boundaries)';
 }
 
 
@@ -329,7 +329,7 @@ abstract mixin class $ListenerReviewDetailCopyWith<$Res>  {
   factory $ListenerReviewDetailCopyWith(ListenerReviewDetail value, $Res Function(ListenerReviewDetail) _then) = _$ListenerReviewDetailCopyWithImpl;
 @useResult
 $Res call({
- String id, String email,@JsonKey(name: 'full_name') String fullName,@JsonKey(name: 'avatar_url') String? avatarUrl, String? country,@JsonKey(name: 'profile_status') String profileStatus,@JsonKey(name: 'submitted_at') DateTime submittedAt,@JsonKey(name: 'phone_e164') String? phoneE164,@JsonKey(name: 'date_of_birth') String? dateOfBirth, String? city, String? gender,@JsonKey(name: 'about_me') String? aboutMe, String? bio,@JsonKey(name: 'voice_intro_url') String? voiceIntroUrl,@JsonKey(name: 'voice_intro_seconds') int? voiceIntroSeconds,@JsonKey(name: 'is_verified') bool isVerified,@JsonKey(name: 'rate_per_minute') double ratePerMinute, double rating,@JsonKey(name: 'rating_count') int ratingCount,@JsonKey(name: 'session_count') int sessionCount,@JsonKey(name: 'rejection_reason') String? rejectionReason,@JsonKey(name: 'reviewed_at') DateTime? reviewedAt, List<String> languages,@JsonKey(name: 'comfort_areas') List<String> comfortAreas,@JsonKey(name: 'life_experiences', fromJson: _lifeExperiencesFromJson) List<Map<String, dynamic>> lifeExperiences, List<String> boundaries
+ String id, String email,@JsonKey(name: 'full_name') String fullName,@JsonKey(name: 'avatar_url') String? avatarUrl, String? country,@JsonKey(name: 'profile_status') String profileStatus,@JsonKey(name: 'submitted_at') DateTime submittedAt,@JsonKey(name: 'phone_e164') String? phoneE164,@JsonKey(name: 'date_of_birth') String? dateOfBirth, String? city, String? gender,@JsonKey(name: 'about_me') String? aboutMe, String? bio,@JsonKey(name: 'voice_intro_url') String? voiceIntroUrl,@JsonKey(name: 'voice_intro_seconds') int? voiceIntroSeconds,@JsonKey(name: 'is_verified') bool isVerified,@JsonKey(name: 'rate_per_minute') double ratePerMinute, double rating,@JsonKey(name: 'rating_count') int ratingCount,@JsonKey(name: 'session_count') int sessionCount,@JsonKey(name: 'rejection_reason') String? rejectionReason,@JsonKey(name: 'steps_to_refill') List<String> stepsToRefill,@JsonKey(name: 'reviewed_at') DateTime? reviewedAt, List<String> languages,@JsonKey(name: 'comfort_areas') List<String> comfortAreas,@JsonKey(name: 'life_experiences', fromJson: _lifeExperiencesFromJson) List<Map<String, dynamic>> lifeExperiences, List<String> boundaries
 });
 
 
@@ -346,7 +346,7 @@ class _$ListenerReviewDetailCopyWithImpl<$Res>
 
 /// Create a copy of ListenerReviewDetail
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? email = null,Object? fullName = null,Object? avatarUrl = freezed,Object? country = freezed,Object? profileStatus = null,Object? submittedAt = null,Object? phoneE164 = freezed,Object? dateOfBirth = freezed,Object? city = freezed,Object? gender = freezed,Object? aboutMe = freezed,Object? bio = freezed,Object? voiceIntroUrl = freezed,Object? voiceIntroSeconds = freezed,Object? isVerified = null,Object? ratePerMinute = null,Object? rating = null,Object? ratingCount = null,Object? sessionCount = null,Object? rejectionReason = freezed,Object? reviewedAt = freezed,Object? languages = null,Object? comfortAreas = null,Object? lifeExperiences = null,Object? boundaries = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? email = null,Object? fullName = null,Object? avatarUrl = freezed,Object? country = freezed,Object? profileStatus = null,Object? submittedAt = null,Object? phoneE164 = freezed,Object? dateOfBirth = freezed,Object? city = freezed,Object? gender = freezed,Object? aboutMe = freezed,Object? bio = freezed,Object? voiceIntroUrl = freezed,Object? voiceIntroSeconds = freezed,Object? isVerified = null,Object? ratePerMinute = null,Object? rating = null,Object? ratingCount = null,Object? sessionCount = null,Object? rejectionReason = freezed,Object? stepsToRefill = null,Object? reviewedAt = freezed,Object? languages = null,Object? comfortAreas = null,Object? lifeExperiences = null,Object? boundaries = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
@@ -369,7 +369,8 @@ as double,rating: null == rating ? _self.rating : rating // ignore: cast_nullabl
 as double,ratingCount: null == ratingCount ? _self.ratingCount : ratingCount // ignore: cast_nullable_to_non_nullable
 as int,sessionCount: null == sessionCount ? _self.sessionCount : sessionCount // ignore: cast_nullable_to_non_nullable
 as int,rejectionReason: freezed == rejectionReason ? _self.rejectionReason : rejectionReason // ignore: cast_nullable_to_non_nullable
-as String?,reviewedAt: freezed == reviewedAt ? _self.reviewedAt : reviewedAt // ignore: cast_nullable_to_non_nullable
+as String?,stepsToRefill: null == stepsToRefill ? _self.stepsToRefill : stepsToRefill // ignore: cast_nullable_to_non_nullable
+as List<String>,reviewedAt: freezed == reviewedAt ? _self.reviewedAt : reviewedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,languages: null == languages ? _self.languages : languages // ignore: cast_nullable_to_non_nullable
 as List<String>,comfortAreas: null == comfortAreas ? _self.comfortAreas : comfortAreas // ignore: cast_nullable_to_non_nullable
 as List<String>,lifeExperiences: null == lifeExperiences ? _self.lifeExperiences : lifeExperiences // ignore: cast_nullable_to_non_nullable
@@ -459,10 +460,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String email, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'avatar_url')  String? avatarUrl,  String? country, @JsonKey(name: 'profile_status')  String profileStatus, @JsonKey(name: 'submitted_at')  DateTime submittedAt, @JsonKey(name: 'phone_e164')  String? phoneE164, @JsonKey(name: 'date_of_birth')  String? dateOfBirth,  String? city,  String? gender, @JsonKey(name: 'about_me')  String? aboutMe,  String? bio, @JsonKey(name: 'voice_intro_url')  String? voiceIntroUrl, @JsonKey(name: 'voice_intro_seconds')  int? voiceIntroSeconds, @JsonKey(name: 'is_verified')  bool isVerified, @JsonKey(name: 'rate_per_minute')  double ratePerMinute,  double rating, @JsonKey(name: 'rating_count')  int ratingCount, @JsonKey(name: 'session_count')  int sessionCount, @JsonKey(name: 'rejection_reason')  String? rejectionReason, @JsonKey(name: 'reviewed_at')  DateTime? reviewedAt,  List<String> languages, @JsonKey(name: 'comfort_areas')  List<String> comfortAreas, @JsonKey(name: 'life_experiences', fromJson: _lifeExperiencesFromJson)  List<Map<String, dynamic>> lifeExperiences,  List<String> boundaries)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String email, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'avatar_url')  String? avatarUrl,  String? country, @JsonKey(name: 'profile_status')  String profileStatus, @JsonKey(name: 'submitted_at')  DateTime submittedAt, @JsonKey(name: 'phone_e164')  String? phoneE164, @JsonKey(name: 'date_of_birth')  String? dateOfBirth,  String? city,  String? gender, @JsonKey(name: 'about_me')  String? aboutMe,  String? bio, @JsonKey(name: 'voice_intro_url')  String? voiceIntroUrl, @JsonKey(name: 'voice_intro_seconds')  int? voiceIntroSeconds, @JsonKey(name: 'is_verified')  bool isVerified, @JsonKey(name: 'rate_per_minute')  double ratePerMinute,  double rating, @JsonKey(name: 'rating_count')  int ratingCount, @JsonKey(name: 'session_count')  int sessionCount, @JsonKey(name: 'rejection_reason')  String? rejectionReason, @JsonKey(name: 'steps_to_refill')  List<String> stepsToRefill, @JsonKey(name: 'reviewed_at')  DateTime? reviewedAt,  List<String> languages, @JsonKey(name: 'comfort_areas')  List<String> comfortAreas, @JsonKey(name: 'life_experiences', fromJson: _lifeExperiencesFromJson)  List<Map<String, dynamic>> lifeExperiences,  List<String> boundaries)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ListenerReviewDetail() when $default != null:
-return $default(_that.id,_that.email,_that.fullName,_that.avatarUrl,_that.country,_that.profileStatus,_that.submittedAt,_that.phoneE164,_that.dateOfBirth,_that.city,_that.gender,_that.aboutMe,_that.bio,_that.voiceIntroUrl,_that.voiceIntroSeconds,_that.isVerified,_that.ratePerMinute,_that.rating,_that.ratingCount,_that.sessionCount,_that.rejectionReason,_that.reviewedAt,_that.languages,_that.comfortAreas,_that.lifeExperiences,_that.boundaries);case _:
+return $default(_that.id,_that.email,_that.fullName,_that.avatarUrl,_that.country,_that.profileStatus,_that.submittedAt,_that.phoneE164,_that.dateOfBirth,_that.city,_that.gender,_that.aboutMe,_that.bio,_that.voiceIntroUrl,_that.voiceIntroSeconds,_that.isVerified,_that.ratePerMinute,_that.rating,_that.ratingCount,_that.sessionCount,_that.rejectionReason,_that.stepsToRefill,_that.reviewedAt,_that.languages,_that.comfortAreas,_that.lifeExperiences,_that.boundaries);case _:
   return orElse();
 
 }
@@ -480,10 +481,10 @@ return $default(_that.id,_that.email,_that.fullName,_that.avatarUrl,_that.countr
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String email, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'avatar_url')  String? avatarUrl,  String? country, @JsonKey(name: 'profile_status')  String profileStatus, @JsonKey(name: 'submitted_at')  DateTime submittedAt, @JsonKey(name: 'phone_e164')  String? phoneE164, @JsonKey(name: 'date_of_birth')  String? dateOfBirth,  String? city,  String? gender, @JsonKey(name: 'about_me')  String? aboutMe,  String? bio, @JsonKey(name: 'voice_intro_url')  String? voiceIntroUrl, @JsonKey(name: 'voice_intro_seconds')  int? voiceIntroSeconds, @JsonKey(name: 'is_verified')  bool isVerified, @JsonKey(name: 'rate_per_minute')  double ratePerMinute,  double rating, @JsonKey(name: 'rating_count')  int ratingCount, @JsonKey(name: 'session_count')  int sessionCount, @JsonKey(name: 'rejection_reason')  String? rejectionReason, @JsonKey(name: 'reviewed_at')  DateTime? reviewedAt,  List<String> languages, @JsonKey(name: 'comfort_areas')  List<String> comfortAreas, @JsonKey(name: 'life_experiences', fromJson: _lifeExperiencesFromJson)  List<Map<String, dynamic>> lifeExperiences,  List<String> boundaries)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String email, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'avatar_url')  String? avatarUrl,  String? country, @JsonKey(name: 'profile_status')  String profileStatus, @JsonKey(name: 'submitted_at')  DateTime submittedAt, @JsonKey(name: 'phone_e164')  String? phoneE164, @JsonKey(name: 'date_of_birth')  String? dateOfBirth,  String? city,  String? gender, @JsonKey(name: 'about_me')  String? aboutMe,  String? bio, @JsonKey(name: 'voice_intro_url')  String? voiceIntroUrl, @JsonKey(name: 'voice_intro_seconds')  int? voiceIntroSeconds, @JsonKey(name: 'is_verified')  bool isVerified, @JsonKey(name: 'rate_per_minute')  double ratePerMinute,  double rating, @JsonKey(name: 'rating_count')  int ratingCount, @JsonKey(name: 'session_count')  int sessionCount, @JsonKey(name: 'rejection_reason')  String? rejectionReason, @JsonKey(name: 'steps_to_refill')  List<String> stepsToRefill, @JsonKey(name: 'reviewed_at')  DateTime? reviewedAt,  List<String> languages, @JsonKey(name: 'comfort_areas')  List<String> comfortAreas, @JsonKey(name: 'life_experiences', fromJson: _lifeExperiencesFromJson)  List<Map<String, dynamic>> lifeExperiences,  List<String> boundaries)  $default,) {final _that = this;
 switch (_that) {
 case _ListenerReviewDetail():
-return $default(_that.id,_that.email,_that.fullName,_that.avatarUrl,_that.country,_that.profileStatus,_that.submittedAt,_that.phoneE164,_that.dateOfBirth,_that.city,_that.gender,_that.aboutMe,_that.bio,_that.voiceIntroUrl,_that.voiceIntroSeconds,_that.isVerified,_that.ratePerMinute,_that.rating,_that.ratingCount,_that.sessionCount,_that.rejectionReason,_that.reviewedAt,_that.languages,_that.comfortAreas,_that.lifeExperiences,_that.boundaries);case _:
+return $default(_that.id,_that.email,_that.fullName,_that.avatarUrl,_that.country,_that.profileStatus,_that.submittedAt,_that.phoneE164,_that.dateOfBirth,_that.city,_that.gender,_that.aboutMe,_that.bio,_that.voiceIntroUrl,_that.voiceIntroSeconds,_that.isVerified,_that.ratePerMinute,_that.rating,_that.ratingCount,_that.sessionCount,_that.rejectionReason,_that.stepsToRefill,_that.reviewedAt,_that.languages,_that.comfortAreas,_that.lifeExperiences,_that.boundaries);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -500,10 +501,10 @@ return $default(_that.id,_that.email,_that.fullName,_that.avatarUrl,_that.countr
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String email, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'avatar_url')  String? avatarUrl,  String? country, @JsonKey(name: 'profile_status')  String profileStatus, @JsonKey(name: 'submitted_at')  DateTime submittedAt, @JsonKey(name: 'phone_e164')  String? phoneE164, @JsonKey(name: 'date_of_birth')  String? dateOfBirth,  String? city,  String? gender, @JsonKey(name: 'about_me')  String? aboutMe,  String? bio, @JsonKey(name: 'voice_intro_url')  String? voiceIntroUrl, @JsonKey(name: 'voice_intro_seconds')  int? voiceIntroSeconds, @JsonKey(name: 'is_verified')  bool isVerified, @JsonKey(name: 'rate_per_minute')  double ratePerMinute,  double rating, @JsonKey(name: 'rating_count')  int ratingCount, @JsonKey(name: 'session_count')  int sessionCount, @JsonKey(name: 'rejection_reason')  String? rejectionReason, @JsonKey(name: 'reviewed_at')  DateTime? reviewedAt,  List<String> languages, @JsonKey(name: 'comfort_areas')  List<String> comfortAreas, @JsonKey(name: 'life_experiences', fromJson: _lifeExperiencesFromJson)  List<Map<String, dynamic>> lifeExperiences,  List<String> boundaries)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String email, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'avatar_url')  String? avatarUrl,  String? country, @JsonKey(name: 'profile_status')  String profileStatus, @JsonKey(name: 'submitted_at')  DateTime submittedAt, @JsonKey(name: 'phone_e164')  String? phoneE164, @JsonKey(name: 'date_of_birth')  String? dateOfBirth,  String? city,  String? gender, @JsonKey(name: 'about_me')  String? aboutMe,  String? bio, @JsonKey(name: 'voice_intro_url')  String? voiceIntroUrl, @JsonKey(name: 'voice_intro_seconds')  int? voiceIntroSeconds, @JsonKey(name: 'is_verified')  bool isVerified, @JsonKey(name: 'rate_per_minute')  double ratePerMinute,  double rating, @JsonKey(name: 'rating_count')  int ratingCount, @JsonKey(name: 'session_count')  int sessionCount, @JsonKey(name: 'rejection_reason')  String? rejectionReason, @JsonKey(name: 'steps_to_refill')  List<String> stepsToRefill, @JsonKey(name: 'reviewed_at')  DateTime? reviewedAt,  List<String> languages, @JsonKey(name: 'comfort_areas')  List<String> comfortAreas, @JsonKey(name: 'life_experiences', fromJson: _lifeExperiencesFromJson)  List<Map<String, dynamic>> lifeExperiences,  List<String> boundaries)?  $default,) {final _that = this;
 switch (_that) {
 case _ListenerReviewDetail() when $default != null:
-return $default(_that.id,_that.email,_that.fullName,_that.avatarUrl,_that.country,_that.profileStatus,_that.submittedAt,_that.phoneE164,_that.dateOfBirth,_that.city,_that.gender,_that.aboutMe,_that.bio,_that.voiceIntroUrl,_that.voiceIntroSeconds,_that.isVerified,_that.ratePerMinute,_that.rating,_that.ratingCount,_that.sessionCount,_that.rejectionReason,_that.reviewedAt,_that.languages,_that.comfortAreas,_that.lifeExperiences,_that.boundaries);case _:
+return $default(_that.id,_that.email,_that.fullName,_that.avatarUrl,_that.country,_that.profileStatus,_that.submittedAt,_that.phoneE164,_that.dateOfBirth,_that.city,_that.gender,_that.aboutMe,_that.bio,_that.voiceIntroUrl,_that.voiceIntroSeconds,_that.isVerified,_that.ratePerMinute,_that.rating,_that.ratingCount,_that.sessionCount,_that.rejectionReason,_that.stepsToRefill,_that.reviewedAt,_that.languages,_that.comfortAreas,_that.lifeExperiences,_that.boundaries);case _:
   return null;
 
 }
@@ -515,7 +516,7 @@ return $default(_that.id,_that.email,_that.fullName,_that.avatarUrl,_that.countr
 @JsonSerializable()
 
 class _ListenerReviewDetail extends ListenerReviewDetail {
-  const _ListenerReviewDetail({required this.id, required this.email, @JsonKey(name: 'full_name') required this.fullName, @JsonKey(name: 'avatar_url') this.avatarUrl, this.country, @JsonKey(name: 'profile_status') required this.profileStatus, @JsonKey(name: 'submitted_at') required this.submittedAt, @JsonKey(name: 'phone_e164') this.phoneE164, @JsonKey(name: 'date_of_birth') this.dateOfBirth, this.city, this.gender, @JsonKey(name: 'about_me') this.aboutMe, this.bio, @JsonKey(name: 'voice_intro_url') this.voiceIntroUrl, @JsonKey(name: 'voice_intro_seconds') this.voiceIntroSeconds, @JsonKey(name: 'is_verified') this.isVerified = false, @JsonKey(name: 'rate_per_minute') this.ratePerMinute = 0, this.rating = 0, @JsonKey(name: 'rating_count') this.ratingCount = 0, @JsonKey(name: 'session_count') this.sessionCount = 0, @JsonKey(name: 'rejection_reason') this.rejectionReason, @JsonKey(name: 'reviewed_at') this.reviewedAt, final  List<String> languages = const <String>[], @JsonKey(name: 'comfort_areas') final  List<String> comfortAreas = const <String>[], @JsonKey(name: 'life_experiences', fromJson: _lifeExperiencesFromJson) final  List<Map<String, dynamic>> lifeExperiences = const <Map<String, dynamic>>[], final  List<String> boundaries = const <String>[]}): _languages = languages,_comfortAreas = comfortAreas,_lifeExperiences = lifeExperiences,_boundaries = boundaries,super._();
+  const _ListenerReviewDetail({required this.id, required this.email, @JsonKey(name: 'full_name') required this.fullName, @JsonKey(name: 'avatar_url') this.avatarUrl, this.country, @JsonKey(name: 'profile_status') required this.profileStatus, @JsonKey(name: 'submitted_at') required this.submittedAt, @JsonKey(name: 'phone_e164') this.phoneE164, @JsonKey(name: 'date_of_birth') this.dateOfBirth, this.city, this.gender, @JsonKey(name: 'about_me') this.aboutMe, this.bio, @JsonKey(name: 'voice_intro_url') this.voiceIntroUrl, @JsonKey(name: 'voice_intro_seconds') this.voiceIntroSeconds, @JsonKey(name: 'is_verified') this.isVerified = false, @JsonKey(name: 'rate_per_minute') this.ratePerMinute = 0, this.rating = 0, @JsonKey(name: 'rating_count') this.ratingCount = 0, @JsonKey(name: 'session_count') this.sessionCount = 0, @JsonKey(name: 'rejection_reason') this.rejectionReason, @JsonKey(name: 'steps_to_refill') final  List<String> stepsToRefill = const <String>[], @JsonKey(name: 'reviewed_at') this.reviewedAt, final  List<String> languages = const <String>[], @JsonKey(name: 'comfort_areas') final  List<String> comfortAreas = const <String>[], @JsonKey(name: 'life_experiences', fromJson: _lifeExperiencesFromJson) final  List<Map<String, dynamic>> lifeExperiences = const <Map<String, dynamic>>[], final  List<String> boundaries = const <String>[]}): _stepsToRefill = stepsToRefill,_languages = languages,_comfortAreas = comfortAreas,_lifeExperiences = lifeExperiences,_boundaries = boundaries,super._();
   factory _ListenerReviewDetail.fromJson(Map<String, dynamic> json) => _$ListenerReviewDetailFromJson(json);
 
 @override final  String id;
@@ -539,6 +540,13 @@ class _ListenerReviewDetail extends ListenerReviewDetail {
 @override@JsonKey(name: 'rating_count') final  int ratingCount;
 @override@JsonKey(name: 'session_count') final  int sessionCount;
 @override@JsonKey(name: 'rejection_reason') final  String? rejectionReason;
+ final  List<String> _stepsToRefill;
+@override@JsonKey(name: 'steps_to_refill') List<String> get stepsToRefill {
+  if (_stepsToRefill is EqualUnmodifiableListView) return _stepsToRefill;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_stepsToRefill);
+}
+
 @override@JsonKey(name: 'reviewed_at') final  DateTime? reviewedAt;
  final  List<String> _languages;
 @override@JsonKey() List<String> get languages {
@@ -582,16 +590,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListenerReviewDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.email, email) || other.email == email)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.country, country) || other.country == country)&&(identical(other.profileStatus, profileStatus) || other.profileStatus == profileStatus)&&(identical(other.submittedAt, submittedAt) || other.submittedAt == submittedAt)&&(identical(other.phoneE164, phoneE164) || other.phoneE164 == phoneE164)&&(identical(other.dateOfBirth, dateOfBirth) || other.dateOfBirth == dateOfBirth)&&(identical(other.city, city) || other.city == city)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.aboutMe, aboutMe) || other.aboutMe == aboutMe)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.voiceIntroUrl, voiceIntroUrl) || other.voiceIntroUrl == voiceIntroUrl)&&(identical(other.voiceIntroSeconds, voiceIntroSeconds) || other.voiceIntroSeconds == voiceIntroSeconds)&&(identical(other.isVerified, isVerified) || other.isVerified == isVerified)&&(identical(other.ratePerMinute, ratePerMinute) || other.ratePerMinute == ratePerMinute)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.ratingCount, ratingCount) || other.ratingCount == ratingCount)&&(identical(other.sessionCount, sessionCount) || other.sessionCount == sessionCount)&&(identical(other.rejectionReason, rejectionReason) || other.rejectionReason == rejectionReason)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&const DeepCollectionEquality().equals(other._languages, _languages)&&const DeepCollectionEquality().equals(other._comfortAreas, _comfortAreas)&&const DeepCollectionEquality().equals(other._lifeExperiences, _lifeExperiences)&&const DeepCollectionEquality().equals(other._boundaries, _boundaries));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListenerReviewDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.email, email) || other.email == email)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.country, country) || other.country == country)&&(identical(other.profileStatus, profileStatus) || other.profileStatus == profileStatus)&&(identical(other.submittedAt, submittedAt) || other.submittedAt == submittedAt)&&(identical(other.phoneE164, phoneE164) || other.phoneE164 == phoneE164)&&(identical(other.dateOfBirth, dateOfBirth) || other.dateOfBirth == dateOfBirth)&&(identical(other.city, city) || other.city == city)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.aboutMe, aboutMe) || other.aboutMe == aboutMe)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.voiceIntroUrl, voiceIntroUrl) || other.voiceIntroUrl == voiceIntroUrl)&&(identical(other.voiceIntroSeconds, voiceIntroSeconds) || other.voiceIntroSeconds == voiceIntroSeconds)&&(identical(other.isVerified, isVerified) || other.isVerified == isVerified)&&(identical(other.ratePerMinute, ratePerMinute) || other.ratePerMinute == ratePerMinute)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.ratingCount, ratingCount) || other.ratingCount == ratingCount)&&(identical(other.sessionCount, sessionCount) || other.sessionCount == sessionCount)&&(identical(other.rejectionReason, rejectionReason) || other.rejectionReason == rejectionReason)&&const DeepCollectionEquality().equals(other._stepsToRefill, _stepsToRefill)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&const DeepCollectionEquality().equals(other._languages, _languages)&&const DeepCollectionEquality().equals(other._comfortAreas, _comfortAreas)&&const DeepCollectionEquality().equals(other._lifeExperiences, _lifeExperiences)&&const DeepCollectionEquality().equals(other._boundaries, _boundaries));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,email,fullName,avatarUrl,country,profileStatus,submittedAt,phoneE164,dateOfBirth,city,gender,aboutMe,bio,voiceIntroUrl,voiceIntroSeconds,isVerified,ratePerMinute,rating,ratingCount,sessionCount,rejectionReason,reviewedAt,const DeepCollectionEquality().hash(_languages),const DeepCollectionEquality().hash(_comfortAreas),const DeepCollectionEquality().hash(_lifeExperiences),const DeepCollectionEquality().hash(_boundaries)]);
+int get hashCode => Object.hashAll([runtimeType,id,email,fullName,avatarUrl,country,profileStatus,submittedAt,phoneE164,dateOfBirth,city,gender,aboutMe,bio,voiceIntroUrl,voiceIntroSeconds,isVerified,ratePerMinute,rating,ratingCount,sessionCount,rejectionReason,const DeepCollectionEquality().hash(_stepsToRefill),reviewedAt,const DeepCollectionEquality().hash(_languages),const DeepCollectionEquality().hash(_comfortAreas),const DeepCollectionEquality().hash(_lifeExperiences),const DeepCollectionEquality().hash(_boundaries)]);
 
 @override
 String toString() {
-  return 'ListenerReviewDetail(id: $id, email: $email, fullName: $fullName, avatarUrl: $avatarUrl, country: $country, profileStatus: $profileStatus, submittedAt: $submittedAt, phoneE164: $phoneE164, dateOfBirth: $dateOfBirth, city: $city, gender: $gender, aboutMe: $aboutMe, bio: $bio, voiceIntroUrl: $voiceIntroUrl, voiceIntroSeconds: $voiceIntroSeconds, isVerified: $isVerified, ratePerMinute: $ratePerMinute, rating: $rating, ratingCount: $ratingCount, sessionCount: $sessionCount, rejectionReason: $rejectionReason, reviewedAt: $reviewedAt, languages: $languages, comfortAreas: $comfortAreas, lifeExperiences: $lifeExperiences, boundaries: $boundaries)';
+  return 'ListenerReviewDetail(id: $id, email: $email, fullName: $fullName, avatarUrl: $avatarUrl, country: $country, profileStatus: $profileStatus, submittedAt: $submittedAt, phoneE164: $phoneE164, dateOfBirth: $dateOfBirth, city: $city, gender: $gender, aboutMe: $aboutMe, bio: $bio, voiceIntroUrl: $voiceIntroUrl, voiceIntroSeconds: $voiceIntroSeconds, isVerified: $isVerified, ratePerMinute: $ratePerMinute, rating: $rating, ratingCount: $ratingCount, sessionCount: $sessionCount, rejectionReason: $rejectionReason, stepsToRefill: $stepsToRefill, reviewedAt: $reviewedAt, languages: $languages, comfortAreas: $comfortAreas, lifeExperiences: $lifeExperiences, boundaries: $boundaries)';
 }
 
 
@@ -602,7 +610,7 @@ abstract mixin class _$ListenerReviewDetailCopyWith<$Res> implements $ListenerRe
   factory _$ListenerReviewDetailCopyWith(_ListenerReviewDetail value, $Res Function(_ListenerReviewDetail) _then) = __$ListenerReviewDetailCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String email,@JsonKey(name: 'full_name') String fullName,@JsonKey(name: 'avatar_url') String? avatarUrl, String? country,@JsonKey(name: 'profile_status') String profileStatus,@JsonKey(name: 'submitted_at') DateTime submittedAt,@JsonKey(name: 'phone_e164') String? phoneE164,@JsonKey(name: 'date_of_birth') String? dateOfBirth, String? city, String? gender,@JsonKey(name: 'about_me') String? aboutMe, String? bio,@JsonKey(name: 'voice_intro_url') String? voiceIntroUrl,@JsonKey(name: 'voice_intro_seconds') int? voiceIntroSeconds,@JsonKey(name: 'is_verified') bool isVerified,@JsonKey(name: 'rate_per_minute') double ratePerMinute, double rating,@JsonKey(name: 'rating_count') int ratingCount,@JsonKey(name: 'session_count') int sessionCount,@JsonKey(name: 'rejection_reason') String? rejectionReason,@JsonKey(name: 'reviewed_at') DateTime? reviewedAt, List<String> languages,@JsonKey(name: 'comfort_areas') List<String> comfortAreas,@JsonKey(name: 'life_experiences', fromJson: _lifeExperiencesFromJson) List<Map<String, dynamic>> lifeExperiences, List<String> boundaries
+ String id, String email,@JsonKey(name: 'full_name') String fullName,@JsonKey(name: 'avatar_url') String? avatarUrl, String? country,@JsonKey(name: 'profile_status') String profileStatus,@JsonKey(name: 'submitted_at') DateTime submittedAt,@JsonKey(name: 'phone_e164') String? phoneE164,@JsonKey(name: 'date_of_birth') String? dateOfBirth, String? city, String? gender,@JsonKey(name: 'about_me') String? aboutMe, String? bio,@JsonKey(name: 'voice_intro_url') String? voiceIntroUrl,@JsonKey(name: 'voice_intro_seconds') int? voiceIntroSeconds,@JsonKey(name: 'is_verified') bool isVerified,@JsonKey(name: 'rate_per_minute') double ratePerMinute, double rating,@JsonKey(name: 'rating_count') int ratingCount,@JsonKey(name: 'session_count') int sessionCount,@JsonKey(name: 'rejection_reason') String? rejectionReason,@JsonKey(name: 'steps_to_refill') List<String> stepsToRefill,@JsonKey(name: 'reviewed_at') DateTime? reviewedAt, List<String> languages,@JsonKey(name: 'comfort_areas') List<String> comfortAreas,@JsonKey(name: 'life_experiences', fromJson: _lifeExperiencesFromJson) List<Map<String, dynamic>> lifeExperiences, List<String> boundaries
 });
 
 
@@ -619,7 +627,7 @@ class __$ListenerReviewDetailCopyWithImpl<$Res>
 
 /// Create a copy of ListenerReviewDetail
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? email = null,Object? fullName = null,Object? avatarUrl = freezed,Object? country = freezed,Object? profileStatus = null,Object? submittedAt = null,Object? phoneE164 = freezed,Object? dateOfBirth = freezed,Object? city = freezed,Object? gender = freezed,Object? aboutMe = freezed,Object? bio = freezed,Object? voiceIntroUrl = freezed,Object? voiceIntroSeconds = freezed,Object? isVerified = null,Object? ratePerMinute = null,Object? rating = null,Object? ratingCount = null,Object? sessionCount = null,Object? rejectionReason = freezed,Object? reviewedAt = freezed,Object? languages = null,Object? comfortAreas = null,Object? lifeExperiences = null,Object? boundaries = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? email = null,Object? fullName = null,Object? avatarUrl = freezed,Object? country = freezed,Object? profileStatus = null,Object? submittedAt = null,Object? phoneE164 = freezed,Object? dateOfBirth = freezed,Object? city = freezed,Object? gender = freezed,Object? aboutMe = freezed,Object? bio = freezed,Object? voiceIntroUrl = freezed,Object? voiceIntroSeconds = freezed,Object? isVerified = null,Object? ratePerMinute = null,Object? rating = null,Object? ratingCount = null,Object? sessionCount = null,Object? rejectionReason = freezed,Object? stepsToRefill = null,Object? reviewedAt = freezed,Object? languages = null,Object? comfortAreas = null,Object? lifeExperiences = null,Object? boundaries = null,}) {
   return _then(_ListenerReviewDetail(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
@@ -642,7 +650,8 @@ as double,rating: null == rating ? _self.rating : rating // ignore: cast_nullabl
 as double,ratingCount: null == ratingCount ? _self.ratingCount : ratingCount // ignore: cast_nullable_to_non_nullable
 as int,sessionCount: null == sessionCount ? _self.sessionCount : sessionCount // ignore: cast_nullable_to_non_nullable
 as int,rejectionReason: freezed == rejectionReason ? _self.rejectionReason : rejectionReason // ignore: cast_nullable_to_non_nullable
-as String?,reviewedAt: freezed == reviewedAt ? _self.reviewedAt : reviewedAt // ignore: cast_nullable_to_non_nullable
+as String?,stepsToRefill: null == stepsToRefill ? _self._stepsToRefill : stepsToRefill // ignore: cast_nullable_to_non_nullable
+as List<String>,reviewedAt: freezed == reviewedAt ? _self.reviewedAt : reviewedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,languages: null == languages ? _self._languages : languages // ignore: cast_nullable_to_non_nullable
 as List<String>,comfortAreas: null == comfortAreas ? _self._comfortAreas : comfortAreas // ignore: cast_nullable_to_non_nullable
 as List<String>,lifeExperiences: null == lifeExperiences ? _self._lifeExperiences : lifeExperiences // ignore: cast_nullable_to_non_nullable
@@ -658,7 +667,7 @@ as List<String>,
 /// @nodoc
 mixin _$IdentityVerification {
 
- String get id;@JsonKey(name: 'listener_id') String get listenerId;@JsonKey(name: 'document_front_url') String get documentFrontUrl;@JsonKey(name: 'document_back_url') String? get documentBackUrl;@JsonKey(name: 'selfie_url') String get selfieUrl; String get status;@JsonKey(name: 'reviewer_note') String? get reviewerNote;@JsonKey(name: 'reviewed_by_admin_id') String? get reviewedByAdminId;@JsonKey(name: 'reviewed_at') DateTime? get reviewedAt;@JsonKey(name: 'created_at') DateTime get createdAt;
+ String get id;@JsonKey(name: 'listener_id') String get listenerId;@JsonKey(name: 'identity_document_url') String? get identityDocumentUrl;@JsonKey(name: 'document_front_url') String? get documentFrontUrl;@JsonKey(name: 'document_back_url') String? get documentBackUrl;@JsonKey(name: 'selfie_url') String get selfieUrl; String get status;@JsonKey(name: 'reviewer_note') String? get reviewerNote;@JsonKey(name: 'reviewed_by_admin_id') String? get reviewedByAdminId;@JsonKey(name: 'reviewed_at') DateTime? get reviewedAt;@JsonKey(name: 'created_at') DateTime get createdAt;
 /// Create a copy of IdentityVerification
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -671,16 +680,16 @@ $IdentityVerificationCopyWith<IdentityVerification> get copyWith => _$IdentityVe
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is IdentityVerification&&(identical(other.id, id) || other.id == id)&&(identical(other.listenerId, listenerId) || other.listenerId == listenerId)&&(identical(other.documentFrontUrl, documentFrontUrl) || other.documentFrontUrl == documentFrontUrl)&&(identical(other.documentBackUrl, documentBackUrl) || other.documentBackUrl == documentBackUrl)&&(identical(other.selfieUrl, selfieUrl) || other.selfieUrl == selfieUrl)&&(identical(other.status, status) || other.status == status)&&(identical(other.reviewerNote, reviewerNote) || other.reviewerNote == reviewerNote)&&(identical(other.reviewedByAdminId, reviewedByAdminId) || other.reviewedByAdminId == reviewedByAdminId)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is IdentityVerification&&(identical(other.id, id) || other.id == id)&&(identical(other.listenerId, listenerId) || other.listenerId == listenerId)&&(identical(other.identityDocumentUrl, identityDocumentUrl) || other.identityDocumentUrl == identityDocumentUrl)&&(identical(other.documentFrontUrl, documentFrontUrl) || other.documentFrontUrl == documentFrontUrl)&&(identical(other.documentBackUrl, documentBackUrl) || other.documentBackUrl == documentBackUrl)&&(identical(other.selfieUrl, selfieUrl) || other.selfieUrl == selfieUrl)&&(identical(other.status, status) || other.status == status)&&(identical(other.reviewerNote, reviewerNote) || other.reviewerNote == reviewerNote)&&(identical(other.reviewedByAdminId, reviewedByAdminId) || other.reviewedByAdminId == reviewedByAdminId)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,listenerId,documentFrontUrl,documentBackUrl,selfieUrl,status,reviewerNote,reviewedByAdminId,reviewedAt,createdAt);
+int get hashCode => Object.hash(runtimeType,id,listenerId,identityDocumentUrl,documentFrontUrl,documentBackUrl,selfieUrl,status,reviewerNote,reviewedByAdminId,reviewedAt,createdAt);
 
 @override
 String toString() {
-  return 'IdentityVerification(id: $id, listenerId: $listenerId, documentFrontUrl: $documentFrontUrl, documentBackUrl: $documentBackUrl, selfieUrl: $selfieUrl, status: $status, reviewerNote: $reviewerNote, reviewedByAdminId: $reviewedByAdminId, reviewedAt: $reviewedAt, createdAt: $createdAt)';
+  return 'IdentityVerification(id: $id, listenerId: $listenerId, identityDocumentUrl: $identityDocumentUrl, documentFrontUrl: $documentFrontUrl, documentBackUrl: $documentBackUrl, selfieUrl: $selfieUrl, status: $status, reviewerNote: $reviewerNote, reviewedByAdminId: $reviewedByAdminId, reviewedAt: $reviewedAt, createdAt: $createdAt)';
 }
 
 
@@ -691,7 +700,7 @@ abstract mixin class $IdentityVerificationCopyWith<$Res>  {
   factory $IdentityVerificationCopyWith(IdentityVerification value, $Res Function(IdentityVerification) _then) = _$IdentityVerificationCopyWithImpl;
 @useResult
 $Res call({
- String id,@JsonKey(name: 'listener_id') String listenerId,@JsonKey(name: 'document_front_url') String documentFrontUrl,@JsonKey(name: 'document_back_url') String? documentBackUrl,@JsonKey(name: 'selfie_url') String selfieUrl, String status,@JsonKey(name: 'reviewer_note') String? reviewerNote,@JsonKey(name: 'reviewed_by_admin_id') String? reviewedByAdminId,@JsonKey(name: 'reviewed_at') DateTime? reviewedAt,@JsonKey(name: 'created_at') DateTime createdAt
+ String id,@JsonKey(name: 'listener_id') String listenerId,@JsonKey(name: 'identity_document_url') String? identityDocumentUrl,@JsonKey(name: 'document_front_url') String? documentFrontUrl,@JsonKey(name: 'document_back_url') String? documentBackUrl,@JsonKey(name: 'selfie_url') String selfieUrl, String status,@JsonKey(name: 'reviewer_note') String? reviewerNote,@JsonKey(name: 'reviewed_by_admin_id') String? reviewedByAdminId,@JsonKey(name: 'reviewed_at') DateTime? reviewedAt,@JsonKey(name: 'created_at') DateTime createdAt
 });
 
 
@@ -708,12 +717,13 @@ class _$IdentityVerificationCopyWithImpl<$Res>
 
 /// Create a copy of IdentityVerification
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? listenerId = null,Object? documentFrontUrl = null,Object? documentBackUrl = freezed,Object? selfieUrl = null,Object? status = null,Object? reviewerNote = freezed,Object? reviewedByAdminId = freezed,Object? reviewedAt = freezed,Object? createdAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? listenerId = null,Object? identityDocumentUrl = freezed,Object? documentFrontUrl = freezed,Object? documentBackUrl = freezed,Object? selfieUrl = null,Object? status = null,Object? reviewerNote = freezed,Object? reviewedByAdminId = freezed,Object? reviewedAt = freezed,Object? createdAt = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,listenerId: null == listenerId ? _self.listenerId : listenerId // ignore: cast_nullable_to_non_nullable
-as String,documentFrontUrl: null == documentFrontUrl ? _self.documentFrontUrl : documentFrontUrl // ignore: cast_nullable_to_non_nullable
-as String,documentBackUrl: freezed == documentBackUrl ? _self.documentBackUrl : documentBackUrl // ignore: cast_nullable_to_non_nullable
+as String,identityDocumentUrl: freezed == identityDocumentUrl ? _self.identityDocumentUrl : identityDocumentUrl // ignore: cast_nullable_to_non_nullable
+as String?,documentFrontUrl: freezed == documentFrontUrl ? _self.documentFrontUrl : documentFrontUrl // ignore: cast_nullable_to_non_nullable
+as String?,documentBackUrl: freezed == documentBackUrl ? _self.documentBackUrl : documentBackUrl // ignore: cast_nullable_to_non_nullable
 as String?,selfieUrl: null == selfieUrl ? _self.selfieUrl : selfieUrl // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,reviewerNote: freezed == reviewerNote ? _self.reviewerNote : reviewerNote // ignore: cast_nullable_to_non_nullable
@@ -805,10 +815,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'listener_id')  String listenerId, @JsonKey(name: 'document_front_url')  String documentFrontUrl, @JsonKey(name: 'document_back_url')  String? documentBackUrl, @JsonKey(name: 'selfie_url')  String selfieUrl,  String status, @JsonKey(name: 'reviewer_note')  String? reviewerNote, @JsonKey(name: 'reviewed_by_admin_id')  String? reviewedByAdminId, @JsonKey(name: 'reviewed_at')  DateTime? reviewedAt, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'listener_id')  String listenerId, @JsonKey(name: 'identity_document_url')  String? identityDocumentUrl, @JsonKey(name: 'document_front_url')  String? documentFrontUrl, @JsonKey(name: 'document_back_url')  String? documentBackUrl, @JsonKey(name: 'selfie_url')  String selfieUrl,  String status, @JsonKey(name: 'reviewer_note')  String? reviewerNote, @JsonKey(name: 'reviewed_by_admin_id')  String? reviewedByAdminId, @JsonKey(name: 'reviewed_at')  DateTime? reviewedAt, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _IdentityVerification() when $default != null:
-return $default(_that.id,_that.listenerId,_that.documentFrontUrl,_that.documentBackUrl,_that.selfieUrl,_that.status,_that.reviewerNote,_that.reviewedByAdminId,_that.reviewedAt,_that.createdAt);case _:
+return $default(_that.id,_that.listenerId,_that.identityDocumentUrl,_that.documentFrontUrl,_that.documentBackUrl,_that.selfieUrl,_that.status,_that.reviewerNote,_that.reviewedByAdminId,_that.reviewedAt,_that.createdAt);case _:
   return orElse();
 
 }
@@ -826,10 +836,10 @@ return $default(_that.id,_that.listenerId,_that.documentFrontUrl,_that.documentB
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'listener_id')  String listenerId, @JsonKey(name: 'document_front_url')  String documentFrontUrl, @JsonKey(name: 'document_back_url')  String? documentBackUrl, @JsonKey(name: 'selfie_url')  String selfieUrl,  String status, @JsonKey(name: 'reviewer_note')  String? reviewerNote, @JsonKey(name: 'reviewed_by_admin_id')  String? reviewedByAdminId, @JsonKey(name: 'reviewed_at')  DateTime? reviewedAt, @JsonKey(name: 'created_at')  DateTime createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'listener_id')  String listenerId, @JsonKey(name: 'identity_document_url')  String? identityDocumentUrl, @JsonKey(name: 'document_front_url')  String? documentFrontUrl, @JsonKey(name: 'document_back_url')  String? documentBackUrl, @JsonKey(name: 'selfie_url')  String selfieUrl,  String status, @JsonKey(name: 'reviewer_note')  String? reviewerNote, @JsonKey(name: 'reviewed_by_admin_id')  String? reviewedByAdminId, @JsonKey(name: 'reviewed_at')  DateTime? reviewedAt, @JsonKey(name: 'created_at')  DateTime createdAt)  $default,) {final _that = this;
 switch (_that) {
 case _IdentityVerification():
-return $default(_that.id,_that.listenerId,_that.documentFrontUrl,_that.documentBackUrl,_that.selfieUrl,_that.status,_that.reviewerNote,_that.reviewedByAdminId,_that.reviewedAt,_that.createdAt);case _:
+return $default(_that.id,_that.listenerId,_that.identityDocumentUrl,_that.documentFrontUrl,_that.documentBackUrl,_that.selfieUrl,_that.status,_that.reviewerNote,_that.reviewedByAdminId,_that.reviewedAt,_that.createdAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -846,10 +856,10 @@ return $default(_that.id,_that.listenerId,_that.documentFrontUrl,_that.documentB
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'listener_id')  String listenerId, @JsonKey(name: 'document_front_url')  String documentFrontUrl, @JsonKey(name: 'document_back_url')  String? documentBackUrl, @JsonKey(name: 'selfie_url')  String selfieUrl,  String status, @JsonKey(name: 'reviewer_note')  String? reviewerNote, @JsonKey(name: 'reviewed_by_admin_id')  String? reviewedByAdminId, @JsonKey(name: 'reviewed_at')  DateTime? reviewedAt, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'listener_id')  String listenerId, @JsonKey(name: 'identity_document_url')  String? identityDocumentUrl, @JsonKey(name: 'document_front_url')  String? documentFrontUrl, @JsonKey(name: 'document_back_url')  String? documentBackUrl, @JsonKey(name: 'selfie_url')  String selfieUrl,  String status, @JsonKey(name: 'reviewer_note')  String? reviewerNote, @JsonKey(name: 'reviewed_by_admin_id')  String? reviewedByAdminId, @JsonKey(name: 'reviewed_at')  DateTime? reviewedAt, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,) {final _that = this;
 switch (_that) {
 case _IdentityVerification() when $default != null:
-return $default(_that.id,_that.listenerId,_that.documentFrontUrl,_that.documentBackUrl,_that.selfieUrl,_that.status,_that.reviewerNote,_that.reviewedByAdminId,_that.reviewedAt,_that.createdAt);case _:
+return $default(_that.id,_that.listenerId,_that.identityDocumentUrl,_that.documentFrontUrl,_that.documentBackUrl,_that.selfieUrl,_that.status,_that.reviewerNote,_that.reviewedByAdminId,_that.reviewedAt,_that.createdAt);case _:
   return null;
 
 }
@@ -860,13 +870,14 @@ return $default(_that.id,_that.listenerId,_that.documentFrontUrl,_that.documentB
 /// @nodoc
 @JsonSerializable()
 
-class _IdentityVerification implements IdentityVerification {
-  const _IdentityVerification({required this.id, @JsonKey(name: 'listener_id') required this.listenerId, @JsonKey(name: 'document_front_url') required this.documentFrontUrl, @JsonKey(name: 'document_back_url') this.documentBackUrl, @JsonKey(name: 'selfie_url') required this.selfieUrl, required this.status, @JsonKey(name: 'reviewer_note') this.reviewerNote, @JsonKey(name: 'reviewed_by_admin_id') this.reviewedByAdminId, @JsonKey(name: 'reviewed_at') this.reviewedAt, @JsonKey(name: 'created_at') required this.createdAt});
+class _IdentityVerification extends IdentityVerification {
+  const _IdentityVerification({required this.id, @JsonKey(name: 'listener_id') required this.listenerId, @JsonKey(name: 'identity_document_url') this.identityDocumentUrl, @JsonKey(name: 'document_front_url') this.documentFrontUrl, @JsonKey(name: 'document_back_url') this.documentBackUrl, @JsonKey(name: 'selfie_url') required this.selfieUrl, required this.status, @JsonKey(name: 'reviewer_note') this.reviewerNote, @JsonKey(name: 'reviewed_by_admin_id') this.reviewedByAdminId, @JsonKey(name: 'reviewed_at') this.reviewedAt, @JsonKey(name: 'created_at') required this.createdAt}): super._();
   factory _IdentityVerification.fromJson(Map<String, dynamic> json) => _$IdentityVerificationFromJson(json);
 
 @override final  String id;
 @override@JsonKey(name: 'listener_id') final  String listenerId;
-@override@JsonKey(name: 'document_front_url') final  String documentFrontUrl;
+@override@JsonKey(name: 'identity_document_url') final  String? identityDocumentUrl;
+@override@JsonKey(name: 'document_front_url') final  String? documentFrontUrl;
 @override@JsonKey(name: 'document_back_url') final  String? documentBackUrl;
 @override@JsonKey(name: 'selfie_url') final  String selfieUrl;
 @override final  String status;
@@ -888,16 +899,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _IdentityVerification&&(identical(other.id, id) || other.id == id)&&(identical(other.listenerId, listenerId) || other.listenerId == listenerId)&&(identical(other.documentFrontUrl, documentFrontUrl) || other.documentFrontUrl == documentFrontUrl)&&(identical(other.documentBackUrl, documentBackUrl) || other.documentBackUrl == documentBackUrl)&&(identical(other.selfieUrl, selfieUrl) || other.selfieUrl == selfieUrl)&&(identical(other.status, status) || other.status == status)&&(identical(other.reviewerNote, reviewerNote) || other.reviewerNote == reviewerNote)&&(identical(other.reviewedByAdminId, reviewedByAdminId) || other.reviewedByAdminId == reviewedByAdminId)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _IdentityVerification&&(identical(other.id, id) || other.id == id)&&(identical(other.listenerId, listenerId) || other.listenerId == listenerId)&&(identical(other.identityDocumentUrl, identityDocumentUrl) || other.identityDocumentUrl == identityDocumentUrl)&&(identical(other.documentFrontUrl, documentFrontUrl) || other.documentFrontUrl == documentFrontUrl)&&(identical(other.documentBackUrl, documentBackUrl) || other.documentBackUrl == documentBackUrl)&&(identical(other.selfieUrl, selfieUrl) || other.selfieUrl == selfieUrl)&&(identical(other.status, status) || other.status == status)&&(identical(other.reviewerNote, reviewerNote) || other.reviewerNote == reviewerNote)&&(identical(other.reviewedByAdminId, reviewedByAdminId) || other.reviewedByAdminId == reviewedByAdminId)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,listenerId,documentFrontUrl,documentBackUrl,selfieUrl,status,reviewerNote,reviewedByAdminId,reviewedAt,createdAt);
+int get hashCode => Object.hash(runtimeType,id,listenerId,identityDocumentUrl,documentFrontUrl,documentBackUrl,selfieUrl,status,reviewerNote,reviewedByAdminId,reviewedAt,createdAt);
 
 @override
 String toString() {
-  return 'IdentityVerification(id: $id, listenerId: $listenerId, documentFrontUrl: $documentFrontUrl, documentBackUrl: $documentBackUrl, selfieUrl: $selfieUrl, status: $status, reviewerNote: $reviewerNote, reviewedByAdminId: $reviewedByAdminId, reviewedAt: $reviewedAt, createdAt: $createdAt)';
+  return 'IdentityVerification(id: $id, listenerId: $listenerId, identityDocumentUrl: $identityDocumentUrl, documentFrontUrl: $documentFrontUrl, documentBackUrl: $documentBackUrl, selfieUrl: $selfieUrl, status: $status, reviewerNote: $reviewerNote, reviewedByAdminId: $reviewedByAdminId, reviewedAt: $reviewedAt, createdAt: $createdAt)';
 }
 
 
@@ -908,7 +919,7 @@ abstract mixin class _$IdentityVerificationCopyWith<$Res> implements $IdentityVe
   factory _$IdentityVerificationCopyWith(_IdentityVerification value, $Res Function(_IdentityVerification) _then) = __$IdentityVerificationCopyWithImpl;
 @override @useResult
 $Res call({
- String id,@JsonKey(name: 'listener_id') String listenerId,@JsonKey(name: 'document_front_url') String documentFrontUrl,@JsonKey(name: 'document_back_url') String? documentBackUrl,@JsonKey(name: 'selfie_url') String selfieUrl, String status,@JsonKey(name: 'reviewer_note') String? reviewerNote,@JsonKey(name: 'reviewed_by_admin_id') String? reviewedByAdminId,@JsonKey(name: 'reviewed_at') DateTime? reviewedAt,@JsonKey(name: 'created_at') DateTime createdAt
+ String id,@JsonKey(name: 'listener_id') String listenerId,@JsonKey(name: 'identity_document_url') String? identityDocumentUrl,@JsonKey(name: 'document_front_url') String? documentFrontUrl,@JsonKey(name: 'document_back_url') String? documentBackUrl,@JsonKey(name: 'selfie_url') String selfieUrl, String status,@JsonKey(name: 'reviewer_note') String? reviewerNote,@JsonKey(name: 'reviewed_by_admin_id') String? reviewedByAdminId,@JsonKey(name: 'reviewed_at') DateTime? reviewedAt,@JsonKey(name: 'created_at') DateTime createdAt
 });
 
 
@@ -925,12 +936,13 @@ class __$IdentityVerificationCopyWithImpl<$Res>
 
 /// Create a copy of IdentityVerification
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? listenerId = null,Object? documentFrontUrl = null,Object? documentBackUrl = freezed,Object? selfieUrl = null,Object? status = null,Object? reviewerNote = freezed,Object? reviewedByAdminId = freezed,Object? reviewedAt = freezed,Object? createdAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? listenerId = null,Object? identityDocumentUrl = freezed,Object? documentFrontUrl = freezed,Object? documentBackUrl = freezed,Object? selfieUrl = null,Object? status = null,Object? reviewerNote = freezed,Object? reviewedByAdminId = freezed,Object? reviewedAt = freezed,Object? createdAt = null,}) {
   return _then(_IdentityVerification(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,listenerId: null == listenerId ? _self.listenerId : listenerId // ignore: cast_nullable_to_non_nullable
-as String,documentFrontUrl: null == documentFrontUrl ? _self.documentFrontUrl : documentFrontUrl // ignore: cast_nullable_to_non_nullable
-as String,documentBackUrl: freezed == documentBackUrl ? _self.documentBackUrl : documentBackUrl // ignore: cast_nullable_to_non_nullable
+as String,identityDocumentUrl: freezed == identityDocumentUrl ? _self.identityDocumentUrl : identityDocumentUrl // ignore: cast_nullable_to_non_nullable
+as String?,documentFrontUrl: freezed == documentFrontUrl ? _self.documentFrontUrl : documentFrontUrl // ignore: cast_nullable_to_non_nullable
+as String?,documentBackUrl: freezed == documentBackUrl ? _self.documentBackUrl : documentBackUrl // ignore: cast_nullable_to_non_nullable
 as String?,selfieUrl: null == selfieUrl ? _self.selfieUrl : selfieUrl // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,reviewerNote: freezed == reviewerNote ? _self.reviewerNote : reviewerNote // ignore: cast_nullable_to_non_nullable

@@ -6,6 +6,65 @@ part of 'dashboard_stats.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
+_LifecycleCount _$LifecycleCountFromJson(Map<String, dynamic> json) =>
+    _LifecycleCount(
+      allTime: (json['all_time'] as num?)?.toInt() ?? 0,
+      thisMonth: (json['this_month'] as num?)?.toInt() ?? 0,
+    );
+
+Map<String, dynamic> _$LifecycleCountToJson(_LifecycleCount instance) =>
+    <String, dynamic>{
+      'all_time': instance.allTime,
+      'this_month': instance.thisMonth,
+    };
+
+_LifecycleByRole _$LifecycleByRoleFromJson(Map<String, dynamic> json) =>
+    _LifecycleByRole(
+      ventor: json['ventor'] == null
+          ? null
+          : LifecycleCount.fromJson(json['ventor'] as Map<String, dynamic>),
+      listener: json['listener'] == null
+          ? null
+          : LifecycleCount.fromJson(json['listener'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$LifecycleByRoleToJson(_LifecycleByRole instance) =>
+    <String, dynamic>{'ventor': instance.ventor, 'listener': instance.listener};
+
+_LifecycleMetric _$LifecycleMetricFromJson(Map<String, dynamic> json) =>
+    _LifecycleMetric(
+      allTime: (json['all_time'] as num?)?.toInt() ?? 0,
+      thisMonth: (json['this_month'] as num?)?.toInt() ?? 0,
+      byRole: json['by_role'] == null
+          ? null
+          : LifecycleByRole.fromJson(json['by_role'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$LifecycleMetricToJson(_LifecycleMetric instance) =>
+    <String, dynamic>{
+      'all_time': instance.allTime,
+      'this_month': instance.thisMonth,
+      'by_role': instance.byRole,
+    };
+
+_UserLifecycleStats _$UserLifecycleStatsFromJson(Map<String, dynamic> json) =>
+    _UserLifecycleStats(
+      registrations: LifecycleMetric.fromJson(
+        json['registrations'] as Map<String, dynamic>,
+      ),
+      accountDeletions: LifecycleMetric.fromJson(
+        json['account_deletions'] as Map<String, dynamic>,
+      ),
+      netThisMonth: (json['net_this_month'] as num?)?.toInt() ?? 0,
+    );
+
+Map<String, dynamic> _$UserLifecycleStatsToJson(_UserLifecycleStats instance) =>
+    <String, dynamic>{
+      'registrations': instance.registrations,
+      'account_deletions': instance.accountDeletions,
+      'net_this_month': instance.netThisMonth,
+    };
+
 _OverviewStats _$OverviewStatsFromJson(Map<String, dynamic> json) =>
     _OverviewStats(
       users: (json['users'] as num?)?.toInt() ?? 0,
@@ -13,6 +72,11 @@ _OverviewStats _$OverviewStatsFromJson(Map<String, dynamic> json) =>
       gmv: (json['gmv'] as num?)?.toDouble() ?? 0,
       pendingReviews: (json['pending_reviews'] as num?)?.toInt() ?? 0,
       openReports: (json['open_reports'] as num?)?.toInt() ?? 0,
+      userLifecycle: json['user_lifecycle'] == null
+          ? null
+          : UserLifecycleStats.fromJson(
+              json['user_lifecycle'] as Map<String, dynamic>,
+            ),
     );
 
 Map<String, dynamic> _$OverviewStatsToJson(_OverviewStats instance) =>
@@ -22,6 +86,7 @@ Map<String, dynamic> _$OverviewStatsToJson(_OverviewStats instance) =>
       'gmv': instance.gmv,
       'pending_reviews': instance.pendingReviews,
       'open_reports': instance.openReports,
+      'user_lifecycle': instance.userLifecycle,
     };
 
 _StatNamedCount _$StatNamedCountFromJson(Map<String, dynamic> json) =>

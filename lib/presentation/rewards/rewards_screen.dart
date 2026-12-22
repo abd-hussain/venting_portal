@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:venting_portal/di/di_container.dart';
+import 'package:venting_portal/domain/entities/point_package.dart';
 import 'package:venting_portal/domain/entities/reward_offer.dart';
 import 'package:venting_portal/domain/enums/admin_permissions.dart';
 import 'package:venting_portal/domain/enums/process_status.dart';
@@ -9,6 +10,7 @@ import 'package:venting_portal/domain/services/session_service.dart';
 import 'package:venting_portal/presentation/rewards/bloc/rewards_bloc.dart';
 import 'package:venting_portal/presentation/rewards/bloc/rewards_event.dart';
 import 'package:venting_portal/presentation/rewards/bloc/rewards_state.dart';
+import 'package:venting_portal/presentation/rewards/widgets/point_package_dialog.dart';
 import 'package:venting_portal/presentation/rewards/widgets/reward_offer_dialog.dart';
 import 'package:venting_portal/presentation/widgets/reward_impact_panel.dart';
 import 'package:venting_portal/theme/app_colors.dart';
@@ -21,6 +23,21 @@ String _formatDateTime(DateTime value) {
   final hh = local.hour.toString().padLeft(2, '0');
   final mm = local.minute.toString().padLeft(2, '0');
   return '$y-$m-$d $hh:$mm';
+}
+
+String _formatUsd(double value) {
+  return '\$${value.toStringAsFixed(2)}';
+}
+
+String _formatDate(DateTime? value) {
+  if (value == null) {
+    return 'Any';
+  }
+  final local = value.toLocal();
+  final y = local.year.toString().padLeft(4, '0');
+  final m = local.month.toString().padLeft(2, '0');
+  final d = local.day.toString().padLeft(2, '0');
+  return '$y-$m-$d';
 }
 
 class RewardsScreen extends StatelessWidget {
@@ -82,7 +99,8 @@ class _RewardsView extends StatelessWidget {
       builder: (context, state) {
         final isBusy = state.actionStatus == ProcessStatus.loading;
         final isLoading = state.status == ProcessStatus.loading;
-        final tabIndex = canWrite ? state.tabIndex : 0;
+        final tabIndex = state.tabIndex;
+        final showImpact = tabIndex == 0 || tabIndex == 2;
 
         return ColoredBox(
           color: AppColors.background,
@@ -95,7 +113,7 @@ class _RewardsView extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        'Manage point-based offers shown in the mobile rewards tab.',
+                        'Manage reward offers and buy-points packages for the mobile app.',
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           color: AppColors.textSecondary,
                         ),
@@ -113,45 +131,49 @@ class _RewardsView extends StatelessWidget {
                     if (canWrite && tabIndex == 0) ...[
                       const SizedBox(width: 8),
                       FilledButton.icon(
-                        onPressed: isBusy ? null : () => _createOrEdit(context),
+                        onPressed: isBusy
+                            ? null
+                            : () => _createOrEditOffer(context),
                         icon: const Icon(Icons.add),
                         label: const Text('Create offer'),
                       ),
                     ],
+                    if (canWrite && tabIndex == 1) ...[
+                      const SizedBox(width: 8),
+                      FilledButton.icon(
+                        onPressed: isBusy
+                            ? null
+                            : () => _createOrEditPackage(context),
+                        icon: const Icon(Icons.add),
+                        label: const Text('Create package'),
+                      ),
+                    ],
                   ],
                 ),
-                if (canWrite) ...[
-                  const SizedBox(height: 16),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: SegmentedButton<int>(
-                      segments: const [
-                        ButtonSegment(value: 0, label: Text('Offers')),
-                        ButtonSegment(value: 1, label: Text('Trades')),
-                      ],
-                      selected: {tabIndex},
-                      onSelectionChanged: (values) {
-                        context.read<RewardsBloc>().add(
-                          RewardsEvent.tabChanged(values.first),
-                        );
-                      },
-                    ),
+                const SizedBox(height: 16),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: SegmentedButton<int>(
+                    segments: const [
+                      ButtonSegment(value: 0, label: Text('Offers')),
+                      ButtonSegment(value: 1, label: Text('Packages')),
+                      ButtonSegment(value: 2, label: Text('Trades')),
+                      ButtonSegment(value: 3, label: Text('Purchases')),
+                    ],
+                    selected: {tabIndex},
+                    onSelectionChanged: (values) {
+                      context.read<RewardsBloc>().add(
+                        RewardsEvent.tabChanged(values.first),
+                      );
+                    },
                   ),
+                ),
+                if (showImpact) ...[
+                  const SizedBox(height: 16),
+                  RewardImpactPanel(offers: state.offers, trades: state.trades),
                 ],
                 const SizedBox(height: 16),
-                RewardImpactPanel(offers: state.offers, trades: state.trades),
-                const SizedBox(height: 16),
-                Expanded(
-                  child: tabIndex == 0
-                      ? _OffersTable(
-                          state: state,
-                          canWrite: canWrite,
-                          isBusy: isBusy,
-                          onEdit: (offer) =>
-                              _createOrEdit(context, existing: offer),
-                        )
-                      : _TradesTable(state: state),
-                ),
+                Expanded(child: _buildTabBody(context, state, isBusy)),
               ],
             ),
           ),
@@ -160,7 +182,26 @@ class _RewardsView extends StatelessWidget {
     );
   }
 
-  Future<void> _createOrEdit(
+  Widget _buildTabBody(BuildContext context, RewardsState state, bool isBusy) {
+    return switch (state.tabIndex) {
+      1 => _PackagesTable(
+        state: state,
+        canWrite: canWrite,
+        isBusy: isBusy,
+        onEdit: (pkg) => _createOrEditPackage(context, existing: pkg),
+      ),
+      2 => _TradesTable(state: state),
+      3 => _PurchasesTable(state: state),
+      _ => _OffersTable(
+        state: state,
+        canWrite: canWrite,
+        isBusy: isBusy,
+        onEdit: (offer) => _createOrEditOffer(context, existing: offer),
+      ),
+    };
+  }
+
+  Future<void> _createOrEditOffer(
     BuildContext context, {
     RewardOffer? existing,
   }) async {
@@ -203,6 +244,45 @@ class _RewardsView extends StatelessWidget {
           isActive: result.isActive,
           expiresAt: result.expiresAt,
           clearExpiresAt: result.clearExpiresAt,
+        ),
+      );
+    }
+  }
+
+  Future<void> _createOrEditPackage(
+    BuildContext context, {
+    PointPackage? existing,
+  }) async {
+    final result = await showPointPackageDialog(
+      context: context,
+      existing: existing,
+    );
+    if (result == null || !context.mounted) {
+      return;
+    }
+
+    final bloc = context.read<RewardsBloc>();
+    if (existing == null) {
+      bloc.add(
+        RewardsEvent.createPackageRequested(
+          code: result.code,
+          points: result.points,
+          priceUsd: result.priceUsd,
+          bonusPercent: result.bonusPercent,
+          sortOrder: result.sortOrder,
+          isActive: result.isActive,
+        ),
+      );
+    } else {
+      bloc.add(
+        RewardsEvent.updatePackageRequested(
+          packageId: existing.id,
+          points: result.points,
+          priceUsd: result.priceUsd,
+          bonusPercent: result.bonusPercent,
+          clearBonusPercent: result.clearBonusPercent,
+          sortOrder: result.sortOrder,
+          isActive: result.isActive,
         ),
       );
     }
@@ -365,6 +445,133 @@ class _OffersTable extends StatelessWidget {
   }
 }
 
+class _PackagesTable extends StatelessWidget {
+  const _PackagesTable({
+    required this.state,
+    required this.canWrite,
+    required this.isBusy,
+    required this.onEdit,
+  });
+
+  final RewardsState state;
+  final bool canWrite;
+  final bool isBusy;
+  final ValueChanged<PointPackage> onEdit;
+
+  @override
+  Widget build(BuildContext context) {
+    if (state.status == ProcessStatus.loading && state.packages.isEmpty) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    if (state.status == ProcessStatus.error && state.packages.isEmpty) {
+      return _ErrorBody(
+        message: state.errorMessage ?? 'Failed to load packages.',
+        onRetry: () => context.read<RewardsBloc>().add(
+          const RewardsEvent.refreshRequested(),
+        ),
+      );
+    }
+
+    if (state.packages.isEmpty) {
+      return Center(
+        child: Text(
+          'No point packages yet.',
+          style: Theme.of(
+            context,
+          ).textTheme.bodyLarge?.copyWith(color: AppColors.textSecondary),
+        ),
+      );
+    }
+
+    final totalPages = (state.packagesTotal / state.packagesPageSize)
+        .ceil()
+        .clamp(1, 9999);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: Card(
+            margin: EdgeInsets.zero,
+            clipBehavior: Clip.antiAlias,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                return SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minWidth: constraints.maxWidth),
+                    child: DataTable(
+                      headingRowColor: WidgetStatePropertyAll(
+                        AppColors.primarySoft.withValues(alpha: 0.4),
+                      ),
+                      columns: [
+                        const DataColumn(label: Text('Code')),
+                        const DataColumn(label: Text('Points')),
+                        const DataColumn(label: Text('Price')),
+                        const DataColumn(label: Text('Bonus')),
+                        const DataColumn(label: Text('Sort')),
+                        const DataColumn(label: Text('Status')),
+                        const DataColumn(label: Text('Updated')),
+                        if (canWrite) const DataColumn(label: Text('Actions')),
+                      ],
+                      rows: [
+                        for (final pkg in state.packages)
+                          DataRow(
+                            cells: [
+                              DataCell(
+                                SelectableText(
+                                  pkg.code,
+                                  style: const TextStyle(
+                                    fontFamily: 'monospace',
+                                  ),
+                                ),
+                              ),
+                              DataCell(Text('${pkg.points}')),
+                              DataCell(Text(_formatUsd(pkg.priceUsd))),
+                              DataCell(
+                                Text(
+                                  pkg.bonusPercent == null
+                                      ? '—'
+                                      : '+${pkg.bonusPercent}%',
+                                ),
+                              ),
+                              DataCell(Text('${pkg.sortOrder}')),
+                              DataCell(_StatusChip(active: pkg.isActive)),
+                              DataCell(Text(_formatDateTime(pkg.updatedAt))),
+                              if (canWrite)
+                                DataCell(
+                                  IconButton(
+                                    tooltip: 'Edit',
+                                    onPressed: isBusy
+                                        ? null
+                                        : () => onEdit(pkg),
+                                    icon: const Icon(Icons.edit_outlined),
+                                  ),
+                                ),
+                            ],
+                          ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        _Pager(
+          page: state.packagesPage,
+          totalPages: totalPages,
+          total: state.packagesTotal,
+          onChanged: (page) => context.read<RewardsBloc>().add(
+            RewardsEvent.packagesPageChanged(page),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _TradesTable extends StatelessWidget {
   const _TradesTable({required this.state});
 
@@ -468,6 +675,271 @@ class _TradesTable extends StatelessWidget {
           total: state.tradesTotal,
           onChanged: (page) => context.read<RewardsBloc>().add(
             RewardsEvent.tradesPageChanged(page),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _PurchasesTable extends StatefulWidget {
+  const _PurchasesTable({required this.state});
+
+  final RewardsState state;
+
+  @override
+  State<_PurchasesTable> createState() => _PurchasesTableState();
+}
+
+class _PurchasesTableState extends State<_PurchasesTable> {
+  late final TextEditingController _ventorController;
+
+  @override
+  void initState() {
+    super.initState();
+    _ventorController = TextEditingController(
+      text: widget.state.purchasesVentorId ?? '',
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant _PurchasesTable oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final next = widget.state.purchasesVentorId ?? '';
+    if (_ventorController.text != next &&
+        widget.state.purchasesVentorId != oldWidget.state.purchasesVentorId) {
+      _ventorController.text = next;
+    }
+  }
+
+  @override
+  void dispose() {
+    _ventorController.dispose();
+    super.dispose();
+  }
+
+  void _applyFilter({
+    DateTime? from,
+    DateTime? to,
+    bool clearFrom = false,
+    bool clearTo = false,
+  }) {
+    final state = widget.state;
+    context.read<RewardsBloc>().add(
+      RewardsEvent.purchasesFilterChanged(
+        ventorId: _ventorController.text.trim().isEmpty
+            ? null
+            : _ventorController.text.trim(),
+        from: clearFrom ? null : (from ?? state.purchasesFrom),
+        to: clearTo ? null : (to ?? state.purchasesTo),
+      ),
+    );
+  }
+
+  Future<void> _pickFrom() async {
+    final initial = widget.state.purchasesFrom ?? DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: initial,
+      firstDate: DateTime(2020),
+      lastDate: DateTime(2100),
+    );
+    if (picked == null || !mounted) {
+      return;
+    }
+    _applyFilter(from: DateTime(picked.year, picked.month, picked.day));
+  }
+
+  Future<void> _pickTo() async {
+    final initial = widget.state.purchasesTo ?? DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: initial,
+      firstDate: DateTime(2020),
+      lastDate: DateTime(2100),
+    );
+    if (picked == null || !mounted) {
+      return;
+    }
+    _applyFilter(
+      to: DateTime(picked.year, picked.month, picked.day, 23, 59, 59),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final state = widget.state;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 12,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            SizedBox(
+              width: 280,
+              child: TextField(
+                controller: _ventorController,
+                decoration: const InputDecoration(
+                  labelText: 'Ventor ID',
+                  hintText: 'Optional filter',
+                  isDense: true,
+                ),
+                onSubmitted: (_) => _applyFilter(),
+              ),
+            ),
+            OutlinedButton.icon(
+              onPressed: _pickFrom,
+              icon: const Icon(Icons.event_outlined, size: 18),
+              label: Text('From: ${_formatDate(state.purchasesFrom)}'),
+            ),
+            if (state.purchasesFrom != null)
+              IconButton(
+                tooltip: 'Clear from',
+                onPressed: () => _applyFilter(clearFrom: true),
+                icon: const Icon(Icons.clear),
+              ),
+            OutlinedButton.icon(
+              onPressed: _pickTo,
+              icon: const Icon(Icons.event_outlined, size: 18),
+              label: Text('To: ${_formatDate(state.purchasesTo)}'),
+            ),
+            if (state.purchasesTo != null)
+              IconButton(
+                tooltip: 'Clear to',
+                onPressed: () => _applyFilter(clearTo: true),
+                icon: const Icon(Icons.clear),
+              ),
+            FilledButton(
+              onPressed: () => _applyFilter(),
+              child: const Text('Apply'),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Expanded(child: _PurchasesBody(state: state)),
+      ],
+    );
+  }
+}
+
+class _PurchasesBody extends StatelessWidget {
+  const _PurchasesBody({required this.state});
+
+  final RewardsState state;
+
+  @override
+  Widget build(BuildContext context) {
+    if (state.status == ProcessStatus.loading && state.purchases.isEmpty) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    if (state.status == ProcessStatus.error && state.purchases.isEmpty) {
+      return _ErrorBody(
+        message: state.errorMessage ?? 'Failed to load purchases.',
+        onRetry: () => context.read<RewardsBloc>().add(
+          const RewardsEvent.refreshRequested(),
+        ),
+      );
+    }
+
+    if (state.purchases.isEmpty) {
+      return Center(
+        child: Text(
+          'No point purchases found.',
+          style: Theme.of(
+            context,
+          ).textTheme.bodyLarge?.copyWith(color: AppColors.textSecondary),
+        ),
+      );
+    }
+
+    final totalPages = (state.purchasesTotal / state.purchasesPageSize)
+        .ceil()
+        .clamp(1, 9999);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: Card(
+            margin: EdgeInsets.zero,
+            clipBehavior: Clip.antiAlias,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                return SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minWidth: constraints.maxWidth),
+                    child: DataTable(
+                      headingRowColor: WidgetStatePropertyAll(
+                        AppColors.primarySoft.withValues(alpha: 0.4),
+                      ),
+                      columns: const [
+                        DataColumn(label: Text('Purchased')),
+                        DataColumn(label: Text('Ventor')),
+                        DataColumn(label: Text('Package')),
+                        DataColumn(label: Text('Points')),
+                        DataColumn(label: Text('Price')),
+                        DataColumn(label: Text('Provider')),
+                        DataColumn(label: Text('Reference')),
+                        DataColumn(label: Text('Status')),
+                      ],
+                      rows: [
+                        for (final purchase in state.purchases)
+                          DataRow(
+                            cells: [
+                              DataCell(
+                                Text(_formatDateTime(purchase.purchasedAt)),
+                              ),
+                              DataCell(
+                                SelectableText(
+                                  purchase.ventorId,
+                                  style: const TextStyle(
+                                    fontFamily: 'monospace',
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ),
+                              DataCell(
+                                SelectableText(
+                                  purchase.packageCode,
+                                  style: const TextStyle(
+                                    fontFamily: 'monospace',
+                                  ),
+                                ),
+                              ),
+                              DataCell(Text('${purchase.pointsAdded}')),
+                              DataCell(Text(_formatUsd(purchase.priceUsd))),
+                              DataCell(Text(purchase.paymentProvider ?? '—')),
+                              DataCell(
+                                SelectableText(
+                                  purchase.paymentReference ?? '—',
+                                  style: const TextStyle(
+                                    fontFamily: 'monospace',
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ),
+                              DataCell(Text(purchase.status)),
+                            ],
+                          ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        _Pager(
+          page: state.purchasesPage,
+          totalPages: totalPages,
+          total: state.purchasesTotal,
+          onChanged: (page) => context.read<RewardsBloc>().add(
+            RewardsEvent.purchasesPageChanged(page),
           ),
         ),
       ],

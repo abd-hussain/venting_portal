@@ -13,9 +13,1187 @@ part of 'dashboard_stats.dart';
 T _$identity<T>(T value) => value;
 
 /// @nodoc
+mixin _$LifecycleCount {
+
+@JsonKey(name: 'all_time') int get allTime;@JsonKey(name: 'this_month') int get thisMonth;
+/// Create a copy of LifecycleCount
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LifecycleCountCopyWith<LifecycleCount> get copyWith => _$LifecycleCountCopyWithImpl<LifecycleCount>(this as LifecycleCount, _$identity);
+
+  /// Serializes this LifecycleCount to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LifecycleCount&&(identical(other.allTime, allTime) || other.allTime == allTime)&&(identical(other.thisMonth, thisMonth) || other.thisMonth == thisMonth));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,allTime,thisMonth);
+
+@override
+String toString() {
+  return 'LifecycleCount(allTime: $allTime, thisMonth: $thisMonth)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $LifecycleCountCopyWith<$Res>  {
+  factory $LifecycleCountCopyWith(LifecycleCount value, $Res Function(LifecycleCount) _then) = _$LifecycleCountCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(name: 'all_time') int allTime,@JsonKey(name: 'this_month') int thisMonth
+});
+
+
+
+
+}
+/// @nodoc
+class _$LifecycleCountCopyWithImpl<$Res>
+    implements $LifecycleCountCopyWith<$Res> {
+  _$LifecycleCountCopyWithImpl(this._self, this._then);
+
+  final LifecycleCount _self;
+  final $Res Function(LifecycleCount) _then;
+
+/// Create a copy of LifecycleCount
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? allTime = null,Object? thisMonth = null,}) {
+  return _then(_self.copyWith(
+allTime: null == allTime ? _self.allTime : allTime // ignore: cast_nullable_to_non_nullable
+as int,thisMonth: null == thisMonth ? _self.thisMonth : thisMonth // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [LifecycleCount].
+extension LifecycleCountPatterns on LifecycleCount {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _LifecycleCount value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _LifecycleCount() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _LifecycleCount value)  $default,){
+final _that = this;
+switch (_that) {
+case _LifecycleCount():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _LifecycleCount value)?  $default,){
+final _that = this;
+switch (_that) {
+case _LifecycleCount() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'all_time')  int allTime, @JsonKey(name: 'this_month')  int thisMonth)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _LifecycleCount() when $default != null:
+return $default(_that.allTime,_that.thisMonth);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'all_time')  int allTime, @JsonKey(name: 'this_month')  int thisMonth)  $default,) {final _that = this;
+switch (_that) {
+case _LifecycleCount():
+return $default(_that.allTime,_that.thisMonth);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'all_time')  int allTime, @JsonKey(name: 'this_month')  int thisMonth)?  $default,) {final _that = this;
+switch (_that) {
+case _LifecycleCount() when $default != null:
+return $default(_that.allTime,_that.thisMonth);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _LifecycleCount implements LifecycleCount {
+  const _LifecycleCount({@JsonKey(name: 'all_time') this.allTime = 0, @JsonKey(name: 'this_month') this.thisMonth = 0});
+  factory _LifecycleCount.fromJson(Map<String, dynamic> json) => _$LifecycleCountFromJson(json);
+
+@override@JsonKey(name: 'all_time') final  int allTime;
+@override@JsonKey(name: 'this_month') final  int thisMonth;
+
+/// Create a copy of LifecycleCount
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LifecycleCountCopyWith<_LifecycleCount> get copyWith => __$LifecycleCountCopyWithImpl<_LifecycleCount>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$LifecycleCountToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LifecycleCount&&(identical(other.allTime, allTime) || other.allTime == allTime)&&(identical(other.thisMonth, thisMonth) || other.thisMonth == thisMonth));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,allTime,thisMonth);
+
+@override
+String toString() {
+  return 'LifecycleCount(allTime: $allTime, thisMonth: $thisMonth)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LifecycleCountCopyWith<$Res> implements $LifecycleCountCopyWith<$Res> {
+  factory _$LifecycleCountCopyWith(_LifecycleCount value, $Res Function(_LifecycleCount) _then) = __$LifecycleCountCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(name: 'all_time') int allTime,@JsonKey(name: 'this_month') int thisMonth
+});
+
+
+
+
+}
+/// @nodoc
+class __$LifecycleCountCopyWithImpl<$Res>
+    implements _$LifecycleCountCopyWith<$Res> {
+  __$LifecycleCountCopyWithImpl(this._self, this._then);
+
+  final _LifecycleCount _self;
+  final $Res Function(_LifecycleCount) _then;
+
+/// Create a copy of LifecycleCount
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? allTime = null,Object? thisMonth = null,}) {
+  return _then(_LifecycleCount(
+allTime: null == allTime ? _self.allTime : allTime // ignore: cast_nullable_to_non_nullable
+as int,thisMonth: null == thisMonth ? _self.thisMonth : thisMonth // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$LifecycleByRole {
+
+ LifecycleCount? get ventor; LifecycleCount? get listener;
+/// Create a copy of LifecycleByRole
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LifecycleByRoleCopyWith<LifecycleByRole> get copyWith => _$LifecycleByRoleCopyWithImpl<LifecycleByRole>(this as LifecycleByRole, _$identity);
+
+  /// Serializes this LifecycleByRole to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LifecycleByRole&&(identical(other.ventor, ventor) || other.ventor == ventor)&&(identical(other.listener, listener) || other.listener == listener));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,ventor,listener);
+
+@override
+String toString() {
+  return 'LifecycleByRole(ventor: $ventor, listener: $listener)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $LifecycleByRoleCopyWith<$Res>  {
+  factory $LifecycleByRoleCopyWith(LifecycleByRole value, $Res Function(LifecycleByRole) _then) = _$LifecycleByRoleCopyWithImpl;
+@useResult
+$Res call({
+ LifecycleCount? ventor, LifecycleCount? listener
+});
+
+
+$LifecycleCountCopyWith<$Res>? get ventor;$LifecycleCountCopyWith<$Res>? get listener;
+
+}
+/// @nodoc
+class _$LifecycleByRoleCopyWithImpl<$Res>
+    implements $LifecycleByRoleCopyWith<$Res> {
+  _$LifecycleByRoleCopyWithImpl(this._self, this._then);
+
+  final LifecycleByRole _self;
+  final $Res Function(LifecycleByRole) _then;
+
+/// Create a copy of LifecycleByRole
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? ventor = freezed,Object? listener = freezed,}) {
+  return _then(_self.copyWith(
+ventor: freezed == ventor ? _self.ventor : ventor // ignore: cast_nullable_to_non_nullable
+as LifecycleCount?,listener: freezed == listener ? _self.listener : listener // ignore: cast_nullable_to_non_nullable
+as LifecycleCount?,
+  ));
+}
+/// Create a copy of LifecycleByRole
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LifecycleCountCopyWith<$Res>? get ventor {
+    if (_self.ventor == null) {
+    return null;
+  }
+
+  return $LifecycleCountCopyWith<$Res>(_self.ventor!, (value) {
+    return _then(_self.copyWith(ventor: value));
+  });
+}/// Create a copy of LifecycleByRole
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LifecycleCountCopyWith<$Res>? get listener {
+    if (_self.listener == null) {
+    return null;
+  }
+
+  return $LifecycleCountCopyWith<$Res>(_self.listener!, (value) {
+    return _then(_self.copyWith(listener: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [LifecycleByRole].
+extension LifecycleByRolePatterns on LifecycleByRole {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _LifecycleByRole value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _LifecycleByRole() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _LifecycleByRole value)  $default,){
+final _that = this;
+switch (_that) {
+case _LifecycleByRole():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _LifecycleByRole value)?  $default,){
+final _that = this;
+switch (_that) {
+case _LifecycleByRole() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LifecycleCount? ventor,  LifecycleCount? listener)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _LifecycleByRole() when $default != null:
+return $default(_that.ventor,_that.listener);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LifecycleCount? ventor,  LifecycleCount? listener)  $default,) {final _that = this;
+switch (_that) {
+case _LifecycleByRole():
+return $default(_that.ventor,_that.listener);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LifecycleCount? ventor,  LifecycleCount? listener)?  $default,) {final _that = this;
+switch (_that) {
+case _LifecycleByRole() when $default != null:
+return $default(_that.ventor,_that.listener);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _LifecycleByRole implements LifecycleByRole {
+  const _LifecycleByRole({this.ventor, this.listener});
+  factory _LifecycleByRole.fromJson(Map<String, dynamic> json) => _$LifecycleByRoleFromJson(json);
+
+@override final  LifecycleCount? ventor;
+@override final  LifecycleCount? listener;
+
+/// Create a copy of LifecycleByRole
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LifecycleByRoleCopyWith<_LifecycleByRole> get copyWith => __$LifecycleByRoleCopyWithImpl<_LifecycleByRole>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$LifecycleByRoleToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LifecycleByRole&&(identical(other.ventor, ventor) || other.ventor == ventor)&&(identical(other.listener, listener) || other.listener == listener));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,ventor,listener);
+
+@override
+String toString() {
+  return 'LifecycleByRole(ventor: $ventor, listener: $listener)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LifecycleByRoleCopyWith<$Res> implements $LifecycleByRoleCopyWith<$Res> {
+  factory _$LifecycleByRoleCopyWith(_LifecycleByRole value, $Res Function(_LifecycleByRole) _then) = __$LifecycleByRoleCopyWithImpl;
+@override @useResult
+$Res call({
+ LifecycleCount? ventor, LifecycleCount? listener
+});
+
+
+@override $LifecycleCountCopyWith<$Res>? get ventor;@override $LifecycleCountCopyWith<$Res>? get listener;
+
+}
+/// @nodoc
+class __$LifecycleByRoleCopyWithImpl<$Res>
+    implements _$LifecycleByRoleCopyWith<$Res> {
+  __$LifecycleByRoleCopyWithImpl(this._self, this._then);
+
+  final _LifecycleByRole _self;
+  final $Res Function(_LifecycleByRole) _then;
+
+/// Create a copy of LifecycleByRole
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? ventor = freezed,Object? listener = freezed,}) {
+  return _then(_LifecycleByRole(
+ventor: freezed == ventor ? _self.ventor : ventor // ignore: cast_nullable_to_non_nullable
+as LifecycleCount?,listener: freezed == listener ? _self.listener : listener // ignore: cast_nullable_to_non_nullable
+as LifecycleCount?,
+  ));
+}
+
+/// Create a copy of LifecycleByRole
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LifecycleCountCopyWith<$Res>? get ventor {
+    if (_self.ventor == null) {
+    return null;
+  }
+
+  return $LifecycleCountCopyWith<$Res>(_self.ventor!, (value) {
+    return _then(_self.copyWith(ventor: value));
+  });
+}/// Create a copy of LifecycleByRole
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LifecycleCountCopyWith<$Res>? get listener {
+    if (_self.listener == null) {
+    return null;
+  }
+
+  return $LifecycleCountCopyWith<$Res>(_self.listener!, (value) {
+    return _then(_self.copyWith(listener: value));
+  });
+}
+}
+
+
+/// @nodoc
+mixin _$LifecycleMetric {
+
+@JsonKey(name: 'all_time') int get allTime;@JsonKey(name: 'this_month') int get thisMonth;@JsonKey(name: 'by_role') LifecycleByRole? get byRole;
+/// Create a copy of LifecycleMetric
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LifecycleMetricCopyWith<LifecycleMetric> get copyWith => _$LifecycleMetricCopyWithImpl<LifecycleMetric>(this as LifecycleMetric, _$identity);
+
+  /// Serializes this LifecycleMetric to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LifecycleMetric&&(identical(other.allTime, allTime) || other.allTime == allTime)&&(identical(other.thisMonth, thisMonth) || other.thisMonth == thisMonth)&&(identical(other.byRole, byRole) || other.byRole == byRole));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,allTime,thisMonth,byRole);
+
+@override
+String toString() {
+  return 'LifecycleMetric(allTime: $allTime, thisMonth: $thisMonth, byRole: $byRole)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $LifecycleMetricCopyWith<$Res>  {
+  factory $LifecycleMetricCopyWith(LifecycleMetric value, $Res Function(LifecycleMetric) _then) = _$LifecycleMetricCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(name: 'all_time') int allTime,@JsonKey(name: 'this_month') int thisMonth,@JsonKey(name: 'by_role') LifecycleByRole? byRole
+});
+
+
+$LifecycleByRoleCopyWith<$Res>? get byRole;
+
+}
+/// @nodoc
+class _$LifecycleMetricCopyWithImpl<$Res>
+    implements $LifecycleMetricCopyWith<$Res> {
+  _$LifecycleMetricCopyWithImpl(this._self, this._then);
+
+  final LifecycleMetric _self;
+  final $Res Function(LifecycleMetric) _then;
+
+/// Create a copy of LifecycleMetric
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? allTime = null,Object? thisMonth = null,Object? byRole = freezed,}) {
+  return _then(_self.copyWith(
+allTime: null == allTime ? _self.allTime : allTime // ignore: cast_nullable_to_non_nullable
+as int,thisMonth: null == thisMonth ? _self.thisMonth : thisMonth // ignore: cast_nullable_to_non_nullable
+as int,byRole: freezed == byRole ? _self.byRole : byRole // ignore: cast_nullable_to_non_nullable
+as LifecycleByRole?,
+  ));
+}
+/// Create a copy of LifecycleMetric
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LifecycleByRoleCopyWith<$Res>? get byRole {
+    if (_self.byRole == null) {
+    return null;
+  }
+
+  return $LifecycleByRoleCopyWith<$Res>(_self.byRole!, (value) {
+    return _then(_self.copyWith(byRole: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [LifecycleMetric].
+extension LifecycleMetricPatterns on LifecycleMetric {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _LifecycleMetric value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _LifecycleMetric() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _LifecycleMetric value)  $default,){
+final _that = this;
+switch (_that) {
+case _LifecycleMetric():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _LifecycleMetric value)?  $default,){
+final _that = this;
+switch (_that) {
+case _LifecycleMetric() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'all_time')  int allTime, @JsonKey(name: 'this_month')  int thisMonth, @JsonKey(name: 'by_role')  LifecycleByRole? byRole)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _LifecycleMetric() when $default != null:
+return $default(_that.allTime,_that.thisMonth,_that.byRole);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'all_time')  int allTime, @JsonKey(name: 'this_month')  int thisMonth, @JsonKey(name: 'by_role')  LifecycleByRole? byRole)  $default,) {final _that = this;
+switch (_that) {
+case _LifecycleMetric():
+return $default(_that.allTime,_that.thisMonth,_that.byRole);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'all_time')  int allTime, @JsonKey(name: 'this_month')  int thisMonth, @JsonKey(name: 'by_role')  LifecycleByRole? byRole)?  $default,) {final _that = this;
+switch (_that) {
+case _LifecycleMetric() when $default != null:
+return $default(_that.allTime,_that.thisMonth,_that.byRole);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _LifecycleMetric implements LifecycleMetric {
+  const _LifecycleMetric({@JsonKey(name: 'all_time') this.allTime = 0, @JsonKey(name: 'this_month') this.thisMonth = 0, @JsonKey(name: 'by_role') this.byRole});
+  factory _LifecycleMetric.fromJson(Map<String, dynamic> json) => _$LifecycleMetricFromJson(json);
+
+@override@JsonKey(name: 'all_time') final  int allTime;
+@override@JsonKey(name: 'this_month') final  int thisMonth;
+@override@JsonKey(name: 'by_role') final  LifecycleByRole? byRole;
+
+/// Create a copy of LifecycleMetric
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LifecycleMetricCopyWith<_LifecycleMetric> get copyWith => __$LifecycleMetricCopyWithImpl<_LifecycleMetric>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$LifecycleMetricToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LifecycleMetric&&(identical(other.allTime, allTime) || other.allTime == allTime)&&(identical(other.thisMonth, thisMonth) || other.thisMonth == thisMonth)&&(identical(other.byRole, byRole) || other.byRole == byRole));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,allTime,thisMonth,byRole);
+
+@override
+String toString() {
+  return 'LifecycleMetric(allTime: $allTime, thisMonth: $thisMonth, byRole: $byRole)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LifecycleMetricCopyWith<$Res> implements $LifecycleMetricCopyWith<$Res> {
+  factory _$LifecycleMetricCopyWith(_LifecycleMetric value, $Res Function(_LifecycleMetric) _then) = __$LifecycleMetricCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(name: 'all_time') int allTime,@JsonKey(name: 'this_month') int thisMonth,@JsonKey(name: 'by_role') LifecycleByRole? byRole
+});
+
+
+@override $LifecycleByRoleCopyWith<$Res>? get byRole;
+
+}
+/// @nodoc
+class __$LifecycleMetricCopyWithImpl<$Res>
+    implements _$LifecycleMetricCopyWith<$Res> {
+  __$LifecycleMetricCopyWithImpl(this._self, this._then);
+
+  final _LifecycleMetric _self;
+  final $Res Function(_LifecycleMetric) _then;
+
+/// Create a copy of LifecycleMetric
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? allTime = null,Object? thisMonth = null,Object? byRole = freezed,}) {
+  return _then(_LifecycleMetric(
+allTime: null == allTime ? _self.allTime : allTime // ignore: cast_nullable_to_non_nullable
+as int,thisMonth: null == thisMonth ? _self.thisMonth : thisMonth // ignore: cast_nullable_to_non_nullable
+as int,byRole: freezed == byRole ? _self.byRole : byRole // ignore: cast_nullable_to_non_nullable
+as LifecycleByRole?,
+  ));
+}
+
+/// Create a copy of LifecycleMetric
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LifecycleByRoleCopyWith<$Res>? get byRole {
+    if (_self.byRole == null) {
+    return null;
+  }
+
+  return $LifecycleByRoleCopyWith<$Res>(_self.byRole!, (value) {
+    return _then(_self.copyWith(byRole: value));
+  });
+}
+}
+
+
+/// @nodoc
+mixin _$UserLifecycleStats {
+
+ LifecycleMetric get registrations;@JsonKey(name: 'account_deletions') LifecycleMetric get accountDeletions;@JsonKey(name: 'net_this_month') int get netThisMonth;
+/// Create a copy of UserLifecycleStats
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UserLifecycleStatsCopyWith<UserLifecycleStats> get copyWith => _$UserLifecycleStatsCopyWithImpl<UserLifecycleStats>(this as UserLifecycleStats, _$identity);
+
+  /// Serializes this UserLifecycleStats to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserLifecycleStats&&(identical(other.registrations, registrations) || other.registrations == registrations)&&(identical(other.accountDeletions, accountDeletions) || other.accountDeletions == accountDeletions)&&(identical(other.netThisMonth, netThisMonth) || other.netThisMonth == netThisMonth));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,registrations,accountDeletions,netThisMonth);
+
+@override
+String toString() {
+  return 'UserLifecycleStats(registrations: $registrations, accountDeletions: $accountDeletions, netThisMonth: $netThisMonth)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $UserLifecycleStatsCopyWith<$Res>  {
+  factory $UserLifecycleStatsCopyWith(UserLifecycleStats value, $Res Function(UserLifecycleStats) _then) = _$UserLifecycleStatsCopyWithImpl;
+@useResult
+$Res call({
+ LifecycleMetric registrations,@JsonKey(name: 'account_deletions') LifecycleMetric accountDeletions,@JsonKey(name: 'net_this_month') int netThisMonth
+});
+
+
+$LifecycleMetricCopyWith<$Res> get registrations;$LifecycleMetricCopyWith<$Res> get accountDeletions;
+
+}
+/// @nodoc
+class _$UserLifecycleStatsCopyWithImpl<$Res>
+    implements $UserLifecycleStatsCopyWith<$Res> {
+  _$UserLifecycleStatsCopyWithImpl(this._self, this._then);
+
+  final UserLifecycleStats _self;
+  final $Res Function(UserLifecycleStats) _then;
+
+/// Create a copy of UserLifecycleStats
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? registrations = null,Object? accountDeletions = null,Object? netThisMonth = null,}) {
+  return _then(_self.copyWith(
+registrations: null == registrations ? _self.registrations : registrations // ignore: cast_nullable_to_non_nullable
+as LifecycleMetric,accountDeletions: null == accountDeletions ? _self.accountDeletions : accountDeletions // ignore: cast_nullable_to_non_nullable
+as LifecycleMetric,netThisMonth: null == netThisMonth ? _self.netThisMonth : netThisMonth // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+/// Create a copy of UserLifecycleStats
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LifecycleMetricCopyWith<$Res> get registrations {
+  
+  return $LifecycleMetricCopyWith<$Res>(_self.registrations, (value) {
+    return _then(_self.copyWith(registrations: value));
+  });
+}/// Create a copy of UserLifecycleStats
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LifecycleMetricCopyWith<$Res> get accountDeletions {
+  
+  return $LifecycleMetricCopyWith<$Res>(_self.accountDeletions, (value) {
+    return _then(_self.copyWith(accountDeletions: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [UserLifecycleStats].
+extension UserLifecycleStatsPatterns on UserLifecycleStats {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _UserLifecycleStats value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _UserLifecycleStats() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _UserLifecycleStats value)  $default,){
+final _that = this;
+switch (_that) {
+case _UserLifecycleStats():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _UserLifecycleStats value)?  $default,){
+final _that = this;
+switch (_that) {
+case _UserLifecycleStats() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LifecycleMetric registrations, @JsonKey(name: 'account_deletions')  LifecycleMetric accountDeletions, @JsonKey(name: 'net_this_month')  int netThisMonth)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _UserLifecycleStats() when $default != null:
+return $default(_that.registrations,_that.accountDeletions,_that.netThisMonth);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LifecycleMetric registrations, @JsonKey(name: 'account_deletions')  LifecycleMetric accountDeletions, @JsonKey(name: 'net_this_month')  int netThisMonth)  $default,) {final _that = this;
+switch (_that) {
+case _UserLifecycleStats():
+return $default(_that.registrations,_that.accountDeletions,_that.netThisMonth);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LifecycleMetric registrations, @JsonKey(name: 'account_deletions')  LifecycleMetric accountDeletions, @JsonKey(name: 'net_this_month')  int netThisMonth)?  $default,) {final _that = this;
+switch (_that) {
+case _UserLifecycleStats() when $default != null:
+return $default(_that.registrations,_that.accountDeletions,_that.netThisMonth);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _UserLifecycleStats implements UserLifecycleStats {
+  const _UserLifecycleStats({required this.registrations, @JsonKey(name: 'account_deletions') required this.accountDeletions, @JsonKey(name: 'net_this_month') this.netThisMonth = 0});
+  factory _UserLifecycleStats.fromJson(Map<String, dynamic> json) => _$UserLifecycleStatsFromJson(json);
+
+@override final  LifecycleMetric registrations;
+@override@JsonKey(name: 'account_deletions') final  LifecycleMetric accountDeletions;
+@override@JsonKey(name: 'net_this_month') final  int netThisMonth;
+
+/// Create a copy of UserLifecycleStats
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$UserLifecycleStatsCopyWith<_UserLifecycleStats> get copyWith => __$UserLifecycleStatsCopyWithImpl<_UserLifecycleStats>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$UserLifecycleStatsToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserLifecycleStats&&(identical(other.registrations, registrations) || other.registrations == registrations)&&(identical(other.accountDeletions, accountDeletions) || other.accountDeletions == accountDeletions)&&(identical(other.netThisMonth, netThisMonth) || other.netThisMonth == netThisMonth));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,registrations,accountDeletions,netThisMonth);
+
+@override
+String toString() {
+  return 'UserLifecycleStats(registrations: $registrations, accountDeletions: $accountDeletions, netThisMonth: $netThisMonth)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$UserLifecycleStatsCopyWith<$Res> implements $UserLifecycleStatsCopyWith<$Res> {
+  factory _$UserLifecycleStatsCopyWith(_UserLifecycleStats value, $Res Function(_UserLifecycleStats) _then) = __$UserLifecycleStatsCopyWithImpl;
+@override @useResult
+$Res call({
+ LifecycleMetric registrations,@JsonKey(name: 'account_deletions') LifecycleMetric accountDeletions,@JsonKey(name: 'net_this_month') int netThisMonth
+});
+
+
+@override $LifecycleMetricCopyWith<$Res> get registrations;@override $LifecycleMetricCopyWith<$Res> get accountDeletions;
+
+}
+/// @nodoc
+class __$UserLifecycleStatsCopyWithImpl<$Res>
+    implements _$UserLifecycleStatsCopyWith<$Res> {
+  __$UserLifecycleStatsCopyWithImpl(this._self, this._then);
+
+  final _UserLifecycleStats _self;
+  final $Res Function(_UserLifecycleStats) _then;
+
+/// Create a copy of UserLifecycleStats
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? registrations = null,Object? accountDeletions = null,Object? netThisMonth = null,}) {
+  return _then(_UserLifecycleStats(
+registrations: null == registrations ? _self.registrations : registrations // ignore: cast_nullable_to_non_nullable
+as LifecycleMetric,accountDeletions: null == accountDeletions ? _self.accountDeletions : accountDeletions // ignore: cast_nullable_to_non_nullable
+as LifecycleMetric,netThisMonth: null == netThisMonth ? _self.netThisMonth : netThisMonth // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+/// Create a copy of UserLifecycleStats
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LifecycleMetricCopyWith<$Res> get registrations {
+  
+  return $LifecycleMetricCopyWith<$Res>(_self.registrations, (value) {
+    return _then(_self.copyWith(registrations: value));
+  });
+}/// Create a copy of UserLifecycleStats
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LifecycleMetricCopyWith<$Res> get accountDeletions {
+  
+  return $LifecycleMetricCopyWith<$Res>(_self.accountDeletions, (value) {
+    return _then(_self.copyWith(accountDeletions: value));
+  });
+}
+}
+
+
+/// @nodoc
 mixin _$OverviewStats {
 
- int get users;@JsonKey(name: 'sessions_today') int get sessionsToday; double get gmv;@JsonKey(name: 'pending_reviews') int get pendingReviews;@JsonKey(name: 'open_reports') int get openReports;
+ int get users;@JsonKey(name: 'sessions_today') int get sessionsToday; double get gmv;@JsonKey(name: 'pending_reviews') int get pendingReviews;@JsonKey(name: 'open_reports') int get openReports;@JsonKey(name: 'user_lifecycle') UserLifecycleStats? get userLifecycle;
 /// Create a copy of OverviewStats
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +1206,16 @@ $OverviewStatsCopyWith<OverviewStats> get copyWith => _$OverviewStatsCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OverviewStats&&(identical(other.users, users) || other.users == users)&&(identical(other.sessionsToday, sessionsToday) || other.sessionsToday == sessionsToday)&&(identical(other.gmv, gmv) || other.gmv == gmv)&&(identical(other.pendingReviews, pendingReviews) || other.pendingReviews == pendingReviews)&&(identical(other.openReports, openReports) || other.openReports == openReports));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OverviewStats&&(identical(other.users, users) || other.users == users)&&(identical(other.sessionsToday, sessionsToday) || other.sessionsToday == sessionsToday)&&(identical(other.gmv, gmv) || other.gmv == gmv)&&(identical(other.pendingReviews, pendingReviews) || other.pendingReviews == pendingReviews)&&(identical(other.openReports, openReports) || other.openReports == openReports)&&(identical(other.userLifecycle, userLifecycle) || other.userLifecycle == userLifecycle));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,users,sessionsToday,gmv,pendingReviews,openReports);
+int get hashCode => Object.hash(runtimeType,users,sessionsToday,gmv,pendingReviews,openReports,userLifecycle);
 
 @override
 String toString() {
-  return 'OverviewStats(users: $users, sessionsToday: $sessionsToday, gmv: $gmv, pendingReviews: $pendingReviews, openReports: $openReports)';
+  return 'OverviewStats(users: $users, sessionsToday: $sessionsToday, gmv: $gmv, pendingReviews: $pendingReviews, openReports: $openReports, userLifecycle: $userLifecycle)';
 }
 
 
@@ -48,11 +1226,11 @@ abstract mixin class $OverviewStatsCopyWith<$Res>  {
   factory $OverviewStatsCopyWith(OverviewStats value, $Res Function(OverviewStats) _then) = _$OverviewStatsCopyWithImpl;
 @useResult
 $Res call({
- int users,@JsonKey(name: 'sessions_today') int sessionsToday, double gmv,@JsonKey(name: 'pending_reviews') int pendingReviews,@JsonKey(name: 'open_reports') int openReports
+ int users,@JsonKey(name: 'sessions_today') int sessionsToday, double gmv,@JsonKey(name: 'pending_reviews') int pendingReviews,@JsonKey(name: 'open_reports') int openReports,@JsonKey(name: 'user_lifecycle') UserLifecycleStats? userLifecycle
 });
 
 
-
+$UserLifecycleStatsCopyWith<$Res>? get userLifecycle;
 
 }
 /// @nodoc
@@ -65,17 +1243,30 @@ class _$OverviewStatsCopyWithImpl<$Res>
 
 /// Create a copy of OverviewStats
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? users = null,Object? sessionsToday = null,Object? gmv = null,Object? pendingReviews = null,Object? openReports = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? users = null,Object? sessionsToday = null,Object? gmv = null,Object? pendingReviews = null,Object? openReports = null,Object? userLifecycle = freezed,}) {
   return _then(_self.copyWith(
 users: null == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
 as int,sessionsToday: null == sessionsToday ? _self.sessionsToday : sessionsToday // ignore: cast_nullable_to_non_nullable
 as int,gmv: null == gmv ? _self.gmv : gmv // ignore: cast_nullable_to_non_nullable
 as double,pendingReviews: null == pendingReviews ? _self.pendingReviews : pendingReviews // ignore: cast_nullable_to_non_nullable
 as int,openReports: null == openReports ? _self.openReports : openReports // ignore: cast_nullable_to_non_nullable
-as int,
+as int,userLifecycle: freezed == userLifecycle ? _self.userLifecycle : userLifecycle // ignore: cast_nullable_to_non_nullable
+as UserLifecycleStats?,
   ));
 }
+/// Create a copy of OverviewStats
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UserLifecycleStatsCopyWith<$Res>? get userLifecycle {
+    if (_self.userLifecycle == null) {
+    return null;
+  }
 
+  return $UserLifecycleStatsCopyWith<$Res>(_self.userLifecycle!, (value) {
+    return _then(_self.copyWith(userLifecycle: value));
+  });
+}
 }
 
 
@@ -157,10 +1348,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int users, @JsonKey(name: 'sessions_today')  int sessionsToday,  double gmv, @JsonKey(name: 'pending_reviews')  int pendingReviews, @JsonKey(name: 'open_reports')  int openReports)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int users, @JsonKey(name: 'sessions_today')  int sessionsToday,  double gmv, @JsonKey(name: 'pending_reviews')  int pendingReviews, @JsonKey(name: 'open_reports')  int openReports, @JsonKey(name: 'user_lifecycle')  UserLifecycleStats? userLifecycle)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OverviewStats() when $default != null:
-return $default(_that.users,_that.sessionsToday,_that.gmv,_that.pendingReviews,_that.openReports);case _:
+return $default(_that.users,_that.sessionsToday,_that.gmv,_that.pendingReviews,_that.openReports,_that.userLifecycle);case _:
   return orElse();
 
 }
@@ -178,10 +1369,10 @@ return $default(_that.users,_that.sessionsToday,_that.gmv,_that.pendingReviews,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int users, @JsonKey(name: 'sessions_today')  int sessionsToday,  double gmv, @JsonKey(name: 'pending_reviews')  int pendingReviews, @JsonKey(name: 'open_reports')  int openReports)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int users, @JsonKey(name: 'sessions_today')  int sessionsToday,  double gmv, @JsonKey(name: 'pending_reviews')  int pendingReviews, @JsonKey(name: 'open_reports')  int openReports, @JsonKey(name: 'user_lifecycle')  UserLifecycleStats? userLifecycle)  $default,) {final _that = this;
 switch (_that) {
 case _OverviewStats():
-return $default(_that.users,_that.sessionsToday,_that.gmv,_that.pendingReviews,_that.openReports);case _:
+return $default(_that.users,_that.sessionsToday,_that.gmv,_that.pendingReviews,_that.openReports,_that.userLifecycle);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -198,10 +1389,10 @@ return $default(_that.users,_that.sessionsToday,_that.gmv,_that.pendingReviews,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int users, @JsonKey(name: 'sessions_today')  int sessionsToday,  double gmv, @JsonKey(name: 'pending_reviews')  int pendingReviews, @JsonKey(name: 'open_reports')  int openReports)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int users, @JsonKey(name: 'sessions_today')  int sessionsToday,  double gmv, @JsonKey(name: 'pending_reviews')  int pendingReviews, @JsonKey(name: 'open_reports')  int openReports, @JsonKey(name: 'user_lifecycle')  UserLifecycleStats? userLifecycle)?  $default,) {final _that = this;
 switch (_that) {
 case _OverviewStats() when $default != null:
-return $default(_that.users,_that.sessionsToday,_that.gmv,_that.pendingReviews,_that.openReports);case _:
+return $default(_that.users,_that.sessionsToday,_that.gmv,_that.pendingReviews,_that.openReports,_that.userLifecycle);case _:
   return null;
 
 }
@@ -213,7 +1404,7 @@ return $default(_that.users,_that.sessionsToday,_that.gmv,_that.pendingReviews,_
 @JsonSerializable()
 
 class _OverviewStats implements OverviewStats {
-  const _OverviewStats({this.users = 0, @JsonKey(name: 'sessions_today') this.sessionsToday = 0, this.gmv = 0, @JsonKey(name: 'pending_reviews') this.pendingReviews = 0, @JsonKey(name: 'open_reports') this.openReports = 0});
+  const _OverviewStats({this.users = 0, @JsonKey(name: 'sessions_today') this.sessionsToday = 0, this.gmv = 0, @JsonKey(name: 'pending_reviews') this.pendingReviews = 0, @JsonKey(name: 'open_reports') this.openReports = 0, @JsonKey(name: 'user_lifecycle') this.userLifecycle});
   factory _OverviewStats.fromJson(Map<String, dynamic> json) => _$OverviewStatsFromJson(json);
 
 @override@JsonKey() final  int users;
@@ -221,6 +1412,7 @@ class _OverviewStats implements OverviewStats {
 @override@JsonKey() final  double gmv;
 @override@JsonKey(name: 'pending_reviews') final  int pendingReviews;
 @override@JsonKey(name: 'open_reports') final  int openReports;
+@override@JsonKey(name: 'user_lifecycle') final  UserLifecycleStats? userLifecycle;
 
 /// Create a copy of OverviewStats
 /// with the given fields replaced by the non-null parameter values.
@@ -235,16 +1427,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OverviewStats&&(identical(other.users, users) || other.users == users)&&(identical(other.sessionsToday, sessionsToday) || other.sessionsToday == sessionsToday)&&(identical(other.gmv, gmv) || other.gmv == gmv)&&(identical(other.pendingReviews, pendingReviews) || other.pendingReviews == pendingReviews)&&(identical(other.openReports, openReports) || other.openReports == openReports));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OverviewStats&&(identical(other.users, users) || other.users == users)&&(identical(other.sessionsToday, sessionsToday) || other.sessionsToday == sessionsToday)&&(identical(other.gmv, gmv) || other.gmv == gmv)&&(identical(other.pendingReviews, pendingReviews) || other.pendingReviews == pendingReviews)&&(identical(other.openReports, openReports) || other.openReports == openReports)&&(identical(other.userLifecycle, userLifecycle) || other.userLifecycle == userLifecycle));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,users,sessionsToday,gmv,pendingReviews,openReports);
+int get hashCode => Object.hash(runtimeType,users,sessionsToday,gmv,pendingReviews,openReports,userLifecycle);
 
 @override
 String toString() {
-  return 'OverviewStats(users: $users, sessionsToday: $sessionsToday, gmv: $gmv, pendingReviews: $pendingReviews, openReports: $openReports)';
+  return 'OverviewStats(users: $users, sessionsToday: $sessionsToday, gmv: $gmv, pendingReviews: $pendingReviews, openReports: $openReports, userLifecycle: $userLifecycle)';
 }
 
 
@@ -255,11 +1447,11 @@ abstract mixin class _$OverviewStatsCopyWith<$Res> implements $OverviewStatsCopy
   factory _$OverviewStatsCopyWith(_OverviewStats value, $Res Function(_OverviewStats) _then) = __$OverviewStatsCopyWithImpl;
 @override @useResult
 $Res call({
- int users,@JsonKey(name: 'sessions_today') int sessionsToday, double gmv,@JsonKey(name: 'pending_reviews') int pendingReviews,@JsonKey(name: 'open_reports') int openReports
+ int users,@JsonKey(name: 'sessions_today') int sessionsToday, double gmv,@JsonKey(name: 'pending_reviews') int pendingReviews,@JsonKey(name: 'open_reports') int openReports,@JsonKey(name: 'user_lifecycle') UserLifecycleStats? userLifecycle
 });
 
 
-
+@override $UserLifecycleStatsCopyWith<$Res>? get userLifecycle;
 
 }
 /// @nodoc
@@ -272,18 +1464,31 @@ class __$OverviewStatsCopyWithImpl<$Res>
 
 /// Create a copy of OverviewStats
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? users = null,Object? sessionsToday = null,Object? gmv = null,Object? pendingReviews = null,Object? openReports = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? users = null,Object? sessionsToday = null,Object? gmv = null,Object? pendingReviews = null,Object? openReports = null,Object? userLifecycle = freezed,}) {
   return _then(_OverviewStats(
 users: null == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
 as int,sessionsToday: null == sessionsToday ? _self.sessionsToday : sessionsToday // ignore: cast_nullable_to_non_nullable
 as int,gmv: null == gmv ? _self.gmv : gmv // ignore: cast_nullable_to_non_nullable
 as double,pendingReviews: null == pendingReviews ? _self.pendingReviews : pendingReviews // ignore: cast_nullable_to_non_nullable
 as int,openReports: null == openReports ? _self.openReports : openReports // ignore: cast_nullable_to_non_nullable
-as int,
+as int,userLifecycle: freezed == userLifecycle ? _self.userLifecycle : userLifecycle // ignore: cast_nullable_to_non_nullable
+as UserLifecycleStats?,
   ));
 }
 
+/// Create a copy of OverviewStats
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UserLifecycleStatsCopyWith<$Res>? get userLifecycle {
+    if (_self.userLifecycle == null) {
+    return null;
+  }
 
+  return $UserLifecycleStatsCopyWith<$Res>(_self.userLifecycle!, (value) {
+    return _then(_self.copyWith(userLifecycle: value));
+  });
+}
 }
 
 
