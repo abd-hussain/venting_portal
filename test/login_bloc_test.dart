@@ -6,6 +6,7 @@ import 'package:venting_portal/domain/data/store/in_memory_portal_data_store.dar
 import 'package:venting_portal/domain/enums/process_status.dart';
 import 'package:venting_portal/domain/services/admin_session_storage_service.dart';
 import 'package:venting_portal/domain/services/login_credentials_storage_service.dart';
+import 'package:venting_portal/domain/services/portal_ga_service.dart';
 import 'package:venting_portal/domain/services/session_service.dart';
 import 'package:venting_portal/presentation/auth/login/bloc/login_bloc.dart';
 import 'package:venting_portal/presentation/auth/login/bloc/login_event.dart';
@@ -21,6 +22,7 @@ void main() {
       sessionService,
       sessionStorage,
       LoginCredentialsStorageService(preferences),
+      PortalGaService(),
     );
 
     loginBloc.add(const LoginEvent.emailChanged('super@venting.app'));

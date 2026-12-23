@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:venting_portal/di/di_container.dart';
 import 'package:venting_portal/domain/enums/process_status.dart';
 import 'package:venting_portal/domain/repositories/auth_repository.dart';
 import 'package:venting_portal/domain/services/admin_session_storage_service.dart';
@@ -15,6 +14,7 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
     this._sessionService,
     this._sessionStorage,
     this._credentialsStorage,
+    this._gaService,
   ) : super(const LoginState()) {
     on<LoginEvent>((event, emit) async {
       await event.map(
@@ -33,6 +33,7 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
   final SessionService _sessionService;
   final AdminSessionStorageService _sessionStorage;
   final LoginCredentialsStorageService _credentialsStorage;
+  final PortalGaService _gaService;
 
   Future<void> _hydrateCredentials(Emitter<LoginState> emit) async {
     final saved = _credentialsStorage.load();
@@ -70,10 +71,9 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
         );
         _sessionService.setSession(session);
         await _sessionStorage.saveSession(session);
-        final ga = diContainer<PortalGaService>();
-        await ga.ensureInitialized();
-        ga.syncCurrentUser();
-        ga.logAdminLogin(roles: session.user.roles);
+        await _gaService.ensureInitialized();
+        _gaService.syncCurrentUser();
+        _gaService.logAdminLogin(roles: session.user.roles);
         emit(state.copyWith(status: ProcessStatus.success));
       },
     );

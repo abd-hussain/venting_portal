@@ -223,6 +223,7 @@ Future<void> configureDependencies(AppConfig config) async {
         diContainer<SessionService>(),
         diContainer<AdminSessionStorageService>(),
         diContainer<LoginCredentialsStorageService>(),
+        diContainer<PortalGaService>(),
       ),
     )
     ..registerFactory(() => StaffBloc(diContainer<StaffRepository>()))
