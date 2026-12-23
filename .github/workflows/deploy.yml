@@ -1,0 +1,78 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches:
+      - dev # dev portal
+      - main # production portal; only the founder merges here
+
+concurrency:
+  group: heroku-deploy-portal-${{ github.ref_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.41.7" # keep in sync with FLUTTER_IMAGE in the Dockerfile
+          channel: stable
+          cache: true
+
+      - name: Install packages
+        run: flutter pub get
+
+      - name: Generate code
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Heroku refuses a push without the full history
+
+      - name: Deploy to Heroku
+        env:
+          BRANCH: ${{ github.ref_name }}
+          HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
+          DEV_APP: ${{ secrets.HEROKU_APP_NAME || 'venting-admin-portal' }}
+          PROD_APP: ${{ secrets.HEROKU_APP_NAME_PROD }}
+          PROD_API_URL: ${{ vars.PROD_API_URL }}
+        run: |
+          set -euo pipefail
+          need() { if [ -z "$2" ]; then echo "::error::Missing $1. Add it on GitHub: Settings, Secrets and variables, Actions."; exit 1; fi; }
+
+          need "the secret HEROKU_API_KEY" "$HEROKU_API_KEY"
+          if [ "$BRANCH" = "main" ]; then
+            need "the secret HEROKU_APP_NAME_PROD" "$PROD_APP"
+            need "the variable PROD_API_URL" "$PROD_API_URL"
+            if [ "$PROD_APP" = "$DEV_APP" ]; then echo "::error::Production and dev must be two different Heroku apps."; exit 1; fi
+            APP="$PROD_APP"
+            # Only this build gets the production address; the repository keeps the dev one.
+            sed -i "s|^\( *BASE_URL:\).*|\1 ${PROD_API_URL}|" heroku.yml
+            grep -qF "BASE_URL: ${PROD_API_URL}" heroku.yml
+            git -c user.name=pipeline -c user.email=pipeline@users.noreply.github.com commit -qam "Use the production API address"
+          else
+            APP="$DEV_APP"
+          fi
+
+          git remote add heroku "https://heroku:${HEROKU_API_KEY}@git.heroku.com/${APP}.git"
+          # Heroku always builds from its main branch. The push fails when the Docker build fails.
+          git push heroku HEAD:refs/heads/main --force

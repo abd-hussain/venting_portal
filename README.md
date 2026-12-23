@@ -154,36 +154,25 @@ flutter run -d chrome
 flutter run -d chrome --dart-define=BASE_URL=http://localhost:8000
 ```
 
-### Deploy to Heroku (portal web app)
+### Deploy (automatic)
 
-The portal is a **separate** Heroku app from the API. It serves Flutter web via Docker + nginx and calls `https://venting-3a5ebaed4621.herokuapp.com/v1/admin/*`.
+`.github/workflows/deploy.yml` tests every push, then publishes it to Heroku (`heroku.yml` + `Dockerfile`).
 
-| Piece | Value |
-|-------|--------|
-| Portal app (default) | `venting-admin-portal` |
-| API | `https://venting-3a5ebaed4621.herokuapp.com` |
-| Stack | `container` (`heroku.yml` + `Dockerfile`) |
+| Branch | Portal | API |
+|--------|--------|-----|
+| `dev` | `https://venting-admin-portal-eb68031dc511.herokuapp.com` | `BASE_URL` in `heroku.yml` |
+| `main` | the Heroku app in `HEROKU_APP_NAME_PROD` | `PROD_API_URL` |
 
-**One-time / deploy**
+On GitHub, under Settings, Secrets and variables, Actions:
 
-```bash
-heroku login
-chmod +x scripts/deploy_heroku.sh
-./scripts/deploy_heroku.sh
-# or: APP_NAME=my-portal ./scripts/deploy_heroku.sh
-```
+| Name | Kind | Needed for |
+|------|------|------------|
+| `HEROKU_API_KEY` | secret | both |
+| `HEROKU_APP_NAME` | secret, optional | `dev` (default `venting-admin-portal`) |
+| `HEROKU_APP_NAME_PROD` | secret | `main` |
+| `PROD_API_URL` | variable | `main` |
 
-Manual equivalent:
-
-```bash
-heroku create venting-admin-portal --stack container
-heroku git:remote -a venting-admin-portal
-git push heroku HEAD:main
-heroku open
-```
-
-Portal URL: `https://venting-admin-portal-eb68031dc511.herokuapp.com`  
-(also: `https://venting-admin-portal.herokuapp.com` if DNS alias is active)
+A new Heroku app must use the container stack: `heroku create <name> --stack container`.
 
 ### Custom domain (`admin.venting.app`)
 
@@ -206,7 +195,7 @@ Favicon / PWA icons are already in `web/` — once the custom domain resolves, t
 
 **Looker Studio on `/analytics`:** expose `looker_studio_url` from A97 (alongside `measurement_id`), or leave empty and use the DebugView checklist on that page to verify §9.4 events (`admin_login`, `review_approve` / `review_reject`, `payout_decide`, `user_moderate`, `config_update`, `broadcast_sent`).
 
-To point at a different API, change the `BASE_URL` build-arg in [`Dockerfile`](Dockerfile) (default is already the Heroku API) and redeploy. CORS on the API already allows browser origins (`cors_origins=["*"]`).
+To point the dev portal at a different API, change `BASE_URL` in [`heroku.yml`](heroku.yml). CORS on the API already allows browser origins (`cors_origins=["*"]`).
 
 ### Authentication (live Admin API)
 

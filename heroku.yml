@@ -1,3 +1,6 @@
 build:
   docker:
     web: Dockerfile
+  config:
+    # Address of the API. This is the dev server; the pipeline replaces it for production.
+    BASE_URL: https://venting-3a5ebaed4621.herokuapp.com

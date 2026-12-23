@@ -1,5 +1,5 @@
 # Multi-stage build: Flutter web → nginx on Heroku $PORT
-ARG FLUTTER_IMAGE=ghcr.io/cirruslabs/flutter:stable
+ARG FLUTTER_IMAGE=ghcr.io/cirruslabs/flutter:3.41.7
 ARG BASE_URL=https://venting-3a5ebaed4621.herokuapp.com
 
 FROM ${FLUTTER_IMAGE} AS build
