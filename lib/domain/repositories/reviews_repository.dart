@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:fpdart/fpdart.dart';
 import 'package:venting_portal/domain/entities/listener_review.dart';
 import 'package:venting_portal/domain/entities/paginated_result.dart';
@@ -17,6 +19,9 @@ abstract interface class ReviewsRepository {
   TaskEither<PortalApiException, IdentityVerification> getIdentity(
     String listenerId,
   );
+
+  /// Bytes of a private ID photo, from its `/v1/...` path.
+  TaskEither<PortalApiException, Uint8List> getIdentityImage(String path);
 
   TaskEither<PortalApiException, ListenerReviewActionResult> approve(
     String listenerId,

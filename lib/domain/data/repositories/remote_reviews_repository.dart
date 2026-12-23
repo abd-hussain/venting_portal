@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:venting_portal/domain/data/network/admin_api_endpoints.dart';
@@ -51,6 +53,27 @@ class RemoteReviewsRepository implements ReviewsRepository {
         AdminApiEndpoints.listenerIdentity(listenerId),
       );
       return IdentityVerification.fromJson(ApiEnvelope.requireData(response));
+    }, _mapError);
+  }
+
+  @override
+  TaskEither<PortalApiException, Uint8List> getIdentityImage(String path) {
+    return TaskEither.tryCatch(() async {
+      // The admin token must never leave our own API.
+      if (!path.startsWith('/v1/')) {
+        throw const PortalApiException(
+          message: 'Unsupported photo address.',
+          code: 'invalid_image_path',
+        );
+      }
+      final response = await _dio.get<List<int>>(
+        path,
+        options: Options(
+          responseType: ResponseType.bytes,
+          headers: {Headers.acceptHeader: 'image/*'},
+        ),
+      );
+      return Uint8List.fromList(response.data ?? const []);
     }, _mapError);
   }
 

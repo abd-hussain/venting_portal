@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:venting_portal/presentation/widgets/private_identity_image.dart';
 import 'package:venting_portal/theme/app_colors.dart';
 
 /// Side-by-side selfie vs ID review with zoom, rotate, and keyboard shortcuts.
@@ -9,6 +10,7 @@ class IdentityDocViewer extends StatefulWidget {
   const IdentityDocViewer({
     required this.selfieUrl,
     required this.documentFrontUrl,
+    required this.loadImage,
     this.documentBackUrl,
     this.onApprove,
     this.onReject,
@@ -16,6 +18,7 @@ class IdentityDocViewer extends StatefulWidget {
     super.key,
   });
 
+  final IdentityImageLoader loadImage;
   final String selfieUrl;
   final String documentFrontUrl;
   final String? documentBackUrl;
@@ -27,6 +30,7 @@ class IdentityDocViewer extends StatefulWidget {
     required BuildContext context,
     required String selfieUrl,
     required String documentUrl,
+    required IdentityImageLoader loadImage,
     String? documentBackUrl,
     VoidCallback? onApprove,
     VoidCallback? onReject,
@@ -43,6 +47,7 @@ class IdentityDocViewer extends StatefulWidget {
             selfieUrl: selfieUrl,
             documentFrontUrl: documentUrl,
             documentBackUrl: documentBackUrl,
+            loadImage: loadImage,
             onApprove: onApprove == null
                 ? null
                 : () {
@@ -231,12 +236,14 @@ class _IdentityDocViewerState extends State<IdentityDocViewer> {
                       _DocPane(
                         label: 'Selfie',
                         url: widget.selfieUrl,
+                        loadImage: widget.loadImage,
                         zoom: _zoom,
                         rotationTurns: _rotationTurns,
                       ),
                       _DocPane(
                         label: _showBack ? 'ID back' : 'ID front',
                         url: docUrl,
+                        loadImage: widget.loadImage,
                         zoom: _zoom,
                         rotationTurns: _rotationTurns,
                       ),
@@ -272,12 +279,14 @@ class _DocPane extends StatelessWidget {
   const _DocPane({
     required this.label,
     required this.url,
+    required this.loadImage,
     required this.zoom,
     required this.rotationTurns,
   });
 
   final String label;
   final String url;
+  final IdentityImageLoader loadImage;
   final double zoom;
   final double rotationTurns;
 
@@ -306,22 +315,16 @@ class _DocPane extends StatelessWidget {
               borderRadius: const BorderRadius.vertical(
                 bottom: Radius.circular(12),
               ),
-              child: InteractiveViewer(
-                minScale: 0.5,
-                maxScale: 5,
-                child: Center(
-                  child: Transform.rotate(
-                    angle: rotationTurns * 2 * math.pi,
-                    child: Transform.scale(
-                      scale: zoom,
-                      child: Image.network(
-                        url,
-                        fit: BoxFit.contain,
-                        errorBuilder: (_, _, _) => const Padding(
-                          padding: EdgeInsets.all(24),
-                          child: Text('Failed to load image'),
-                        ),
-                      ),
+              child: PrivateIdentityImage(
+                path: url,
+                loadImage: loadImage,
+                wrapImage: (image) => InteractiveViewer(
+                  minScale: 0.5,
+                  maxScale: 5,
+                  child: Center(
+                    child: Transform.rotate(
+                      angle: rotationTurns * 2 * math.pi,
+                      child: Transform.scale(scale: zoom, child: image),
                     ),
                   ),
                 ),

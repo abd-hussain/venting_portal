@@ -4,12 +4,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:venting_portal/di/di_container.dart';
 import 'package:venting_portal/domain/enums/admin_permissions.dart';
 import 'package:venting_portal/domain/enums/process_status.dart';
+import 'package:venting_portal/domain/repositories/reviews_repository.dart';
 import 'package:venting_portal/domain/services/session_service.dart';
 import 'package:venting_portal/presentation/reviews/bloc/reviews_bloc.dart';
 import 'package:venting_portal/presentation/reviews/bloc/reviews_event.dart';
 import 'package:venting_portal/presentation/reviews/bloc/reviews_state.dart';
 import 'package:venting_portal/presentation/reviews/widgets/review_dialogs.dart';
 import 'package:venting_portal/presentation/widgets/identity_doc_viewer.dart';
+import 'package:venting_portal/presentation/widgets/private_identity_image.dart';
 import 'package:venting_portal/presentation/widgets/role_empty_state.dart';
 import 'package:venting_portal/theme/app_colors.dart';
 
@@ -497,7 +499,9 @@ class _ReviewDetailSheet extends StatelessWidget {
                                       documentUrl: state.identity!.documentUrl!,
                                       documentBackUrl:
                                           state.identity!.documentBackUrl,
-                                      onApprove: () =>
+                                      loadImage: diContainer<ReviewsRepository>()
+                                          .getIdentityImage,
+                                      onApprove:() =>
                                           context.read<ReviewsBloc>().add(
                                             ReviewsEvent.approveRequested(
                                               listener.id,
@@ -618,40 +622,12 @@ class _DocPreview extends StatelessWidget {
               aspectRatio: 3 / 4,
               child: ColoredBox(
                 color: AppColors.primarySoft.withValues(alpha: 0.35),
-                child: Image.network(
-                  url,
+                child: PrivateIdentityImage(
+                  path: url,
+                  loadImage: diContainer<ReviewsRepository>().getIdentityImage,
                   fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(8),
-                        child: SelectableText(
-                          url,
-                          style: const TextStyle(
-                            fontFamily: 'monospace',
-                            fontSize: 10,
-                          ),
-                        ),
-                      ),
-                    );
-                  },
                 ),
               ),
-            ),
-          ),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton.icon(
-              onPressed: () async {
-                await Clipboard.setData(ClipboardData(text: url));
-                if (context.mounted) {
-                  ScaffoldMessenger.of(
-                    context,
-                  ).showSnackBar(const SnackBar(content: Text('URL copied')));
-                }
-              },
-              icon: const Icon(Icons.copy, size: 14),
-              label: const Text('Copy URL'),
             ),
           ),
         ],
